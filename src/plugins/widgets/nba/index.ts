@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Nba from "./Nba";
-import NbaSettings from "./NbaSettings";
+
+const NbaSettings = lazy(() => import("./NbaSettings"));
+const Nba = lazy(() => import("./Nba"));
 
 const config: Config = {
   key: "widget/nba",

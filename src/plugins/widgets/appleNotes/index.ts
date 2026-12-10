@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import AppleNotes from "./AppleNotes";
-import AppleNotesSettings from "./AppleNotesSettings";
+
+const AppleNotes = lazy(() => import("./AppleNotes"));
+const AppleNotesSettings = lazy(() => import("./AppleNotesSettings"));
 
 const config: Config = {
   key: "widget/apple-notes",

@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Giphy from "./Giphy";
-import GiphySettings from "./GiphySettings";
+
+const GiphySettings = lazy(() => import("./GiphySettings"));
+const Giphy = lazy(() => import("./Giphy"));
 
 const config: Config = {
   key: "background/giphy",

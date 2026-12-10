@@ -1,4 +1,4 @@
-import { getTimezoneOffset } from "date-fns-tz";
+import getTimezoneOffset from "date-fns-tz/esm/getTimezoneOffset";
 import React from "react";
 import zones from "./zones.json";
 

@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import DesktopClock from "./DesktopClock";
-import DesktopClockSettings from "./DesktopClockSettings";
+
+const DesktopClock = lazy(() => import("./DesktopClock"));
+const DesktopClockSettings = lazy(() => import("./DesktopClockSettings"));
 
 const config: Config = {
   key: "widget/desktop-clock",

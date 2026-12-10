@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Quote from "./Quote";
-import QuoteSettings from "./QuoteSettings";
+
+const QuoteSettings = lazy(() => import("./QuoteSettings"));
+const Quote = lazy(() => import("./Quote"));
 
 const config: Config = {
   key: "widget/quote",

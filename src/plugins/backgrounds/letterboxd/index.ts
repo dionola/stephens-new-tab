@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Letterboxd from "./Letterboxd";
-import LetterboxdSettings from "./LetterboxdSettings";
+
+const Letterboxd = lazy(() => import("./Letterboxd"));
+const LetterboxdSettings = lazy(() => import("./LetterboxdSettings"));
 
 const config: Config = {
   key: "background/letterboxd",

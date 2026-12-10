@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Srs from "./Srs";
-import SrsSettings from "./SrsSettings";
+
+const Srs = lazy(() => import("./Srs"));
+const SrsSettings = lazy(() => import("./SrsSettings"));
 
 const config: Config = {
   key: "widget/srs",

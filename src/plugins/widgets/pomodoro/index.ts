@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Pomodoro from "./Pomodoro";
-import PomodoroSettings from "./PomodoroSettings";
+
+const Pomodoro = lazy(() => import("./Pomodoro"));
+const PomodoroSettings = lazy(() => import("./PomodoroSettings"));
 
 const config: Config = {
   key: "widget/pomodoro",

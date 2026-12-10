@@ -1,4 +1,4 @@
-import { utcToZonedTime } from "date-fns-tz";
+import utcToZonedTime from "date-fns-tz/esm/utcToZonedTime";
 import React from "react";
 import { db } from "../db/state";
 import { useValue } from "../lib/db/react";

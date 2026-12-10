@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import DailyFocus from "./DailyFocus";
-import DailyFocusSettings from "./DailyFocusSettings";
+
+const DailyFocus = lazy(() => import("./DailyFocus"));
+const DailyFocusSettings = lazy(() => import("./DailyFocusSettings"));
 
 const config: Config = {
   key: "widget/daily-focus",

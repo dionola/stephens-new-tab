@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Image from "./Image";
-import ImageSettings from "./ImageSettings";
+
+const ImageSettings = lazy(() => import("./ImageSettings"));
+const Image = lazy(() => import("./Image"));
 
 const config: Config = {
   key: "background/image",

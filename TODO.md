@@ -10,7 +10,7 @@ Everything here is optional: each item is a separate background/widget you can a
 - [x] Daily Focus / goal widget — "What is your main focus for today?", resets daily, syncs with Claude via companion
 
 ## Local integrations (companion server, macOS)
-- [ ] Companion server (127.0.0.1 only, origin + header checks, cached, LaunchAgent installer)
+- [x] Companion server (127.0.0.1 only, origin + header checks, cached, LaunchAgent installer)
 - [x] Letterboxd watchlist background (backdrops, film info card, prev/next/shuffle)
 - [x] Spotify now playing — background (blurred artwork) and widget (pill/card/minimal) with controls
 - [x] Apple Reminders widget — list, complete, add
@@ -78,9 +78,16 @@ Everything here is optional: each item is a separate background/widget you can a
 - [ ] Raycast-style command palette (⌘K / type-anywhere): fuzzy commands with inline arguments — "remind …", "focus 50", "ask …", "note …", "film", "play/pause/next", "timer 25", search notes/reminders
 
 ## Quality
-- [ ] Unit tests (Jest: plugin logic; node:test: companion parsers)
-- [ ] Integration tests (companion HTTP server end-to-end with fake osascript + fixture HTML)
-- [ ] E2E tests (Playwright against web build + mock companion) with screenshots
-- [ ] Manually review screenshots of every feature
-- [ ] Firefox (Zen) extension build + install instructions
+- [x] Unit tests (Jest: plugin logic; node:test: companion parsers)
+- [x] Integration tests (companion HTTP server end-to-end with fake osascript + fixture HTML)
+- [x] E2E tests (Playwright against web build + mock companion) with screenshots
+- [x] Manually review screenshots of every feature
+- [x] Firefox (Zen) extension build + install instructions
 - [ ] Public GitHub repo + push
+
+## Performance
+- [x] Code-split every plugin (React.lazy + Suspense); main bundle 767 → 445 KiB
+- [x] Remove upstream Sentry telemetry (privacy + ~300 KiB)
+- [x] Benchmark: widgets visible ~40 ms after reload (scripts/perf.mjs)
+- [ ] Replace feather-icons sprite (52 KiB) with only the icons used
+- [ ] Lazy-load react-intl locale data per language

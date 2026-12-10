@@ -77,7 +77,7 @@ export function cleanSnippet(title, text) {
   if (!text) return "";
   let s = String(text).replace(/\r/g, "");
   if (title && s.startsWith(title)) s = s.slice(title.length);
-  return s.replace(/\n{2,}/g, "\n").trim();
+  return s.replace(/[ \t\u00a0]{2,}/g, " ").replace(/\n{2,}/g, "\n").trim();
 }
 
 export function filterNotes(notes, { query, folder } = {}) {

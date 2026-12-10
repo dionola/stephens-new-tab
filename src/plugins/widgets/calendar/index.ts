@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Calendar from "./Calendar";
-import CalendarSettings from "./CalendarSettings";
+
+const Calendar = lazy(() => import("./Calendar"));
+const CalendarSettings = lazy(() => import("./CalendarSettings"));
 
 const config: Config = {
   key: "widget/apple-calendar",

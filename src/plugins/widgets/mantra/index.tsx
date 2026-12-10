@@ -3,33 +3,10 @@ import { useTime } from "../../../hooks";
 import { Icon } from "../../../views/shared";
 import { localDateKey, seededIndex } from "../../shared/format";
 import { API, Config } from "../../types";
-
-export const DEFAULT_MANTRAS = [
-  "Breathe. You've got this.",
-  "Progress, not perfection.",
-  "Do the next right thing.",
-  "Small steps every day.",
-  "Be where your feet are.",
-  "Make it simple, but significant.",
-  "Done is better than perfect.",
-  "One thing at a time.",
-  "Slow is smooth, smooth is fast.",
-  "Choose the harder right.",
-  "Stay curious.",
-  "Rest is productive too.",
-  "You are allowed to begin again.",
-  "Focus on what you can control.",
-  "Less, but better.",
-];
+import { DEFAULT_MANTRAS, mantraList } from "../../shared/extras";
 
 type Data = { custom: string; includeDefaults: boolean; every: "tab" | "hour" | "day" };
 const defaultData: Data = { custom: "", includeDefaults: true, every: "day" };
-
-export function mantraList(d: Data): string[] {
-  const custom = d.custom.split("\n").map((s) => s.trim()).filter(Boolean);
-  const list = [...custom, ...(d.includeDefaults || !custom.length ? DEFAULT_MANTRAS : [])];
-  return list;
-}
 
 const Mantra: FC<API<Data>> = ({ data = defaultData }) => {
   const now = useTime();

@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import GitHubCalendarWidget from "./GitHub";
-import GitHubSettings from "./GitHubSettings";
+
+const GitHubCalendarWidget = lazy(() => import("./GitHub"));
+const GitHubSettings = lazy(() => import("./GitHubSettings"));
 
 const config: Config = {
   key: "widget/github",

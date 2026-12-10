@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Greeting from "./Greeting";
-import GreetingSettings from "./GreetingSettings";
+
+const Greeting = lazy(() => import("./Greeting"));
+const GreetingSettings = lazy(() => import("./GreetingSettings"));
 
 const config: Config = {
   key: "widget/greeting",

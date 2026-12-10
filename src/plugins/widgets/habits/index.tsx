@@ -2,8 +2,9 @@ import React, { FC, useState } from "react";
 import { useTime } from "../../../hooks";
 import { localDateKey } from "../../shared/format";
 import { API, Config } from "../../types";
+import { lastDays, habitStreak, toggleDay } from "../../shared/extras";
 
-type Habit = { id: string; name: string; emoji: string; done: string[] };
+import type { Habit } from "../../shared/extras";
 type Data = { habits: Habit[] };
 const defaultData: Data = {
   habits: [
@@ -12,29 +13,6 @@ const defaultData: Data = {
     { id: "h3", name: "Kanji", emoji: "漢", done: [] },
   ],
 };
-
-/** Last N local date keys, oldest first. */
-export function lastDays(now: Date, n: number): string[] {
-  return Array.from({ length: n }, (_, i) => localDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - (n - 1 - i))));
-}
-
-/** Consecutive days completed ending today (or yesterday, if today isn't done yet). */
-export function habitStreak(done: string[], now: Date): number {
-  const set = new Set(done);
-  let d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (!set.has(localDateKey(d))) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (set.has(localDateKey(d))) {
-    n++;
-    d.setDate(d.getDate() - 1);
-  }
-  return n;
-}
-
-export function toggleDay(h: Habit, day: string, keep = 120): Habit {
-  const done = h.done.includes(day) ? h.done.filter((d) => d !== day) : [...h.done, day];
-  return { ...h, done: done.sort().slice(-keep) };
-}
 
 const Habits: FC<API<Data>> = ({ data = defaultData, setData }) => {
   const now = useTime();

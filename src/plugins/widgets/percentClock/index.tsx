@@ -1,44 +1,11 @@
 import React, { FC } from "react";
 import { useTime } from "../../../hooks";
 import { API, Config } from "../../types";
+import { spanProgress } from "../../shared/extras";
 
-type Span = "day" | "workday" | "week" | "month" | "year";
+import type { Span } from "../../shared/extras";
 type Data = { spans: Span[]; workStart: number; workEnd: number };
 const defaultData: Data = { spans: ["day", "week", "month", "year"], workStart: 9, workEnd: 17 };
-
-/** Fraction of the given span elapsed at `now` (0..1). Weeks start on Monday. */
-export function spanProgress(span: Span, now: Date, workStart = 9, workEnd = 17): number {
-  const y = now.getFullYear();
-  const m = now.getMonth();
-  const d = now.getDate();
-  let start: Date;
-  let end: Date;
-  switch (span) {
-    case "day":
-      start = new Date(y, m, d);
-      end = new Date(y, m, d + 1);
-      break;
-    case "workday":
-      start = new Date(y, m, d, workStart);
-      end = new Date(y, m, d, workEnd);
-      break;
-    case "week": {
-      const dow = (now.getDay() + 6) % 7;
-      start = new Date(y, m, d - dow);
-      end = new Date(y, m, d - dow + 7);
-      break;
-    }
-    case "month":
-      start = new Date(y, m, 1);
-      end = new Date(y, m + 1, 1);
-      break;
-    case "year":
-      start = new Date(y, 0, 1);
-      end = new Date(y + 1, 0, 1);
-      break;
-  }
-  return Math.min(1, Math.max(0, (now.getTime() - start.getTime()) / (end.getTime() - start.getTime())));
-}
 
 const LABELS: Record<Span, string> = { day: "Day", workday: "Workday", week: "Week", month: "Month", year: "Year" };
 

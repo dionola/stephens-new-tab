@@ -1,6 +1,6 @@
 import React, { FC } from "react";
-import { API, Config } from "../../types";
-import Discover, { Data, defaultData } from "./Discover";
+import { API } from "../../types";
+import { Data, defaultData } from "./Discover";
 import { STORY_KINDS } from "./stories";
 
 const DiscoverSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
@@ -24,12 +24,4 @@ const DiscoverSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
   );
 };
 
-const config: Config = {
-  key: "background/discover",
-  name: "Discover (surprise me)",
-  description: "A different treat every tab: countries, art, space, history, words, kanji and your day.",
-  dashboardComponent: Discover,
-  settingsComponent: DiscoverSettings,
-};
-
-export default config;
+export default DiscoverSettings;

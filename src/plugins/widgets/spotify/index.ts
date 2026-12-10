@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Spotify from "./Spotify";
-import SpotifySettings from "./SpotifySettings";
+
+const Spotify = lazy(() => import("./Spotify"));
+const SpotifySettings = lazy(() => import("./SpotifySettings"));
 
 const config: Config = {
   key: "widget/spotify",

@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Gradient from "./Gradient";
-import GradientSettings from "./GradientSettings";
+
+const Gradient = lazy(() => import("./Gradient"));
+const GradientSettings = lazy(() => import("./GradientSettings"));
 
 const config: Config = {
   key: "background/gradient",

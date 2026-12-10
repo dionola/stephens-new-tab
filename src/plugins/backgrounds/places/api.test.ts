@@ -1,0 +1,45 @@
+import { buildSearchUrl, cleanArtist, isScenery, parsePhotos, stripHtml, titleFromFile } from "./api";
+import { ALL_TOPICS, topicByKey } from "./topics";
+
+describe("places api", () => {
+  it("strips html and derives titles from file names", () => {
+    expect(stripHtml('<a href="x">Jane</a> &amp; co')).toBe("Jane & co");
+    expect(titleFromFile("File:Lake_Bled_from_the_Mountain.jpg")).toBe("Lake Bled from the Mountain");
+  });
+
+  it("reduces licence blurbs to a name", () => {
+    expect(cleanArtist("This Photo was taken by Wolfgang Moroder. Feel free to use my photos")).toBe("Wolfgang Moroder");
+    expect(cleanArtist("Diego Delso")).toBe("Diego Delso");
+    expect(cleanArtist(null)).toBeUndefined();
+  });
+
+  it("filters out specimens and non-scenery", () => {
+    expect(isScenery("Faneca (Trisopterus luscus), Parque natural de la Arrábida")).toBe(false);
+    expect(isScenery("Japan Airlines 777 Engine Failure")).toBe(false);
+    expect(isScenery("Puente de Don Luis I, Oporto, Portugal")).toBe(true);
+  });
+
+  it("keeps only landscape images", () => {
+    const page = (id: number, w: number, h: number, title = `File:P${id}.jpg`) => ({
+      pageid: id,
+      title,
+      imageinfo: [{ thumburl: `https://u/${id}`, width: w, height: h, descriptionurl: "https://c", extmetadata: {} }],
+    });
+    const body = { query: { pages: { 1: page(1, 4000, 2000), 2: page(2, 2000, 3000), 3: { pageid: 3, title: "x" } } } };
+    expect(parsePhotos(body, "t").map((p) => p.id)).toEqual(["1"]);
+  });
+
+  it("builds a Commons featured-pictures query", () => {
+    const url = new URL(buildSearchUrl("Iceland", 1920, 0));
+    expect(url.hostname).toBe("commons.wikimedia.org");
+    expect(url.searchParams.get("gsrsearch")).toContain("Featured_pictures");
+    expect(url.searchParams.get("origin")).toBe("*");
+  });
+
+  it("has unique topic keys that resolve", () => {
+    const keys = ALL_TOPICS.map((t) => t.key);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys.length).toBeGreaterThan(100);
+    expect(topicByKey(keys[0])?.key).toBe(keys[0]);
+  });
+});

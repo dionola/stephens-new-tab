@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Reminders from "./Reminders";
-import RemindersSettings from "./RemindersSettings";
+
+const Reminders = lazy(() => import("./Reminders"));
+const RemindersSettings = lazy(() => import("./RemindersSettings"));
 
 const config: Config = {
   key: "widget/reminders",

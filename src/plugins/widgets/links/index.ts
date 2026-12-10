@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Links from "./Links";
-import LinksSettings from "./LinksSettings";
+
+const Links = lazy(() => import("./Links"));
+const LinksSettings = lazy(() => import("./LinksSettings"));
 
 const config: Config = {
   key: "widget/links",

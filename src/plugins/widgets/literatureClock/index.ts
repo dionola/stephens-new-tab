@@ -1,3 +1,4 @@
+import { lazy } from "react";
 /**
  * Literature Clock Widget for Tabliss
  * Forked by Ngoc L.B. <contact@ngoclb.com>
@@ -7,8 +8,9 @@
  * @url https://github.com/JohannesNE/literature-clock
  */
 import { Config } from "../../types";
-import LiteratureClock from "./LiteratureClock";
-import LiteratureClockSettings from "./LiteratureClockSettings";
+
+const LiteratureClock = lazy(() => import("./LiteratureClock"));
+const LiteratureClockSettings = lazy(() => import("./LiteratureClockSettings"));
 
 const config: Config = {
   key: "widget/literature-clock",

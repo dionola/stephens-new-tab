@@ -1,25 +1,11 @@
 import React, { FC, useState } from "react";
 import { API, Config } from "../../types";
+import { PATTERNS, breathPhase } from "../../shared/extras";
 
-type Pattern = { name: string; steps: [string, number][] };
-export const PATTERNS: Record<string, Pattern> = {
-  box: { name: "Box 4·4·4·4", steps: [["Breathe in", 4], ["Hold", 4], ["Breathe out", 4], ["Hold", 4]] },
-  relax: { name: "4·7·8 relax", steps: [["Breathe in", 4], ["Hold", 7], ["Breathe out", 8]] },
-  coherent: { name: "Coherent 5·5", steps: [["Breathe in", 5], ["Breathe out", 5]] },
-};
+
+
 type Data = { pattern: keyof typeof PATTERNS };
 const defaultData: Data = { pattern: "box" };
-
-/** Which step of the pattern is active at `t` seconds into the session. */
-export function breathPhase(p: Pattern, t: number) {
-  const total = p.steps.reduce((s, [, d]) => s + d, 0);
-  let x = t % total;
-  for (const [label, d] of p.steps) {
-    if (x < d) return { label, remaining: Math.ceil(d - x), duration: d };
-    x -= d;
-  }
-  return { label: p.steps[0][0], remaining: p.steps[0][1], duration: p.steps[0][1] };
-}
 
 const Breathe: FC<API<Data>> = ({ data = defaultData }) => {
   const p = PATTERNS[data.pattern] ?? PATTERNS.box;

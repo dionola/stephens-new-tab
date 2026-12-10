@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Places from "./Places";
-import PlacesSettings from "./PlacesSettings";
+
+const Places = lazy(() => import("./Places"));
+const PlacesSettings = lazy(() => import("./PlacesSettings"));
 
 const config: Config = {
   key: "background/places",

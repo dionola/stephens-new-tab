@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Js from "./Js";
-import JsSettings from "./JsSettings";
+
+const Js = lazy(() => import("./Js"));
+const JsSettings = lazy(() => import("./JsSettings"));
 
 const config: Config = {
   key: "widget/js",

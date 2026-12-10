@@ -2,24 +2,12 @@ import React, { FC } from "react";
 import { useTime } from "../../../hooks";
 import { dayDiff } from "../../shared/format";
 import { API, Config } from "../../types";
+import { countdownLabel } from "../../shared/extras";
 
 type Item = { title: string; date: string; emoji?: string };
 type Data = { items: Item[]; showPast: boolean };
 const defaultData: Data = { items: [{ title: "New Year", date: `${new Date().getFullYear() + 1}-01-01`, emoji: "🎆" }], showPast: false };
 
-export function countdownLabel(target: Date, now: Date): { value: string; unit: string; past: boolean } {
-  const days = dayDiff(now, target);
-  if (days === 0) {
-    const hours = Math.round((target.getTime() - now.getTime()) / 3_600_000);
-    return hours > 0 ? { value: String(hours), unit: hours === 1 ? "hour" : "hours", past: false } : { value: "Today", unit: "", past: false };
-  }
-  const abs = Math.abs(days);
-  if (abs >= 60) {
-    const months = Math.round(abs / 30.44);
-    return { value: String(months), unit: months === 1 ? "month" : "months", past: days < 0 };
-  }
-  return { value: String(abs), unit: abs === 1 ? "day" : "days", past: days < 0 };
-}
 
 const Countdown: FC<API<Data>> = ({ data = defaultData }) => {
   const now = useTime();

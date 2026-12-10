@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Time from "./Time";
-import TimeSettings from "./TimeSettings";
+
+const TimeSettings = lazy(() => import("./TimeSettings"));
+const Time = lazy(() => import("./Time"));
 
 const config: Config = {
   key: "widget/time",

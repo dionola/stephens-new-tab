@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Joke from "./Joke";
-import JokeSettings from "./JokeSettings";
+
+const JokeSettings = lazy(() => import("./JokeSettings"));
+const Joke = lazy(() => import("./Joke"));
 
 const config: Config = {
   key: "widget/joke",

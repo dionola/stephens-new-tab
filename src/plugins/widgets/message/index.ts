@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Message from "./Message";
-import MessageSettings from "./MessageSettings";
+
+const Message = lazy(() => import("./Message"));
+const MessageSettings = lazy(() => import("./MessageSettings"));
 
 const config: Config = {
   key: "widget/message",

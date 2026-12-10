@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Todo from "./Todo";
-import TodoSettings from "./TodoSettings";
+
+const Todo = lazy(() => import("./Todo"));
+const TodoSettings = lazy(() => import("./TodoSettings"));
 
 const config: Config = {
   key: "widget/todo",

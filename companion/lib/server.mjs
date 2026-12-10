@@ -1,4 +1,5 @@
 import http from "node:http";
+import { validatePatch } from "./state.mjs";
 
 export const VERSION = "1.0.0";
 
@@ -165,7 +166,11 @@ export function createServer(p, { log = () => {} } = {}) {
 
   // Shared state
   route("GET", "/state", () => p.state.get());
-  route("PATCH", "/state", async (ctx) => p.state.patch(await readJson(ctx.req)));
+  route("PATCH", "/state", async (ctx) => {
+    const patch = await readJson(ctx.req);
+    validatePatch(patch);
+    return p.state.patch(patch);
+  });
 
   // Anki (AnkiConnect proxy)
   route("POST", "/anki", async (ctx) => {

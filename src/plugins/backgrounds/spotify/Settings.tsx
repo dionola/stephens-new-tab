@@ -1,6 +1,5 @@
 import React, { FC } from "react";
-import { Config } from "../../types";
-import SpotifyBackground, { Data, defaultData } from "./SpotifyBackground";
+import { Data, defaultData } from "./SpotifyBackground";
 import { API } from "../../types";
 
 const Settings: FC<API<Data>> = ({ data = defaultData, setData }) => (
@@ -21,12 +20,4 @@ const Settings: FC<API<Data>> = ({ data = defaultData, setData }) => (
   </div>
 );
 
-const config: Config = {
-  key: "background/spotify",
-  name: "Spotify Now Playing",
-  description: "Your current track's artwork as the background.",
-  dashboardComponent: SpotifyBackground,
-  settingsComponent: Settings,
-};
-
-export default config;
+export default Settings;

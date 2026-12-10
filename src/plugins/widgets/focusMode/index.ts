@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import FocusMode from "./FocusMode";
-import FocusModeSettings from "./FocusModeSettings";
+
+const FocusMode = lazy(() => import("./FocusMode"));
+const FocusModeSettings = lazy(() => import("./FocusModeSettings"));
 
 const config: Config = {
   key: "widget/focus-mode",

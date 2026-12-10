@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import WorkHours from "./WorkHours";
-import WorkHoursSettings from "./WorkHoursSettings";
+
+const WorkHours = lazy(() => import("./WorkHours"));
+const WorkHoursSettings = lazy(() => import("./WorkHoursSettings"));
 
 const config: Config = {
   key: "widget/workHours",

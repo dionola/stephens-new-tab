@@ -6,7 +6,7 @@ import Analogue from "./Analogue";
 import Digital from "./Digital";
 import { Props, defaultData } from "./types";
 import "./Time.sass";
-import { utcToZonedTime } from "date-fns-tz";
+import utcToZonedTime from "date-fns-tz/esm/utcToZonedTime";
 
 const Time: FC<Props> = ({ data = defaultData }) => {
   const {

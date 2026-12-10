@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Weather from "./Weather";
-import WeatherSettings from "./WeatherSettings";
+
+const Weather = lazy(() => import("./Weather"));
+const WeatherSettings = lazy(() => import("./WeatherSettings"));
 
 const config: Config = {
   key: "widget/weather",

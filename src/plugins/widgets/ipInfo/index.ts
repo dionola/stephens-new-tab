@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import IpInfo from "./IpInfo";
-import IpInfoSettings from "./IpInfoSettings";
+
+const IpInfo = lazy(() => import("./IpInfo"));
+const IpInfoSettings = lazy(() => import("./IpInfoSettings"));
 
 const config: Config = {
   key: "widget/ipInfo",

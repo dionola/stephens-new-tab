@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Css from "./Css";
-import CssSettings from "./CssSettings";
+
+const CssSettings = lazy(() => import("./CssSettings"));
+const Css = lazy(() => import("./Css"));
 
 const config: Config = {
   key: "widget/css",

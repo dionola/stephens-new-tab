@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import AskClaude from "./AskClaude";
-import AskClaudeSettings from "./AskClaudeSettings";
+
+const AskClaude = lazy(() => import("./AskClaude"));
+const AskClaudeSettings = lazy(() => import("./AskClaudeSettings"));
 
 const config: Config = {
   key: "widget/ask-claude",

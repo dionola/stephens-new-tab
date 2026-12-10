@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Unsplash from "./Unsplash";
-import UnsplashSettings from "./UnsplashSettings";
+
+const UnsplashSettings = lazy(() => import("./UnsplashSettings"));
+const Unsplash = lazy(() => import("./Unsplash"));
 
 const config: Config = {
   key: "background/unsplash",

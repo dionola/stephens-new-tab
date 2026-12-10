@@ -1,6 +1,6 @@
 import React, { FC } from "react";
-import { API, Config } from "../../types";
-import Steps, { Data, defaultData } from "./Steps";
+import { API } from "../../types";
+import { Data, defaultData } from "./Steps";
 
 const StepsSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
   <div className="plus-settings">
@@ -21,12 +21,4 @@ const StepsSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
   </div>
 );
 
-const config: Config = {
-  key: "widget/steps",
-  name: "Steps (Garmin)",
-  description: "Today's steps, goal ring and the last 7 days from Garmin Connect.",
-  dashboardComponent: Steps,
-  settingsComponent: StepsSettings,
-};
-
-export default config;
+export default StepsSettings;

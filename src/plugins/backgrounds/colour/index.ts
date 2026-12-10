@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Colour from "./Colour";
-import ColourSettings from "./ColourSettings";
+
+const Colour = lazy(() => import("./Colour"));
+const ColourSettings = lazy(() => import("./ColourSettings"));
 
 const config: Config = {
   key: "background/colour",

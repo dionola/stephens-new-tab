@@ -1,6 +1,7 @@
 import React, { FC } from "react";
 import { useTime } from "../../../hooks";
 import { API, Config } from "../../types";
+import { zoneInfo } from "../../shared/extras";
 
 type Zone = { label: string; tz: string };
 type Data = { zones: Zone[]; hour12: boolean };
@@ -12,14 +13,6 @@ const defaultData: Data = {
   ],
   hour12: false,
 };
-
-export function zoneInfo(tz: string, now: Date, hour12: boolean) {
-  const time = now.toLocaleTimeString(undefined, { timeZone: tz, hour: "numeric", minute: "2-digit", hour12 });
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hour12: false }).format(now)) % 24;
-  const localDay = new Date(now.toLocaleString("en-US", { timeZone: tz })).getDate();
-  const dayDelta = localDay - now.getDate();
-  return { time, night: hour < 6 || hour >= 20, dayDelta: Math.sign(dayDelta) };
-}
 
 const WorldClocks: FC<API<Data>> = ({ data = defaultData }) => {
   const now = useTime("absolute");

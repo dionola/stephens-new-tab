@@ -1,6 +1,8 @@
+import { lazy } from "react";
 import { Config } from "../../types";
-import Search from "./Search";
-import SearchSettings from "./SearchSettings";
+
+const SearchSettings = lazy(() => import("./SearchSettings"));
+const Search = lazy(() => import("./Search"));
 
 const config: Config = {
   key: "widget/search",
