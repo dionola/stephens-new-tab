@@ -31,7 +31,7 @@ Everything is optional — add only the widgets you want.
 - Habit tracker, countdowns, percent clock (day/week/month/year), world clocks, mantras, breathing orb.
 
 **Your Mac, via the local companion**
-- **Spotify** now playing: as a widget (caption with album art, card, pill, minimal, *Mond*, *Monstercat visualizer*) or as the whole background, with controls. The background shows a **photo of the artist** (from their Wikipedia page via Wikimedia Commons, credited, cached per artist for a month); tall portraits sit on the right and fade into the blurred album art, and artists without a usable photo fall back to the artwork.
+- **Spotify** now playing: as a widget (caption with album art, card, pill, minimal, *Mond*, *Monstercat visualizer*) or as the whole background, with controls. The background shows a **photo of the artist** (from their Wikipedia page via Wikimedia Commons, credited, cached per artist for a month); only wide, full-screen photos are used (searched on the artist's page and across Commons, a different one per song), and artists without a usable photo fall back to the artwork.
 - **Apple Reminders** (list, add, complete), **Apple Notes** (recent/pinned, quick capture, "summarise with Claude"), **Apple Calendar** (today and tomorrow).
 - **Garmin** steps: goal ring and the last 7 days.
 

@@ -129,16 +129,6 @@
     background-position: center 30%
     filter: brightness(0.82) saturate(1.05)
 
-  // Tall photos: keep the whole person, on the right, fading into the blurred artwork.
-  &.portrait .SpotifyBackground-photo
-    left: auto
-    right: 0
-    width: min(62vw, calc(100vh * 0.85))
-    background-size: cover
-    background-position: center 20%
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%)
-    mask-image: linear-gradient(to right, transparent, #000 35%)
-
   &.has-photo .SpotifyBackground-vignette
     background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%), radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.35))
 

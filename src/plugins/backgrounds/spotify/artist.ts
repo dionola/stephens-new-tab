@@ -77,9 +77,9 @@ export function rankImages(pages: ImagePage[], artist: string, minLandscapeWidth
       const file = normalize(p.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""));
       const named = file.includes(name) || (tokens.length > 1 && tokens.every((t) => file.includes(t)));
       if (!named || SKIP.test(p.title)) return [];
+      // Only real, wide photos: they fill the screen without cropping a face away.
       const portrait = ii.height > ii.width / 1.2;
-      if (!portrait && ii.width < minLandscapeWidth) return [];
-      if (portrait && ii.height < 1400) return [];
+      if (portrait || ii.width < minLandscapeWidth) return [];
       const meta = ii.extmetadata ?? {};
       const credit = (meta.Artist?.value && cleanArtist(stripHtml(meta.Artist.value))) || null;
       return [
@@ -94,13 +94,12 @@ export function rankImages(pages: ImagePage[], artist: string, minLandscapeWidth
         },
       ];
     })
-    .sort((a, b) => Number(a.portrait) - Number(b.portrait) || b.width - a.width);
+    .sort((a, b) => b.width - a.width);
 }
 
 /** A stable photo for a track (same song → same photo; next song → maybe another). */
 export function photoForTrack(photos: ArtistPhoto[], trackId: string): ArtistPhoto | null {
-  const landscape = photos.filter((p) => !p.portrait);
-  const pool = landscape.length ? landscape : photos;
+  const pool = photos.filter((p) => !p.portrait);
   if (!pool.length) return null;
   let h = 0;
   for (const c of trackId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -126,20 +125,40 @@ async function findPage(artist: string, album: string | null, signal?: AbortSign
   return found.find((t) => hits.includes(t)) ?? found[0];
 }
 
+const II = "prop=imageinfo&iiprop=url|size|mime|extmetadata&iiextmetadatafilter=Artist|LicenseShortName";
+
+/** Commons file search for the artist. Ambiguous names ("Air") need a music word too. */
+export function commonsQuery(name: string, wikiTitle: string): string {
+  const q = `intitle:"${name.replace(/"/g, "")}" filetype:bitmap`;
+  return /\(.+\)$/.test(wikiTitle) ? `${q} concert OR live OR festival OR performing OR band OR tour` : q;
+}
+
 export async function fetchArtistPhotos(artist: string, album: string | null, width: number, signal?: AbortSignal): Promise<ArtistResult> {
   const name = primaryArtist(artist);
+  // Only search once Wikipedia confirms this is a musician, so "Low" doesn't fetch lamps.
   const title = await findPage(name, album, signal);
   if (!title) return { artist: name, wikiTitle: null, photos: [], at: Date.now() };
-  const d = await wiki(
-    `action=query&generator=images&gimlimit=60&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiextmetadatafilter=Artist|LicenseShortName&iiurlwidth=${width}&titles=${encodeURIComponent(title)}`,
-    signal,
-  );
-  const photos = rankImages(Object.values(d.query?.pages ?? {}) as ImagePage[], name);
+  const [page, commons] = await Promise.all([
+    wiki(`action=query&generator=images&gimlimit=60&${II}&iiurlwidth=${width}&titles=${encodeURIComponent(title)}`, signal).catch(() => ({})),
+    fetch(
+      `https://commons.wikimedia.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch=${encodeURIComponent(
+        commonsQuery(name, title),
+      )}&${II}&iiurlwidth=${width}`,
+      { signal },
+    )
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({})),
+  ]);
+  const pages = [...Object.values((page as any).query?.pages ?? {}), ...Object.values((commons as any).query?.pages ?? {})] as ImagePage[];
+  const seen = new Set<string>();
+  const photos = rankImages(pages, name)
+    .filter((p) => !seen.has(p.src) && !!seen.add(p.src))
+    .slice(0, 40);
   return { artist: name, wikiTitle: title, photos, at: Date.now() };
 }
 
 // Small localStorage cache so each artist is looked up at most once a month.
-const KEY = "tablissPlus.artistPhotos";
+const KEY = "tablissPlus.artistPhotos.v2";
 const TTL = 30 * 86_400_000;
 
 export function cachedArtist(artist: string): ArtistResult | null {
