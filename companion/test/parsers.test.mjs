@@ -150,3 +150,30 @@ test("mcp: initialize, list and call tools", async () => {
   assert.ok(bad.error);
   assert.equal(await handle({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
 });
+
+test("letterboxd: resumes hydration interrupted by a restart", async () => {
+  const { createLetterboxd } = await import("../lib/letterboxd.mjs");
+  const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || "/tmp", "lbx-"));
+  const page = fx("watchlist-page1.html").replace(/\/watchlist\/page\/\d+\//g, "/watchlist/page/1/");
+  let filmFetches = 0;
+  const fetchImpl = async (url) => {
+    const html = /\/watchlist\//.test(url) ? page : (filmFetches++, fx("film-dune-part-two.html"));
+    return { ok: true, status: 200, text: async () => html };
+  };
+  // Simulate a cache written by a previous process that died mid-hydration.
+  const first = createLetterboxd({ fetchImpl, cacheDir: dir, blocking: true, maxPages: 1 });
+  const wl = await first.watchlist("dave");
+  assert.equal(wl.pending, 0);
+  const file = path.join(dir, "letterboxd-cache.json");
+  await new Promise((r) => setTimeout(r, 1200)); // debounced save
+  const cache = JSON.parse(fs.readFileSync(file, "utf8"));
+  const slug = cache.watchlists.dave.films[0].slug;
+  delete cache.films[slug];
+  cache.watchlists.dave.pending = 1;
+  fs.writeFileSync(file, JSON.stringify(cache));
+  filmFetches = 0;
+  const second = createLetterboxd({ fetchImpl, cacheDir: dir, maxPages: 1 });
+  await second.watchlist("dave");
+  await new Promise((r) => setTimeout(r, 200));
+  assert.ok(filmFetches >= 1, "film details were fetched again after restart");
+});

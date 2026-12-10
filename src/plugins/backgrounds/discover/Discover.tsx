@@ -149,10 +149,10 @@ export const StoryView: FC<{ story: Story }> = ({ story: s }) => {
           <Bg src={s.image} />
           <div className="Discover-shade fullscreen" />
           <div className="Discover-panel space plus-fade-in">
-            <Kicker icon="star">Astronomy picture · {s.date}</Kicker>
+            <Kicker icon="star">{s.date ? `Astronomy picture · ${s.date}` : "The night sky"}</Kicker>
             <h1>{s.title}</h1>
-            <p className="space-text">{s.explanation}</p>
-            <div className="plus-muted">NASA APOD{s.credit ? ` · © ${s.credit}` : ""}</div>
+            {s.explanation && <p className="space-text">{s.explanation}</p>}
+            <div className="plus-muted">{s.source === "commons" ? "Wikimedia Commons" : "NASA APOD"}{s.credit ? ` · © ${s.credit}` : ""}</div>
           </div>
         </>
       );

@@ -1,4 +1,4 @@
-import { Photo, fetchPhotos } from "../places/api";
+import { Photo, fetchPhotos, shortCaption } from "../places/api";
 import { imageWidth } from "../places/Places";
 import { ALL_TOPICS } from "../places/topics";
 import { shuffle } from "../letterboxd/logic";
@@ -23,7 +23,7 @@ export type Food = { title: string; image: string | null; extract: string | null
 export type Story =
   | { kind: "country"; bg: Photo | null; country: Country; flag: string; map: string; foods: Food[]; facts: string[] }
   | { kind: "art"; image: string; title: string; artist: string; date: string; medium: string | null; url: string; place: string | null }
-  | { kind: "space"; image: string; title: string; explanation: string; date: string; credit: string | null }
+  | { kind: "space"; image: string; title: string; explanation: string; date: string; credit: string | null; source?: "apod" | "commons" }
   | { kind: "history"; bg: Photo | null; year: number; text: string; page: { title: string; extract: string | null; image: string | null; url: string } | null }
   | { kind: "word"; bg: Photo | null; word: Word }
   | { kind: "kanji"; bg: Photo | null; kanji: Kanji }
@@ -105,12 +105,22 @@ const LOADERS: Record<StoryKind, () => Promise<Story>> = {
   },
 
   async space() {
-    const res = await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&count=5&thumbs=true");
-    if (!res.ok) throw new Error("apod");
-    const items = (await res.json()) as any[];
-    const a = items.find((x) => x.media_type === "image" && (x.hdurl || x.url));
-    if (!a) throw new Error("no apod image");
-    return { kind: "space", image: a.hdurl || a.url, title: a.title, explanation: a.explanation, date: a.date, credit: a.copyright?.trim() ?? null };
+    try {
+      const res = await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&count=5&thumbs=true", { signal: AbortSignal.timeout(4000) });
+      if (!res.ok) throw new Error("apod");
+      const items = (await res.json()) as any[];
+      const a = items.find((x) => x.media_type === "image" && (x.hdurl || x.url));
+      if (!a) throw new Error("no apod image");
+      return { kind: "space", image: a.hdurl || a.url, title: a.title, explanation: a.explanation, date: a.date, credit: a.copyright?.trim() ?? null };
+    } catch {
+      // NASA's DEMO_KEY API is often rate-limited or down: fall back to
+      // Wikimedia Commons featured astronomy photographs.
+      const q = pick(["nebula", "galaxy", "Milky Way", "aurora", "Moon", "star cluster", "eclipse"]);
+      const photos = await fetchPhotos(q, "space", imageWidth());
+      const p = pick(photos);
+      if (!p) throw new Error("no space photo");
+      return { kind: "space", image: p.src, title: shortCaption(p.title), explanation: "", date: "", credit: p.artist ?? null, source: "commons" };
+    }
   },
 
   async history() {
@@ -151,6 +161,10 @@ const LOADERS: Record<StoryKind, () => Promise<Story>> = {
 };
 
 /** Load a story of a random enabled kind, falling back to other kinds on failure. */
+/** A slow API should never leave the new tab blank: give up and try another story. */
+const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+  Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
+
 export async function loadStory(weights: Partial<Record<StoryKind, number>>): Promise<Story> {
   const tried = new Set<StoryKind>();
   const w = { ...weights };
@@ -158,7 +172,7 @@ export async function loadStory(weights: Partial<Record<StoryKind, number>>): Pr
     const kind = pickKind(w);
     if (!kind) break;
     try {
-      return await LOADERS[kind]();
+      return await withTimeout(LOADERS[kind](), 6000);
     } catch {
       tried.add(kind);
       w[kind] = 0;

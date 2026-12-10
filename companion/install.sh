@@ -29,6 +29,7 @@ cat > "$PLIST" <<PLIST
   <array><string>$NODE</string><string>$DIR/index.mjs</string></array>
   <key>EnvironmentVariables</key>
   <dict>
+    <key>TABLISS_LETTERBOXD_USER</key><string>${TABLISS_LETTERBOXD_USER:-}</string>
     <key>PATH</key><string>$(dirname "$NODE"):$(dirname "${CLAUDE_BIN:-/usr/local/bin/claude}"):/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
   </dict>
   <key>RunAtLoad</key><true/>

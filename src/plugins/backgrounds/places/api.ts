@@ -56,7 +56,11 @@ export function buildSearchUrl(query: string, width: number, offset = 0): string
 const NOT_SCENERY =
   /\([A-Z][a-z]+ [a-z]+\)|\b(fish|bird|insect|beetle|butterfly|moth|spider|crab|frog|lizard|snake|mask|engine|aircraft|airlines|portrait|painting|woodblock|scroll|khalili|coin|stamp|skull|fossil|specimen|museum|interior of a|peces|white-eye|macro)\b/i;
 
-export const isScenery = (title: string) => !NOT_SCENERY.test(title);
+/** Extra filter for country/city topics: a title mentioning "Iceland" may be an Iceland poppy. */
+const NOT_PLACE =
+  /\b(poppy|papaver|flower|flowers|blossom|orchid|tulip|petal|leaf|leaves|mushroom|fungus|lichen|moss|close-up|closeup|detail of|food|dish|dog|cat|horse|sheep|cattle|pony|seal|puffin)\b/i;
+
+export const isScenery = (title: string, strict = false) => !NOT_SCENERY.test(title) && !(strict && NOT_PLACE.test(title));
 
 /**
  * Commons "Artist" is sometimes a whole licence paragraph. Reduce it to a name:
@@ -66,14 +70,14 @@ export const isScenery = (title: string) => !NOT_SCENERY.test(title);
 export function cleanArtist(artist?: string | null): string | undefined {
   if (!artist) return undefined;
   const by = artist.match(/(?:taken|photographed|created|made)\s+by\s+([^.,;\n]{2,48})/i);
-  let name = (by ? by[1] : artist.split(/\n|\. |;/)[0]).trim();
+  let name = (by ? by[1] : artist.split(/\n|;|(?<!\b[A-Z])\. /)[0]).trim();
   name = name.replace(/^(photo|image)\s*(by|:)\s*/i, "");
   if (name.length > 48) name = name.slice(0, 47).trimEnd() + "…";
   return name || undefined;
 }
 
 /** Parse a Commons response into landscape photos suitable for a background. */
-export function parsePhotos(body: any, topic: string, minAspect = 1.3): Photo[] {
+export function parsePhotos(body: any, topic: string, minAspect = 1.3, strict = false): Photo[] {
   const pages = Object.values(body?.query?.pages ?? {}) as any[];
   return pages
     .map((p) => {
@@ -92,18 +96,37 @@ export function parsePhotos(body: any, topic: string, minAspect = 1.3): Photo[] 
         topic,
       } as Photo;
     })
-    .filter((p): p is Photo => !!p && p.width / p.height >= minAspect && isScenery(p.title));
+    .filter((p): p is Photo => !!p && p.width / p.height >= minAspect && isScenery(p.title, strict));
 }
 
 export async function fetchPhotos(query: string, topic: string, width: number): Promise<Photo[]> {
   const offset = Math.floor(Math.random() * 3) * 50;
   let res = await fetch(buildSearchUrl(query, width, offset));
   let body = await res.json();
-  let photos = parsePhotos(body, topic);
+  const strict = query.startsWith("intitle:");
+  let photos = parsePhotos(body, topic, 1.3, strict);
   if (photos.length < 4 && offset > 0) {
     res = await fetch(buildSearchUrl(query, width, 0));
     body = await res.json();
-    photos = parsePhotos(body, topic);
+    photos = parsePhotos(body, topic, 1.3, strict);
   }
   return photos;
+}
+
+/**
+ * Commons titles are often file captions: "018 Human looking at the stars during
+ * Perseids with the Milky Way in the background Photo by Giles Laurent".
+ * Drop leading numbers, "photo by…" tails and dates; keep it headline-sized.
+ */
+export function shortCaption(title: string, max = 48): string {
+  let t = title
+    .replace(/^[\d\s._-]+(?=[A-Za-z])/, "")
+    .replace(/\s*[-–,(]?\s*(photo(graph)?|image|taken)\s+by\b.*$/i, "")
+    .replace(/\s*[-–,]?\s*\b(19|20)\d{2}([-_.]\d{2}){0,2}\b.*$/, "")
+    .trim();
+  if (t.length > max) {
+    const cut = t.slice(0, max);
+    t = cut.slice(0, Math.max(cut.lastIndexOf(" "), max * 0.6)).replace(/[\s,;:–-]+$/, "").replace(/(\s+(with|the|of|in|and|at|on|a|an|during|from|to|by))+$/i, "") + "…";
+  }
+  return t || title.slice(0, max);
 }

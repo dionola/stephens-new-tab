@@ -276,3 +276,9 @@ $accent: var(--plus-accent, #f5c26b)
     min-height: 6em
     font-family: inherit
 @import "./Extras.sass"
+
+// Long lists scroll inside their card instead of overlapping neighbouring widgets
+.plus-card .plus-list
+  max-height: 38vh
+  overflow-y: auto
+  scrollbar-width: thin

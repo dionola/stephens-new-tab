@@ -19,7 +19,10 @@ const Steps: FC<API<Data>> = ({ data = defaultData }) => {
       <div className="StepsWidget plus-card">
         <div className="plus-eyebrow"><span>Steps</span></div>
         {error.code === "unavailable" ? (
-          <div className="plus-error">Connect Garmin: run <code>npm run garmin:login</code></div>
+          <div className="steps-connect">
+            <div>Connect Garmin once in Terminal:</div>
+            <code>npm run garmin:login</code>
+          </div>
         ) : (
           <CompanionNotice error={error} what="Garmin" />
         )}

@@ -204,6 +204,8 @@ export function createLetterboxd({
     return { films, isPrivate: first.isPrivate && films.length === 0 };
   }
 
+  const hydrating = new Set(); // watchlists whose film details are being fetched in this process
+
   async function refresh(user) {
     const key = user.toLowerCase();
     if (inflight.has(key)) return inflight.get(key);
@@ -218,6 +220,7 @@ export function createLetterboxd({
       store.watchlists[key] = entry;
       save();
       if (missing.length) {
+        hydrating.add(key);
         const hydrate = pool(missing, concurrency, async (f) => {
           const d = await film(f.slug);
           Object.assign(f, d);
@@ -225,7 +228,7 @@ export function createLetterboxd({
         }).then(() => {
           entry.pending = 0;
           save();
-        });
+        }).finally(() => hydrating.delete(key));
         if (blocking) await hydrate;
       }
       return entry;
@@ -245,7 +248,10 @@ export function createLetterboxd({
       const key = user.toLowerCase();
       const cached = store.watchlists[key];
       if (cached && !fresh) {
-        if (Date.now() - cached.fetchedAt > ttl) refresh(user).catch(() => {});
+        // Refresh when stale, or resume detail fetching that was interrupted
+        // (e.g. the companion restarted mid-hydration).
+        const interrupted = cached.pending > 0 && !hydrating.has(key);
+        if (Date.now() - cached.fetchedAt > ttl || interrupted) refresh(user).catch(() => {});
         return { user, ...cached };
       }
       return { user, ...(await refresh(user)) };

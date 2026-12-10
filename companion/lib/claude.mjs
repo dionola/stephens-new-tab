@@ -87,7 +87,10 @@ export function createClaude({ workDir, port, spawnImpl = spawn, bin = findClaud
         tabliss: {
           command: process.execPath,
           args: [path.join(here, "..", "mcp.mjs")],
-          env: { TABLISS_COMPANION_URL: `http://127.0.0.1:${port}` },
+          env: {
+            TABLISS_COMPANION_URL: `http://127.0.0.1:${port}`,
+            ...(process.env.TABLISS_LETTERBOXD_USER ? { TABLISS_LETTERBOXD_USER: process.env.TABLISS_LETTERBOXD_USER } : {}),
+          },
         },
       },
     }),
