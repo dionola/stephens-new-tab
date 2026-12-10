@@ -4,7 +4,8 @@ import Backdrop from "../../../views/shared/Backdrop";
 import { Icon } from "../../../views/shared";
 import { shuffle } from "../letterboxd/logic";
 import { API } from "../../types";
-import { Photo, cleanArtist, fetchPhotos } from "./api";
+import { Photo, cleanArtist, fetchPhotos, shortCaption } from "./api";
+import { Caption } from "../../shared/Caption";
 import { ALL_TOPICS, topicByKey } from "./topics";
 import "./Places.sass";
 
@@ -13,6 +14,8 @@ export type Data = {
   interval: number; // minutes, 0 = every new tab
   paused: boolean;
   showCredit: boolean;
+  /** "corner": small credit bottom right; "caption": film-style caption bottom left. */
+  creditStyle?: "corner" | "caption";
 };
 
 export const defaultData: Data = {
@@ -79,7 +82,32 @@ const Places: FC<API<Data, RotatingCache<Photo>>> = ({ data = defaultData, cache
         ready={!!photo}
         style={{ backgroundImage: photo ? `url(${photo.src})` : undefined }}
       />
-      {photo && data.showCredit && (
+      {photo && data.showCredit && data.creditStyle === "caption" && (
+        <div className="Places-caption">
+          <Caption
+            fadeKey={photo.id}
+            kicker={photo.topic}
+            aside={photo.license}
+            title={shortCaption(photo.title)}
+            href={photo.page}
+            sub={photo.artist ? `Photo · ${cleanArtist(photo.artist)}` : undefined}
+            controls={
+              <>
+                <button className="plus-icon-btn" aria-label="Previous photo" disabled={!go(-1)} onClick={go(-1)}>
+                  <Icon name="arrow-left" size="1em" />
+                </button>
+                <button className="plus-icon-btn" aria-label={data.paused ? "Resume" : "Pause"} onClick={() => setData({ ...data, paused: !data.paused })}>
+                  <Icon name={data.paused ? "play" : "pause"} size="1em" />
+                </button>
+                <button className="plus-icon-btn" aria-label="Next photo" disabled={!go(1)} onClick={go(1)}>
+                  <Icon name="arrow-right" size="1em" />
+                </button>
+              </>
+            }
+          />
+        </div>
+      )}
+      {photo && data.showCredit && data.creditStyle !== "caption" && (
         <div className="Places-credit">
           <div className="Places-controls">
             <button className="plus-icon-btn" aria-label="Previous photo" disabled={!go(-1)} onClick={go(-1)}>

@@ -117,4 +117,20 @@ describe("scenes", () => {
     }
     expect(matchingRecipe(current)).toBeNull();
   });
+
+  it("only reuses a widget whose settings match what the scene needs", () => {
+    const withCard: Snapshot = {
+      ...current,
+      widgets: [...current.widgets, { id: "w-spot", key: "widget/spotify", order: 2, display: { position: "topLeft" } }],
+      data: { "w-spot": { style: "card" } },
+    };
+    const target = planScene(withCard, recipeByKey("listening")!, opts());
+    const spot = target.widgets.find((w) => w.key === "widget/spotify")!;
+    expect(spot.id).toBe("new-1");
+    expect((target.data["new-1"] as any).style).toBe("caption");
+    expect(removedWidgets(withCard, target)).toContain("w-spot");
+
+    const withCaption = { ...withCard, data: { "w-spot": { style: "caption" } } };
+    expect(planScene(withCaption, recipeByKey("listening")!, opts()).widgets[0].id).toBe("w-spot");
+  });
 });

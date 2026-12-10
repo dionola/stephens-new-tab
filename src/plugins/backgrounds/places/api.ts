@@ -124,6 +124,16 @@ export function shortCaption(title: string, max = 48): string {
     .replace(/\s*[-–,(]?\s*(photo(graph)?|image|taken)\s+by\b.*$/i, "")
     .replace(/\s*[-–,]?\s*\b(19|20)\d{2}([-_.]\d{2}){0,2}\b.*$/, "")
     .trim();
+  // Prefer a natural break ("Dyrhólaey Peninsula - view from Road 218") over an ellipsis.
+  if (t.length > max) {
+    const head = t.split(/\s+[-–—|]\s+|,\s+|\s+\(/)[0].trim();
+    if (head.length >= 8 && head.length <= max) return head;
+    // …or just before a linking word ("View of sunset over Eyjafjörður | from Akureyri")
+    const re = /\s(from|with|in|at|on|during|by|near|and|towards|seen|taken)\s/gi;
+    let best = -1;
+    for (let m = re.exec(t); m && m.index <= max; m = re.exec(t)) if (m.index >= 12) best = m.index;
+    if (best > 0) return t.slice(0, best).replace(/[\s,;:–-]+$/, "");
+  }
   if (t.length > max) {
     const cut = t.slice(0, max);
     t = cut.slice(0, Math.max(cut.lastIndexOf(" "), max * 0.6)).replace(/[\s,;:–-]+$/, "").replace(/(\s+(with|the|of|in|and|at|on|a|an|during|from|to|by))+$/i, "") + "…";

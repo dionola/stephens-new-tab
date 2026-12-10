@@ -27,12 +27,17 @@ const WeatherSettings: FC<Props> = ({ data = defaultData, setData }) => (
         <hr />
 
         <label>
-          <input
-            type="checkbox"
-            checked={!!data.sentence}
-            onChange={() => setData({ ...data, sentence: !data.sentence })}
-          />{" "}
-          Show as a sentence (“Light rain and 7° in London.”)
+          Display
+          <select
+            value={data.caption ? "caption" : data.sentence ? "sentence" : "icon"}
+            onChange={(e) =>
+              setData({ ...data, caption: e.target.value === "caption", sentence: e.target.value === "sentence" })
+            }
+          >
+            <option value="icon">Icon and temperature</option>
+            <option value="sentence">A sentence (“Light rain and 7° in London.”)</option>
+            <option value="caption">Caption — big temperature, like a film title</option>
+          </select>
         </label>
 
         <label>

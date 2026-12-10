@@ -14,6 +14,8 @@ export type Data = {
   hidden: string[]; // calendar names to hide
   hidePast: boolean;
   max: number;
+  /** "list" (default) or a single editorial caption for the next event. */
+  style?: "list" | "caption";
 };
 
 export const defaultData: Data = { showTomorrow: true, hidden: [], hidePast: true, max: 8 };
@@ -50,4 +52,32 @@ export function nextUp(events: CalEvent[], now: Date): { event: CalEvent; inMinu
     .sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
   if (!upcoming) return null;
   return { event: upcoming, inMinutes: Math.round((Date.parse(upcoming.start) - t) / 60000) };
+}
+
+/**
+ * The event a caption should show and its kicker: the current or next timed
+ * event today ("Now · until 7:00 pm", "In 25 min", "Later · 6:00 pm"), else
+ * tomorrow's first event, else null.
+ */
+export function captionEvent(
+  events: CalEvent[],
+  now: Date,
+  time: (iso: string) => string,
+): { event: CalEvent; kicker: string } | null {
+  const t = now.getTime();
+  const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  const endOfTomorrow = endOfToday + 86_400_000;
+  const timed = events.filter((e) => !e.allDay && Date.parse(e.end) > t).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  const next = timed[0];
+  if (next && Date.parse(next.start) < endOfToday) {
+    const mins = Math.round((Date.parse(next.start) - t) / 60000);
+    if (mins <= 0) return { event: next, kicker: `Now · until ${time(next.end)}` };
+    if (mins < 60) return { event: next, kicker: `In ${mins} min` };
+    if (mins < 180) return { event: next, kicker: `In ${Math.floor(mins / 60)} h ${mins % 60 ? `${mins % 60} min` : ""}`.trim() };
+    return { event: next, kicker: `Later · ${time(next.start)}` };
+  }
+  const allDay = events.find((e) => e.allDay && Date.parse(e.start) <= t && Date.parse(e.end) > t);
+  if (allDay) return { event: allDay, kicker: "Today" };
+  if (next && Date.parse(next.start) < endOfTomorrow) return { event: next, kicker: `Tomorrow · ${time(next.start)}` };
+  return null;
 }

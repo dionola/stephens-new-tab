@@ -33,6 +33,8 @@ export type Recipe = {
     position: WidgetPosition;
     data?: unknown;
     display?: Partial<WidgetDisplay>;
+    /** Only reuse an existing widget whose settings include these values. */
+    require?: Record<string, unknown>;
   }[];
   theme?: Partial<Theme>;
   ambience?: Partial<Ambience>;
@@ -75,6 +77,12 @@ export const RECIPES: Recipe[] = [
     },
     widgets: [
       { key: "widget/time", position: "topRight", display: { fontSize: 11 } },
+      {
+        key: "widget/spotify",
+        position: "bottomRight",
+        data: { style: "caption", hideWhenIdle: true, showControls: true, showProgress: true },
+        require: { style: "caption" },
+      },
     ],
     theme: {
       cardStyle: "solid",
@@ -83,6 +91,22 @@ export const RECIPES: Recipe[] = [
       corners: "soft",
     },
     ambience: { letterbox: true, grain: true, vignette: true, idleHide: 10 },
+  },
+  {
+    key: "listening",
+    name: "Listening",
+    description: "What's playing, as a film-style title. Keeps your background.",
+    widgets: [
+      {
+        key: "widget/spotify",
+        position: "bottomLeft",
+        data: { style: "caption", hideWhenIdle: false, showControls: true, showProgress: true },
+        require: { style: "caption" },
+      },
+      { key: "widget/time", position: "topRight", display: { fontSize: 11 } },
+    ],
+    theme: { cardStyle: "clear" },
+    ambience: { drift: true, vignette: true, idleHide: 15 },
   },
   {
     key: "wander",
@@ -166,7 +190,11 @@ export function planScene(
 
   const unused = [...current.widgets];
   const widgets = recipe.widgets.map((w, order) => {
-    const i = unused.findIndex((u) => u.key === w.key);
+    const i = unused.findIndex(
+      (u) =>
+        u.key === w.key &&
+        Object.entries(w.require ?? {}).every(([k, v]) => (current.data[u.id] as any)?.[k] === v),
+    );
     if (i >= 0) {
       const [existing] = unused.splice(i, 1);
       return {

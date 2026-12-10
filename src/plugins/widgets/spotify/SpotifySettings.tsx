@@ -7,6 +7,7 @@ const SpotifySettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
     <label>
       Style
       <select value={data.style} onChange={(e) => setData({ ...data, style: e.target.value as Data["style"] })}>
+        <option value="caption">Caption (like the Letterboxd film title)</option>
         <option value="card">Card</option>
         <option value="pill">Pill (compact)</option>
         <option value="minimal">Minimal text</option>

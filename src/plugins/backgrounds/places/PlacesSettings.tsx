@@ -22,6 +22,15 @@ const PlacesSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
       <label>
         <input type="checkbox" checked={data.showCredit} onChange={(e) => setData({ ...data, showCredit: e.target.checked })} /> Show photo credit
       </label>
+      {data.showCredit && (
+        <label>
+          Credit style
+          <select value={data.creditStyle ?? "corner"} onChange={(e) => setData({ ...data, creditStyle: e.target.value as Data["creditStyle"] })}>
+            <option value="corner">Small, bottom right</option>
+            <option value="caption">Caption, bottom left (like a film title)</option>
+          </select>
+        </label>
+      )}
       <p className="plus-hint">
         {data.topics.length} topics selected · photos are Wikimedia Commons featured pictures (no API key).{" "}
         <a onClick={() => setData({ ...data, topics: [] })}>Clear</a>

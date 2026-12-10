@@ -6,6 +6,7 @@ import { localDateKey } from "../../shared/format";
 import { API } from "../../types";
 import { Data, currentFocus, defaultData, mergeRemote, setFocus, streak, toggleDone } from "./logic";
 import "./DailyFocus.sass";
+import { Caption } from "../../shared/Caption";
 
 const CHEERS = ["Nice.", "Way to go!", "Great work!", "Done and dusted.", "You did it."];
 
@@ -87,6 +88,40 @@ const DailyFocus: FC<API<Data>> = ({ data = defaultData, setData }) => {
   }
 
   const days = streak(data, today);
+
+  if (data.caption) {
+    return (
+      <div className={`DailyFocus style-caption ${focus.done ? "done" : ""}`}>
+        <Caption
+          fadeKey={focus.text}
+          kicker={focus.done ? "Done today" : "Today's focus"}
+          aside={days > 1 ? `${days}-day streak` : undefined}
+          title={focus.text}
+          controls={
+            <>
+              <button className="plus-icon-btn" aria-label={focus.done ? "Mark not done" : "Mark done"} title={focus.done ? "Mark not done" : "Mark done"} onClick={() => save(toggleDone(data))}>
+                <Icon name={focus.done ? "rotate-ccw" : "check"} size="1em" />
+              </button>
+              <button
+                className="plus-icon-btn"
+                title="Edit"
+                aria-label="Edit"
+                onClick={() => {
+                  setDraft(focus.text);
+                  setEditing(true);
+                }}
+              >
+                <Icon name="edit-2" size="1em" />
+              </button>
+              <button className="plus-icon-btn" title="Clear" aria-label="Clear" onClick={() => save(setFocus(data, null, today))}>
+                <Icon name="x" size="1em" />
+              </button>
+            </>
+          }
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={`DailyFocus set ${focus.done ? "done" : ""}`}>

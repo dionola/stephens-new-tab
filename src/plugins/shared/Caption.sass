@@ -1,0 +1,117 @@
+// Editorial caption (matches the Letterboxd film card).
+.plus-caption
+  max-width: min(36rem, 46vw)
+  text-align: left
+  color: #fff
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45)
+  animation: plusCaptionIn 700ms ease-out both
+
+  .plus-caption-kicker
+    display: flex
+    gap: 1rem
+    font-family: var(--plus-font, inherit)
+    font-size: 0.72rem
+    font-weight: 600
+    letter-spacing: 0.2em
+    text-transform: uppercase
+    opacity: 0.78
+    margin-bottom: 0.35rem
+
+  .plus-caption-aside
+    opacity: 0.75
+    font-weight: 500
+
+  .plus-caption-title
+    display: block
+    color: inherit
+    text-decoration: none
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif
+    font-weight: 600
+    line-height: 1.05
+    letter-spacing: -0.01em
+    overflow-wrap: anywhere
+
+  &.size-sm .plus-caption-title
+    font-size: 1.35rem
+  &.size-md .plus-caption-title
+    font-size: 1.8rem
+  &.size-lg .plus-caption-title
+    font-size: clamp(2.2rem, 4.4vw, 4rem)
+
+  .plus-caption-suffix
+    font-weight: 400
+    font-size: 0.5em
+    opacity: 0.7
+    margin-left: 0.6em
+    letter-spacing: 0.04em
+    vertical-align: 0.3em
+
+  .plus-caption-sub
+    font-family: var(--plus-font, inherit)
+    font-size: 0.92rem
+    opacity: 0.8
+    margin-top: 0.4rem
+    letter-spacing: 0.01em
+
+  .plus-caption-progress
+    width: min(14rem, 100%)
+    height: 2px
+    margin-top: 0.8rem
+    background: rgba(255, 255, 255, 0.22)
+    border-radius: 2px
+    overflow: hidden
+
+    div
+      height: 100%
+      background: rgba(255, 255, 255, 0.85)
+      transition: width 1s linear
+
+  .plus-caption-controls
+    display: flex
+    align-items: center
+    gap: 0.4rem
+    margin-top: 0.7rem
+    font-size: 0.95rem
+    opacity: 0.6
+    transition: opacity 0.3s ease
+
+  &:hover .plus-caption-controls
+    opacity: 1
+
+// Right-hand slots mirror the caption.
+.Slot.topRight, .Slot.middleRight, .Slot.bottomRight
+  .plus-caption
+    text-align: right
+    margin-left: auto
+
+    .plus-caption-kicker, .plus-caption-controls
+      justify-content: flex-end
+
+    .plus-caption-progress
+      margin-left: auto
+
+.Slot.topCentre, .Slot.middleCentre, .Slot.bottomCentre
+  .plus-caption
+    text-align: center
+    margin: 0 auto
+
+    .plus-caption-kicker, .plus-caption-controls
+      justify-content: center
+
+    .plus-caption-progress
+      margin-left: auto
+      margin-right: auto
+
+@keyframes plusCaptionIn
+  from
+    opacity: 0
+    transform: translateY(6px)
+
+@media (prefers-reduced-motion: reduce)
+  .plus-caption
+    animation: none
+
+// Corner captions get the same breathing room as the Letterboxd card.
+.Slot.topLeft, .Slot.topRight, .Slot.bottomLeft, .Slot.bottomRight, .Slot.middleLeft, .Slot.middleRight
+  .plus-caption
+    margin: 2.5vh 3vw

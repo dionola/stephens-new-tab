@@ -4,6 +4,7 @@ import { CompanionNotice } from "../../shared/CompanionNotice";
 import { formatClock } from "../../shared/format";
 import { useSpotify } from "../../shared/spotify";
 import { MondPlayer } from "../../shared/MondPlayer";
+import { Caption } from "../../shared/Caption";
 import { API } from "../../types";
 import { Data, defaultData } from "./types";
 import "./Spotify.sass";
@@ -39,6 +40,16 @@ const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
 
   if (!status.running || !track) {
     if (data.hideWhenIdle) return null;
+    if (data.style === "caption")
+      return (
+        <div className="SpotifyWidget style-caption idle">
+          <div className="plus-caption size-sm">
+            <div className="plus-caption-kicker">
+              <span>{status.running ? "Nothing playing" : "Spotify is closed"}</span>
+            </div>
+          </div>
+        </div>
+      );
     return (
       <div className={`SpotifyWidget plus-card style-${data.style} idle`}>
         <span className="plus-muted">
@@ -68,6 +79,46 @@ const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
       </button>
     </div>
   );
+
+  if (data.style === "caption") {
+    return (
+      <div className={`SpotifyWidget style-caption ${status.playing ? "playing" : "paused"}`}>
+        <Caption
+          fadeKey={track.id}
+          kicker={
+            <>
+              <Equalizer playing={status.playing} /> {status.playing ? "Now playing" : "Paused"}
+            </>
+          }
+          aside={track.album}
+          title={track.name}
+          href={track.url ?? undefined}
+          sub={track.artist}
+          progress={data.showProgress && track.durationMs ? progressMs / track.durationMs : undefined}
+          controls={
+            data.showControls && (
+              <>
+                <button className="plus-icon-btn" aria-label="Previous" title="Previous" onClick={() => control("previous")}>
+                  <Icon name="skip-back" size="1em" />
+                </button>
+                <button className="plus-icon-btn" aria-label={status.playing ? "Pause" : "Play"} title={status.playing ? "Pause" : "Play"} onClick={() => control("playpause")}>
+                  <Icon name={status.playing ? "pause" : "play"} size="1em" />
+                </button>
+                <button className="plus-icon-btn" aria-label="Next" title="Next" onClick={() => control("next")}>
+                  <Icon name="skip-forward" size="1em" />
+                </button>
+                {data.showProgress && (
+                  <span className="SpotifyWidget-caption-time">
+                    {formatClock(progressMs)} / {formatClock(track.durationMs)}
+                  </span>
+                )}
+              </>
+            )
+          }
+        />
+      </div>
+    );
+  }
 
   if (data.style === "mond") {
     return <MondPlayer hideWhenIdle={data.hideWhenIdle} />;

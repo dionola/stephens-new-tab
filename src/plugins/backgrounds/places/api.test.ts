@@ -51,9 +51,18 @@ describe("places api", () => {
 describe("shortCaption", () => {
   it("turns file captions into headlines", () => {
     expect(shortCaption("018 Human looking at the stars during Perseids with the Milky Way in the background Photo by Giles Laurent")).toBe(
-      "Human looking at the stars during Perseids…",
+      "Human looking at the stars during Perseids",
     );
     expect(shortCaption("Orion Nebula - Hubble 2006 mosaic 18000")).toBe("Orion Nebula - Hubble");
     expect(shortCaption("Total solar eclipse")).toBe("Total solar eclipse");
+  });
+});
+
+describe("shortCaption natural breaks", () => {
+  it("cuts at a dash or comma before falling back to an ellipsis", () => {
+    expect(shortCaption("Dyrhólaey Peninsula - view from Road number 218 towards the sea")).toBe("Dyrhólaey Peninsula");
+    expect(shortCaption("Raftsundet, Lofoten, with Trolltindan in the morning light over water")).toBe("Raftsundet");
+    expect(shortCaption("Short title - fine")).toBe("Short title - fine");
+    expect(shortCaption("View of sunset over Eyjafjörður from the shore near Akureyri in June")).toBe("View of sunset over Eyjafjörður from the shore");
   });
 });

@@ -6,6 +6,8 @@ export type Data = {
   prompt: string;
   sync: boolean;
   suggestReminder: boolean;
+  /** Show the focus as an editorial caption. */
+  caption?: boolean;
 };
 
 export const defaultData: Data = {

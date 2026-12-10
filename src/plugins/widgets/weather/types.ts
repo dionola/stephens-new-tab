@@ -11,6 +11,8 @@ export type Data = Coordinates & {
   showDetails: boolean;
   /** Show a single sentence instead of icon + number. */
   sentence?: boolean;
+  /** Editorial caption: big temperature, conditions and place. */
+  caption?: boolean;
   units: "auto" | "si" | "us"; // `auto` has been removed, but may still be present in settings
 };
 

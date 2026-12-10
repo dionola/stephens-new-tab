@@ -4,7 +4,8 @@ import { useCachedEffect, useFormatMessages, useTime } from "../../../hooks";
 import { HOURS } from "../../../utils";
 import { Icon } from "../../../views/shared";
 import { getForecast } from "./api";
-import { findCurrent, weatherCodes, weatherSentence } from "./conditions";
+import { describeWeather, findCurrent, weatherCodes, weatherSentence } from "./conditions";
+import { Caption } from "../../shared/Caption";
 import { defaultData, Props } from "./types";
 import "./Weather.sass";
 
@@ -34,6 +35,24 @@ const Weather: React.FC<Props> = ({
 
   // Blank or loading state
   if (!conditions) return <div className="Weather">-</div>;
+
+  if (data.caption) {
+    const hour = time.getHours();
+    const t = Math.round(conditions.temperature);
+    const feels = Math.round(conditions.apparentTemperature);
+    return (
+      <div className="Weather Weather-caption">
+        <Caption
+          kicker={data.name || "Weather"}
+          aside={time.toLocaleDateString(undefined, { weekday: "long" })}
+          size="lg"
+          title={`${t}°`}
+          suffix={describeWeather(conditions.weatherCode, hour < 6 || hour >= 20)}
+          sub={`${feels !== t ? `Feels like ${feels}° · ` : ""}Humidity ${conditions.humidity}%`}
+        />
+      </div>
+    );
+  }
 
   if (data.sentence)
     return (

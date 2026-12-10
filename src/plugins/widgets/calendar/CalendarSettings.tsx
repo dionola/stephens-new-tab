@@ -9,6 +9,13 @@ const CalendarSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
   return (
     <div className="plus-settings">
       <label>
+        Style
+        <select value={data.style ?? "list"} onChange={(e) => setData({ ...data, style: e.target.value as Data["style"] })}>
+          <option value="list">List</option>
+          <option value="caption">Caption — just the next event, like a film title</option>
+        </select>
+      </label>
+      <label>
         <input type="checkbox" checked={data.showTomorrow} onChange={(e) => setData({ ...data, showTomorrow: e.target.checked })} /> Show tomorrow
       </label>
       <label>

@@ -5,6 +5,10 @@ import { Data, defaultData } from "./logic";
 const DailyFocusSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
   <div className="plus-settings">
     <label>
+      <input type="checkbox" checked={!!data.caption} onChange={(e) => setData({ ...data, caption: e.target.checked })} /> Show as a caption (big serif
+      title, like the Letterboxd film card)
+    </label>
+    <label>
       Prompt
       <input
         type="text"

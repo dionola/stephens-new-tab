@@ -122,7 +122,7 @@ test("ambience: idle hide, cinemascope frame, layers", async ({ page, errors }) 
   await page.mouse.move(10, 10);
   await expect(dash).not.toHaveClass(/plus-idle/);
   await expect(dash).toHaveClass(/plus-idle/, { timeout: 8000 });
-  await expect(page.locator(".Widgets")).toHaveCSS("opacity", "0", { timeout: 4000 });
+  await expect(page.locator(".Widget").first()).toHaveCSS("opacity", "0", { timeout: 4000 });
   await page.mouse.move(200, 200);
   await expect(dash).not.toHaveClass(/plus-idle/);
 });
@@ -140,4 +140,48 @@ test("quiet widget styles", async ({ page, errors }) => {
   await expect(page.locator(".PercentClock .plus-progress")).toHaveCount(0);
   await expect(page.locator(".StepsWidget.line")).toContainText(/steps/);
   await shot(page, "quiet-widgets");
+});
+
+test("captions: now playing, next event and today's focus", async ({ page, errors }) => {
+  const today = await page.evaluate(() => 0).then(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  });
+  await open(page, {
+    background: GRADIENT,
+    widgets: [
+      { key: "widget/spotify", position: "bottomLeft", data: { style: "caption", hideWhenIdle: false, showControls: true, showProgress: true } },
+      { key: "widget/apple-calendar", position: "bottomRight", data: { showTomorrow: true, hidden: [], hidePast: true, max: 8, style: "caption" } },
+      {
+        key: "widget/daily-focus",
+        position: "topLeft",
+        data: { focus: { text: "Finish the essay", date: today, done: false, updatedAt: Date.now() }, history: [], prompt: "?", sync: false, suggestReminder: false, caption: true },
+      },
+      { key: "widget/time", position: "middleCentre" },
+    ],
+    ambience: { idleHide: 5 },
+  });
+  const song = page.locator(".SpotifyWidget.style-caption");
+  await expect(song.locator(".plus-caption-title")).toHaveText(/Nights|Pink \+ White|Ivy/);
+  await expect(song.locator(".plus-caption-sub")).toHaveText("Frank Ocean");
+  await expect(page.locator(".CalendarWidget.style-caption .plus-caption-kicker")).toHaveText(/Now|In \d|Later|Today|Tomorrow/);
+  await expect(page.locator(".DailyFocus.style-caption .plus-caption-title")).toHaveText("Finish the essay");
+  await shot(page, "captions");
+
+  // Next track updates the caption
+  const before = await song.locator(".plus-caption-title").textContent();
+  await song.getByRole("button", { name: "Next" }).click();
+  await expect(song.locator(".plus-caption-title")).not.toHaveText(before!);
+
+  // Mark focus done
+  await page.locator(".DailyFocus").getByRole("button", { name: "Mark done" }).click();
+  await expect(page.locator(".DailyFocus .plus-caption-kicker")).toContainText("Done today");
+
+  // When idle, captions stay and the clock fades
+  await page.mouse.move(5, 5);
+  await expect(page.locator(".Dashboard")).toHaveClass(/plus-idle/, { timeout: 8000 });
+  await page.waitForTimeout(1800);
+  await expect(page.locator(".Widget", { has: page.locator(".Time, h1") }).first()).toHaveCSS("opacity", "0");
+  await expect(page.locator(".Widget", { has: song }).first()).toHaveCSS("opacity", "1");
+  await expect(song.locator(".plus-caption-controls")).toHaveCSS("opacity", "0");
 });

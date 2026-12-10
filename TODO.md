@@ -80,6 +80,8 @@ Everything here is optional: each item is a separate background/widget you can a
 - [x] Ambience: hide widgets when idle, slow drift (Ken Burns on every photo background), cinemascope frame, film grain, vignette, dim at night
 - [x] Quiet styles for chart widgets: Percent Clock "minimal", Steps "just a line of text"
 - [x] Command bar (⌘K or /): fuzzy commands with inline arguments — "remind …", "note …", "today …", "focus 50", "ask …" (Claude answers inline), next/previous background, scenes, ambience, themes, Spotify, web search / open URL
+- [x] Captions (Letterboxd-style title) for Spotify, Calendar next event, Weather, Daily Focus and Places photo credits; stay visible when idle
+- [x] Listening scene; Cinema shows the current song bottom right
 - [ ] Favourite / never-show-again for background photos and films
 - [ ] Command bar: search Notes and Reminders, "film" (open current film), pomodoro control
 

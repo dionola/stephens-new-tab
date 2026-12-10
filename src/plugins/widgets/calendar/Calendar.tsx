@@ -4,7 +4,8 @@ import { Icon } from "../../../views/shared";
 import { useCompanion } from "../../shared/companion";
 import { CompanionNotice } from "../../shared/CompanionNotice";
 import { API } from "../../types";
-import { CalEvent, Data, defaultData, groupEvents, nextUp } from "./types";
+import { CalEvent, Data, captionEvent, defaultData, groupEvents, nextUp } from "./types";
+import { Caption } from "../../shared/Caption";
 import "./Calendar.sass";
 
 const fmt = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
@@ -16,6 +17,27 @@ const Calendar: FC<API<Data>> = ({ data = defaultData }) => {
   const groups = groupEvents(events, data, now);
   const next = nextUp(events.filter((e) => !data.hidden.includes(e.calendar)), now);
   let budget = data.max;
+
+  if (data.style === "caption") {
+    if (error && !res) return null;
+    const pick = captionEvent(events.filter((e) => !data.hidden.includes(e.calendar)), now, fmt);
+    if (!pick) return null;
+    const { event: e } = pick;
+    return (
+      <div className="CalendarWidget style-caption">
+        <Caption
+          fadeKey={e.id}
+          kicker={
+            <>
+              <span className="CalendarWidget-dot" style={{ background: e.colour ?? "currentColor" }} /> {pick.kicker}
+            </>
+          }
+          title={e.title}
+          sub={[e.allDay ? "All day" : `${fmt(e.start)} – ${fmt(e.end)}`, e.location, e.calendar].filter(Boolean).join(" · ")}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="CalendarWidget plus-card">

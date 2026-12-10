@@ -70,15 +70,16 @@
 
 // Auto-hide: after a while only the wallpaper (and a film title) remains.
 .Dashboard
-  .Widgets, .Overlay, .Places-credit, .Letterboxd-controls, .Discover-shuffle,
+  .Widget, .Overlay, .Places-credit, .Letterboxd-controls, .Discover-shuffle, .plus-caption-controls,
   .Letterboxd-info > :not(.Letterboxd-title):not(.Letterboxd-kicker)
     transition: opacity 0.5s ease
 
   &.plus-idle
     cursor: none
 
-    .Widgets, .Overlay, .Places-credit, .Letterboxd-controls, .Discover-shuffle,
-    .Letterboxd-info > :not(.Letterboxd-title):not(.Letterboxd-kicker)
+    // Captions (now playing, next event…) stay like the film title; the rest fades.
+    .Widget:not(:has(.plus-caption)), .Overlay, .Places-credit, .Letterboxd-controls, .Discover-shuffle,
+    .plus-caption-controls, .Letterboxd-info > :not(.Letterboxd-title):not(.Letterboxd-kicker)
       opacity: 0
       pointer-events: none
       transition-duration: 1.6s
