@@ -129,7 +129,9 @@
   .SpotifyBackground-photo
     background-size: cover
     background-position: center 30%
-    filter: brightness(0.82) saturate(1.05)
+    // Adjustable in settings; scaled up a little so blurred edges don't show.
+    filter: blur(var(--photo-blur, 0px)) brightness(0.8) saturate(1.1)
+    transform: scale(1.08)
 
   &.has-photo .SpotifyBackground-vignette
     background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%), radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.35))

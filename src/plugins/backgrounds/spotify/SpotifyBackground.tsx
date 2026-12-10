@@ -21,12 +21,15 @@ export type Data = {
   showControls: boolean;
   /** "artist": a photo of the artist (Wikimedia Commons), falling back to the artwork. */
   photo?: "artist" | "artwork";
+  /** Blur on the artist photo, in px at a 1440px-wide screen (0 = sharp). */
+  photoBlur?: number;
 };
 
 export const defaultData: Data = {
   layout: "caption",
   showControls: true,
   photo: "artist",
+  photoBlur: 14,
 };
 
 type Cache = { last?: Track };
@@ -215,7 +218,11 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
         >
           <div
             className="SpotifyBackground-photo fullscreen"
-            style={{ backgroundImage: `url(${photo.src})` }}
+            style={{
+              backgroundImage: `url(${photo.src})`,
+              // Scales with the window so the look is the same at any size.
+              ["--photo-blur" as string]: `${((data.photoBlur ?? defaultData.photoBlur!) / 14.4).toFixed(2)}vw`,
+            }}
           />
         </div>
       )}

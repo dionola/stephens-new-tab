@@ -54,11 +54,13 @@ is always in the settings footer.
 
 ### Backgrounds
 
-- **Places**: Wikimedia Commons *featured pictures* in 142 topics, such as countries, cities, mountains, coasts
-  and architecture. Each one is credited, and no API key is needed.
+- **Photos** (Places): Wikimedia Commons *featured pictures* in 263 topics across 18 categories: nature,
+  architecture, 55 countries, 44 cities, animals, underwater, plants, sky and weather, space, art, abstract and
+  texture, food, transport, interiors, culture and seasons. Each one is credited, and no API key is needed.
 - **Now playing**: Spotify as the whole screen. It looks for a wide photo of the artist on Wikipedia, then on
   Wikimedia Commons, and picks a different one for each song. If none is found, it blurs Spotify's own artist picture
-  or the album art and takes the accent colour from it. Choosing this background applies the Listening layout.
+  or the album art and takes the accent colour from it. The photo is softly blurred so the song stands out; adjust it with *Photo blur*.
+  Choosing this background applies the Listening layout.
 - **Watchlist**: films from your public Letterboxd watchlist, full-bleed, with a serif caption.
 - **Discover**: a different small story each tab: a country, a public-domain painting, NASA's picture of the day,
   "on this day", a beautiful word, or an N5 kanji.

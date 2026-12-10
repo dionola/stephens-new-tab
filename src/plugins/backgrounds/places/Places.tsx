@@ -43,7 +43,7 @@ const Places: FC<API<Data, RotatingCache<Photo>>> = ({ data = defaultData, cache
         const batches = await Promise.all(
           picks.map((key) => {
             const topic = topicByKey(key) ?? ALL_TOPICS[0];
-            return fetchPhotos(topic.query, topic.name, imageWidth()).catch(() => [] as Photo[]);
+            return fetchPhotos(topic.query, topic.name, imageWidth(), topic.subject).catch(() => [] as Photo[]);
           }),
         );
         return shuffle(batches.flat()).slice(0, 24);

@@ -20,6 +20,20 @@ const Settings: FC<API<Data>> = ({ data = defaultData, setData }) => (
         <option value="artwork">Blurred album art</option>
       </select>
     </label>
+    {(data.photo ?? "artist") === "artist" && (
+      <label className="Studio-slider">
+        <span>Photo blur</span>
+        <input
+          type="range"
+          min="0"
+          max="40"
+          step="2"
+          value={data.photoBlur ?? defaultData.photoBlur}
+          onChange={(e) => setData({ ...data, photoBlur: Number(e.target.value) })}
+          aria-label="Photo blur"
+        />
+      </label>
+    )}
     <label>
       <input type="checkbox" checked={data.showControls} onChange={(e) => setData({ ...data, showControls: e.target.checked })} />{" "}
       Show playback controls

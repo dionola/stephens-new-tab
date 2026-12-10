@@ -77,7 +77,11 @@ export function cleanArtist(artist?: string | null): string | undefined {
 }
 
 /** Parse a Commons response into landscape photos suitable for a background. */
-export function parsePhotos(body: any, topic: string, minAspect = 1.3, strict = false): Photo[] {
+/**
+ * @param subject the topic is the subject itself (animals, food, art…), so don't
+ *   drop non-scenery titles
+ */
+export function parsePhotos(body: any, topic: string, minAspect = 1.3, strict = false, subject = false): Photo[] {
   const pages = Object.values(body?.query?.pages ?? {}) as any[];
   return pages
     .map((p) => {
@@ -96,19 +100,19 @@ export function parsePhotos(body: any, topic: string, minAspect = 1.3, strict = 
         topic,
       } as Photo;
     })
-    .filter((p): p is Photo => !!p && p.width / p.height >= minAspect && isScenery(p.title, strict));
+    .filter((p): p is Photo => !!p && p.width / p.height >= minAspect && (subject || isScenery(p.title, strict)));
 }
 
-export async function fetchPhotos(query: string, topic: string, width: number): Promise<Photo[]> {
+export async function fetchPhotos(query: string, topic: string, width: number, subject = false): Promise<Photo[]> {
   const offset = Math.floor(Math.random() * 3) * 50;
   let res = await fetch(buildSearchUrl(query, width, offset));
   let body = await res.json();
   const strict = query.startsWith("intitle:");
-  let photos = parsePhotos(body, topic, 1.3, strict);
+  let photos = parsePhotos(body, topic, 1.3, strict, subject);
   if (photos.length < 4 && offset > 0) {
     res = await fetch(buildSearchUrl(query, width, 0));
     body = await res.json();
-    photos = parsePhotos(body, topic, 1.3, strict);
+    photos = parsePhotos(body, topic, 1.3, strict, subject);
   }
   return photos;
 }
