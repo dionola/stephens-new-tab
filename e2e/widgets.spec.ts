@@ -46,10 +46,11 @@ test("theme presets change the accent and font variables", async ({ page, errors
 
 test("settings panel lists all Plus widgets", async ({ page, errors }) => {
   await open(page, {});
-  await page.getByTitle(/Customise|Settings/i).first().click();
-  const select = page.locator("select").filter({ hasText: "Add a new widget" }).first();
-  const options = await select.locator("option").allTextContents();
-  for (const name of ["Daily Focus", "Pomodoro", "Focus Mode", "Flashcards (SRS)", "Steps (Garmin)", "Habit Tracker", "World Clocks"]) {
-    expect(options.join("|")).toContain(name);
+  await page.getByTitle(/Settings/i).first().click();
+  await page.getByRole("tab", { name: "Widgets" }).click();
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  const names = (await page.locator(".Studio-picker .Studio-tile").allTextContents()).join("|");
+  for (const name of ["Today's focus", "Pomodoro", "Focus mode", "Flashcards", "Steps", "Habits", "World clocks", "Now playing", "Calendar"]) {
+    expect(names).toContain(name);
   }
 });

@@ -37,7 +37,7 @@ export async function streamClaude(
   try {
     res = await fetch(companionUrl() + "/claude/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Tabliss": "1" },
+      headers: { "Content-Type": "application/json", "X-Diurne": "1" },
       body: JSON.stringify(body),
       signal,
     });

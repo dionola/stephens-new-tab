@@ -158,7 +158,7 @@ export async function fetchArtistPhotos(artist: string, album: string | null, wi
 }
 
 // Small localStorage cache so each artist is looked up at most once a month.
-const KEY = "tablissPlus.artistPhotos.v2";
+const KEY = "diurne.artistPhotos.v2";
 const TTL = 30 * 86_400_000;
 
 export function cachedArtist(artist: string): ArtistResult | null {

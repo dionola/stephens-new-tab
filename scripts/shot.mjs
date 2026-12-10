@@ -12,12 +12,12 @@ const page = await browser.newPage({ viewport: { width: Number(w), height: Numbe
 page.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
 page.on("pageerror", (e) => console.log("pageerror:", e.message));
 await page.addInitScript(([c, fm]) => {
-  localStorage.setItem("tablissPlus.companionUrl", c);
-  if (fm) localStorage.setItem("tablissPlus.focusMode", JSON.stringify(fm));
+  localStorage.setItem("diurne.companionUrl", c);
+  if (fm) localStorage.setItem("diurne.focusMode", JSON.stringify(fm));
 }, [companion, state.focusMode ?? null]);
 await page.goto(url);
-await page.waitForFunction(() => !!window.__tablissPlus);
-await page.evaluate((s) => window.__tablissPlus.seed(s), state);
+await page.waitForFunction(() => !!window.__diurne);
+await page.evaluate((s) => window.__diurne.seed(s), state);
 await page.waitForTimeout(state.wait ?? 2500);
 await page.screenshot({ path: out });
 await browser.close();

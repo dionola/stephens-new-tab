@@ -1,15 +1,15 @@
 {
-  "short_name": "Tabliss",
-  "name": "Tabliss",
+  "short_name": "Diurne Tab",
+  "name": "Diurne Tab",
   "icons": [
     {
-      "src": "icons/icon-128.png",
+      "src": "icons/128.png",
       "sizes": "128x128",
       "type": "image/png"
     }
   ],
   "start_url": "./index.html",
   "display": "standalone",
-  "theme_color": "#3498db",
-  "background_color": "#ffffff"
+  "theme_color": "#16161a",
+  "background_color": "#16161a"
 }

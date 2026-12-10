@@ -39,14 +39,14 @@ test("calendar, notes, steps and ask claude", async ({ page, errors }) => {
 });
 
 test("companion offline shows a helpful notice, not a crash", async ({ page, errors }) => {
-  await page.addInitScript(() => localStorage.setItem("tablissPlus.companionUrl", "http://127.0.0.1:1"));
+  await page.addInitScript(() => localStorage.setItem("diurne.companionUrl", "http://127.0.0.1:1"));
   await open(page, { widgets: [{ key: "widget/reminders" }] });
-  await page.evaluate(() => localStorage.setItem("tablissPlus.companionUrl", "http://127.0.0.1:1"));
+  await page.evaluate(() => localStorage.setItem("diurne.companionUrl", "http://127.0.0.1:1"));
   await page.reload();
   await expect(page.getByText(/companion/i).first()).toBeVisible({ timeout: 10_000 });
 });
 
 test("companion rejects requests from other websites", async ({ request }) => {
-  const r = await request.get(`${COMPANION}/reminders`, { headers: { "X-Tabliss": "1", Origin: "https://evil.example" } });
+  const r = await request.get(`${COMPANION}/reminders`, { headers: { "X-Diurne": "1", Origin: "https://evil.example" } });
   expect(r.status()).toBe(403);
 });

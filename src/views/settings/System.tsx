@@ -1,5 +1,4 @@
 import React from "react";
-import { FormattedMessage } from "react-intl";
 import { db } from "../../db/state";
 import { useKey } from "../../lib/db/react";
 import TimeZoneInput from "../shared/timeZone/TimeZoneInput";
@@ -9,25 +8,8 @@ const System: React.FC = () => {
   const [timeZone, setTimeZone] = useKey(db, "timeZone");
 
   return (
-    <div>
-      <h2>
-        <FormattedMessage
-          id="settings"
-          defaultMessage="Settings"
-          description="Settings title"
-        />
-      </h2>
-
-      <label
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gridGap: "0 0.5rem",
-          gridTemplateColumns: "1fr 2fr",
-          width: "100%",
-          margin: 0,
-        }}
-      >
+    <>
+      <label className="Studio-row">
         <span>Language</span>
         <select
           value={locale}
@@ -171,20 +153,11 @@ const System: React.FC = () => {
         </select>
       </label>
 
-      <label
-        style={{
-          alignItems: "center",
-          display: "grid",
-          gridGap: "0 0.5rem",
-          gridTemplateColumns: "1fr 2fr",
-          width: "100%",
-          margin: 0,
-        }}
-      >
-        Time Zone
+      <label className="Studio-row">
+        <span>Time zone</span>
         <TimeZoneInput timeZone={timeZone} onChange={setTimeZone} />
       </label>
-    </div>
+    </>
   );
 };
 

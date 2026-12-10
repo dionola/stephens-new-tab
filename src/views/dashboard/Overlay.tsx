@@ -11,8 +11,8 @@ import "./Overlay.sass";
 
 const messages = defineMessages({
   settingsHint: {
-    id: "dashboard.settingsHint",
-    defaultMessage: "Customise Tabliss",
+    id: "dashboard.settingsHintPlain",
+    defaultMessage: "Settings",
     description: "Hover hint text for the settings icon",
   },
   focusHint: {

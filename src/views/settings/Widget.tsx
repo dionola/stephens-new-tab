@@ -1,125 +1,104 @@
 import React from "react";
 import { setWidgetDisplay } from "../../db/action";
 import { WidgetState } from "../../db/state";
-import { useToggle } from "../../hooks";
 import { getConfig } from "../../plugins";
-import { DownIcon, Icon, IconButton, RemoveIcon, UpIcon } from "../shared";
+import { Icon } from "../shared";
 import PluginContainer from "../shared/Plugin";
-import ToggleSection from "../shared/ToggleSection";
-import "./Widget.sass";
+import { POSITION_NAMES, entryFor } from "./catalogue";
 import WidgetDisplay from "./WidgetDisplay";
 
 interface Props {
   plugin: WidgetState;
+  open: boolean;
+  onToggle: () => void;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   onRemove: () => void;
 }
 
-const Widget: React.FC<Props> = ({
-  plugin,
-  onMoveDown,
-  onMoveUp,
-  onRemove,
-}) => {
-  const [isOpen, toggleIsOpen] = useToggle(onRemove === undefined);
-
-  const { description, name, settingsComponent } = getConfig(plugin.key);
-
+const Widget: React.FC<Props> = ({ plugin, open, onToggle, onMoveDown, onMoveUp, onRemove }) => {
+  const config = getConfig(plugin.key);
+  const entry = entryFor(plugin.key, config.name);
   const setDisplay = setWidgetDisplay.bind(null, plugin.id);
+  const [confirm, setConfirm] = React.useState(false);
 
   return (
-    <fieldset className="Widget">
-      <div className="title--buttons">
-        <IconButton onClick={onRemove} title="Remove widget">
-          <RemoveIcon />
-        </IconButton>
+    <li className={`Studio-item ${open ? "open" : ""}`}>
+      <button className="Studio-item-head" onClick={onToggle} aria-expanded={open}>
+        <Icon name={entry.icon} size={16} />
+        <span className="Studio-item-name">{entry.name}</span>
+        <span className="Studio-chip">{POSITION_NAMES[plugin.display.position] ?? ""}</span>
+        <Icon name="chevron-down" size={15} />
+      </button>
 
-        <IconButton
-          onClick={toggleIsOpen}
-          title={`${isOpen ? "Close" : "Edit"} widget settings`}
-        >
-          <Icon name="settings" />
-        </IconButton>
-
-        {onMoveDown && (
-          <IconButton onClick={onMoveDown} title="Move widget down">
-            <DownIcon />
-          </IconButton>
-        )}
-
-        {onMoveUp && (
-          <IconButton onClick={onMoveUp} title="Move widget up">
-            <UpIcon />
-          </IconButton>
-        )}
-
-        <h4 onClick={toggleIsOpen}>{name}</h4>
-        {!isOpen && <p>{description}</p>}
-      </div>
-
-      {isOpen && (
-        <div>
-          {settingsComponent && (
-            <div className="settings">
-              <PluginContainer id={plugin.id} component={settingsComponent} />
-            </div>
+      {open && (
+        <div className="Studio-item-body">
+          {config.settingsComponent && (
+            <PluginContainer id={plugin.id} component={config.settingsComponent} />
           )}
 
-          <ToggleSection name="Display Settings">
-            <WidgetDisplay display={plugin.display} onChange={setDisplay} />
-          </ToggleSection>
+          <h4>Placement</h4>
+          <WidgetDisplay display={plugin.display} onChange={setDisplay} />
 
-          <ToggleSection name="Font Settings">
-            <>
-              <label>
-                Font
-                <input
-                  type="text"
-                  value={plugin.display.fontFamily}
-                  onChange={(event) =>
-                    setDisplay({ fontFamily: event.target.value })
-                  }
-                />
-              </label>
+          <details className="Studio-more">
+            <summary>Font and colour</summary>
+            <label>
+              Font
+              <input
+                type="text"
+                value={plugin.display.fontFamily ?? ""}
+                placeholder="Theme font"
+                onChange={(e) => setDisplay({ fontFamily: e.target.value })}
+              />
+            </label>
+            <label>
+              Weight
+              <select
+                value={plugin.display.fontWeight ?? ""}
+                onChange={(e) =>
+                  setDisplay({ fontWeight: e.target.value ? Number(e.target.value) : undefined })
+                }
+              >
+                <option value="">Default</option>
+                <option value="100">Thin</option>
+                <option value="300">Light</option>
+                <option value="400">Regular</option>
+                <option value="500">Medium</option>
+                <option value="700">Bold</option>
+                <option value="900">Black</option>
+              </select>
+            </label>
+            <label className="Studio-row">
+              <span>Colour</span>
+              <input
+                type="color"
+                value={plugin.display.colour ?? "#ffffff"}
+                onChange={(e) => setDisplay({ colour: e.target.value })}
+              />
+            </label>
+          </details>
 
-              <label>
-                Weight
-                <select
-                  value={plugin.display.fontWeight}
-                  onChange={(event) =>
-                    setDisplay({
-                      fontWeight: event.target.value
-                        ? Number(event.target.value)
-                        : undefined,
-                    })
-                  }
-                >
-                  <option value="">Default</option>
-                  <option value="100">Thin</option>
-                  <option value="300">Light</option>
-                  <option value="400">Regular</option>
-                  <option value="500">Medium</option>
-                  <option value="700">Bold</option>
-                  <option value="900">Black</option>
-                </select>
-              </label>
-
-              <label>
-                Colour
-                <input
-                  type="color"
-                  value={plugin.display.colour ?? "#ffffff"}
-                  onChange={(event) =>
-                    setDisplay({ colour: event.target.value })
-                  }
-                />
-              </label>
-            </>
-          </ToggleSection>
+          <div className="Studio-item-actions">
+            <button className="Studio-icon" onClick={onMoveUp} disabled={!onMoveUp} title="Move up" aria-label="Move up">
+              <Icon name="arrow-up" size={15} />
+            </button>
+            <button className="Studio-icon" onClick={onMoveDown} disabled={!onMoveDown} title="Move down" aria-label="Move down">
+              <Icon name="arrow-down" size={15} />
+            </button>
+            <span className="plus-grow" />
+            {confirm ? (
+              <button className="Studio-ghost danger" onClick={onRemove}>
+                Remove {entry.name}?
+              </button>
+            ) : (
+              <button className="Studio-ghost" onClick={() => setConfirm(true)}>
+                <Icon name="trash-2" size={14} /> Remove
+              </button>
+            )}
+          </div>
         </div>
       )}
-    </fieldset>
+    </li>
   );
 };
 

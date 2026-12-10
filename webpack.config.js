@@ -115,7 +115,7 @@ if (!isWeb) {
 if (isWeb && isProduction) {
   config.plugins.push(
     new workbox.GenerateSW({
-      cacheId: "tabliss-cache",
+      cacheId: "diurne-cache",
       dontCacheBustURLsMatching: /\.\w{12}\./,
     }),
   );

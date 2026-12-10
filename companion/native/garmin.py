@@ -4,7 +4,7 @@
   garmin.py login          interactive sign-in (email, password, MFA); saves tokens
   garmin.py steps [days]   print JSON daily steps for the last N days (default 7)
 
-Tokens are stored in ~/.tabliss-companion/garmin-tokens (never your password).
+Tokens are stored in ~/.diurne/garmin-tokens (never your password).
 Uses the unofficial `garminconnect` library (Garmin has no personal API keys).
 """
 import json
@@ -13,7 +13,7 @@ import sys
 from datetime import date, timedelta
 from getpass import getpass
 
-TOKENS = os.path.expanduser(os.environ.get("TABLISS_GARMIN_TOKENS", "~/.tabliss-companion/garmin-tokens"))
+TOKENS = os.path.expanduser(os.environ.get("DIURNE_GARMIN_TOKENS", "~/.diurne/garmin-tokens"))
 
 
 def fail(code, message):

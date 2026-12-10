@@ -30,8 +30,8 @@ const exec = (cmd, args, timeout) =>
  * Runs the EventKit helper (compiled from native/events.swift on first use).
  * JXA access to Calendar.app is far too slow for real calendars.
  */
-export function nativeEventsRunner({ binDir = path.join(os.homedir(), ".tabliss-companion", "bin") } = {}) {
-  const bin = path.join(binDir, "tabliss-events");
+export function nativeEventsRunner({ binDir = path.join(os.homedir(), ".diurne", "bin") } = {}) {
+  const bin = path.join(binDir, "diurne-events");
   let building = null;
   const ensure = async () => {
     const fresh =

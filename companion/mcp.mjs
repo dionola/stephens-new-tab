@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
- * MCP (stdio) server for Tabliss Plus. Proxies tools to the companion server.
+ * MCP (stdio) server for Diurne Tab. Proxies tools to the companion server.
  *
- *   claude mcp add tabliss -s user -- node /path/to/companion/mcp.mjs
+ *   claude mcp add diurne -s user -- node /path/to/companion/mcp.mjs
  */
+import "./lib/legacy.mjs";
 import fs from "node:fs";
 import readline from "node:readline";
 import { pathToFileURL } from "node:url";
 import { TOOLS } from "./lib/mcp-tools.mjs";
 
-const BASE = process.env.TABLISS_COMPANION_URL || "http://127.0.0.1:4747";
+const BASE = process.env.DIURNE_COMPANION_URL || "http://127.0.0.1:4747";
 const PROTOCOL = "2025-06-18";
 
 export async function api(method, path, body) {
@@ -17,11 +18,11 @@ export async function api(method, path, body) {
   try {
     res = await fetch(BASE + path, {
       method,
-      headers: { "Content-Type": "application/json", "X-Tabliss": "1" },
+      headers: { "Content-Type": "application/json", "X-Diurne": "1" },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error(`Tabliss companion is not running at ${BASE}. Start it with: node companion/index.mjs`);
+    throw new Error(`Diurne Companion is not running at ${BASE}. Start it with: node companion/index.mjs`);
   }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error || `Companion error ${res.status}`);
@@ -36,9 +37,9 @@ export async function handle(msg, apiImpl = api) {
       return reply({
         protocolVersion: params?.protocolVersion || PROTOCOL,
         capabilities: { tools: {} },
-        serverInfo: { name: "tabliss", version: "1.0.0" },
+        serverInfo: { name: "diurne", version: "1.0.0" },
         instructions:
-          "Tools for the user's Tabliss Plus new tab: Apple Reminders, Apple Notes, Calendar, Spotify, Letterboxd watchlist, daily focus and focus mode.",
+          "Tools for the user's Diurne Tab (their browser new tab): Apple Reminders, Apple Notes, Calendar, Spotify, Letterboxd watchlist, daily focus and focus mode.",
       });
     case "ping":
       return reply({});

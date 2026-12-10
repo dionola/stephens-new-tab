@@ -1,37 +1,27 @@
 import React from "react";
 import { WidgetDisplay as WidgetDisplayType } from "../../db/state";
 import PositionInput from "./PositionInput";
-import "./WidgetDisplay.css";
 
 type Props = {
   display: WidgetDisplayType;
   onChange: (display: Partial<WidgetDisplayType>) => void;
 };
 
-const WidgetDisplay: React.FC<Props> = ({ display, onChange }) => {
-  return (
-    <div className="WidgetDisplay">
-      <PositionInput
-        value={display.position}
-        onChange={(position) => onChange({ position })}
+const WidgetDisplay: React.FC<Props> = ({ display, onChange }) => (
+  <div className="Studio-placement">
+    <PositionInput value={display.position} onChange={(position) => onChange({ position })} />
+    <label className="Studio-slider">
+      <span>Size</span>
+      <input
+        type="range"
+        value={display.fontSize ?? 24}
+        min="2"
+        max="100"
+        step="2"
+        onChange={(e) => onChange({ fontSize: Number(e.target.value) })}
       />
-
-      <label>
-        Size
-        <br />
-        <input
-          type="range"
-          value={display.fontSize}
-          min="2"
-          max="100"
-          step="2"
-          onChange={(event) =>
-            onChange({ fontSize: Number(event.target.value) })
-          }
-        />
-      </label>
-    </div>
-  );
-};
+    </label>
+  </div>
+);
 
 export default WidgetDisplay;

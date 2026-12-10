@@ -6,7 +6,7 @@ export const DEFAULT_COMPANION_URL = "http://127.0.0.1:4747";
 /** The companion URL can be overridden (e.g. by e2e tests) via localStorage. */
 export function companionUrl(): string {
   try {
-    return localStorage.getItem("tablissPlus.companionUrl") || DEFAULT_COMPANION_URL;
+    return localStorage.getItem("diurne.companionUrl") || DEFAULT_COMPANION_URL;
   } catch {
     return DEFAULT_COMPANION_URL;
   }
@@ -30,7 +30,7 @@ export async function companion<T = unknown>(
   try {
     res = await fetch(companionUrl() + path, {
       method: init.method ?? "GET",
-      headers: { "Content-Type": "application/json", "X-Tabliss": "1" },
+      headers: { "Content-Type": "application/json", "X-Diurne": "1" },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
       signal: init.signal,
     });

@@ -17,7 +17,7 @@ const StepsSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
     </label>
     <p className="plus-hint">
       Connect once in Terminal with <code>npm run garmin:login</code>. Garmin has no personal API keys, so this uses the
-      unofficial Garmin Connect login; only session tokens are stored, in ~/.tabliss-companion.
+      unofficial Garmin Connect login; only session tokens are stored, and only on this Mac.
     </p>
   </div>
 );

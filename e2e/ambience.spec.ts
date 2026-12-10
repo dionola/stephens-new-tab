@@ -38,7 +38,7 @@ test("command bar: reminders, focus mode and web fallbacks", async ({ page, erro
   await input.fill("focus 45");
   await page.keyboard.press("Enter");
   await expect(page.locator(".Palette-status")).toHaveText("Focus Mode on for 45 minutes");
-  const fm = await page.evaluate(() => JSON.parse(localStorage.getItem("tablissPlus.focusMode") || "{}"));
+  const fm = await page.evaluate(() => JSON.parse(localStorage.getItem("diurne.focusMode") || "{}"));
   expect(fm.active).toBe(true);
   expect(Math.round((fm.endsAt - fm.startedAt) / 60000)).toBe(45);
   // End it again (the mock companion's state is shared between tests)
@@ -78,13 +78,14 @@ test("scenes: apply, keep settings, undo", async ({ page, errors }) => {
     ],
   });
   await page.keyboard.press("s");
-  await expect(page.getByRole("heading", { name: "Scenes" })).toBeVisible();
+  await page.getByRole("tab", { name: "Scenes" }).click();
+  await expect(page.getByRole("tab", { name: "Scenes" })).toHaveAttribute("aria-selected", "true");
   await shot(page, "scenes-settings");
 
   await page.getByRole("button", { name: /^Deep work/ }).click();
   await expect(page.getByRole("button", { name: /^Deep work/ })).toHaveClass(/applied/);
   const after = await page.evaluate(() => {
-    const t = (window as any).__tablissPlus;
+    const t = (window as any).__diurne;
     return { bg: t.get("background").key, quote: t.get("widget/w1"), amb: t.get("data/plus-ambience") };
   });
   expect(after.bg).toBe("background/gradient"); // Deep work keeps the background
@@ -93,7 +94,7 @@ test("scenes: apply, keep settings, undo", async ({ page, errors }) => {
 
   await page.getByRole("button", { name: "Undo" }).click();
   const undone = await page.evaluate(() => {
-    const t = (window as any).__tablissPlus;
+    const t = (window as any).__diurne;
     return { quote: t.get("widget/w1"), time: t.get("widget/w0"), amb: t.get("data/plus-ambience") };
   });
   expect(undone.quote?.key).toBe("widget/message");
@@ -101,7 +102,7 @@ test("scenes: apply, keep settings, undo", async ({ page, errors }) => {
   expect(undone.amb.vignette).toBeFalsy();
 
   // Save the current layout as a custom scene
-  await page.getByPlaceholder("Save current layout as…").fill("Mornings");
+  await page.getByPlaceholder("Name this layout to keep it").fill("Mornings");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByRole("button", { name: /^Mornings/ })).toBeVisible();
 });
@@ -228,7 +229,45 @@ test("music: search and play a song, swap playlists, pin settings", async ({ pag
 
   // settings show pinned playlists and the connected account
   await page.keyboard.press("s");
+  await page.getByRole("tab", { name: "Background" }).click();
   await expect(page.getByText("Late night drives")).toBeVisible();
   await expect(page.getByText(/Connected\. ⌘K/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("settings sidebar: tabs, add and remove a widget, shuffle and undo", async ({ page, errors }) => {
+  await open(page, { background: GRADIENT, widgets: [{ key: "widget/time", position: "middleCentre" }] });
+  await page.keyboard.press("s");
+  const sidebar = page.getByRole("complementary", { name: "Settings" });
+  await expect(sidebar).toBeVisible();
+  await expect(sidebar).not.toContainText(/tabliss/i);
+
+  await page.getByRole("tab", { name: "Widgets" }).click();
+  await page.getByRole("button", { name: "Add a widget" }).click();
+  await page.getByLabel("Find a widget").fill("weath");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".Studio-item")).toHaveCount(2);
+  // the new widget opens with its settings; move it to the top right
+  await page.getByRole("radio", { name: "Top right" }).click();
+  await expect(page.locator(".Studio-item.open .Studio-chip")).toHaveText("Top right");
+  await shot(page, "settings-widgets");
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await page.getByRole("button", { name: /Remove Weather\?/ }).click();
+  await expect(page.locator(".Studio-item")).toHaveCount(1);
+
+  await page.getByRole("tab", { name: "Look" }).click();
+  await page.getByRole("radio", { name: "Solid" }).click();
+  expect(await page.evaluate(() => (window as any).__diurne.get("data/plus-theme").cardStyle)).toBe("solid");
+  await shot(page, "settings-look");
+
+  const before = await page.evaluate(() => JSON.stringify((window as any).__diurne.get("data/plus-theme")));
+  await page.getByRole("button", { name: /Shuffle/ }).click();
+  const shuffled = await page.evaluate(() => JSON.stringify((window as any).__diurne.get("data/plus-theme")));
+  expect(shuffled).not.toBe(before);
+  await page.getByRole("button", { name: /Undo/ }).click();
+  expect(await page.evaluate(() => JSON.stringify((window as any).__diurne.get("data/plus-theme")))).toBe(before);
+
+  await page.getByRole("button", { name: "Close settings" }).click();
+  await expect(sidebar).toHaveCount(0);
   expect(errors).toEqual([]);
 });

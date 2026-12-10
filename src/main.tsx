@@ -1,3 +1,4 @@
+import "./legacyRun";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { register as registerErrorHandler } from "./errorHandler";

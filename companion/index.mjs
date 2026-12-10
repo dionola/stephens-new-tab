@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Tabliss Plus companion: a tiny local server that lets the new tab talk to
+ * Diurne Companion: a tiny local server that lets the new tab talk to
  * macOS apps (Spotify, Reminders, Notes, Calendar), Letterboxd, Anki and Claude.
  *
  *   node companion/index.mjs            # real mode, port 4747
  *   node companion/index.mjs --mock     # deterministic demo data
  *   PORT=4848 node companion/index.mjs
  */
+import "./lib/legacy.mjs";
 import os from "node:os";
 import path from "node:path";
 import { runJxa } from "./lib/osa.mjs";
@@ -24,9 +25,9 @@ import { createGarmin, pythonRunner } from "./lib/garmin.mjs";
 import { createMockProviders, mockAsset } from "./lib/mock.mjs";
 
 const args = new Set(process.argv.slice(2));
-const mock = args.has("--mock") || process.env.TABLISS_COMPANION_MOCK === "1";
+const mock = args.has("--mock") || process.env.DIURNE_COMPANION_MOCK === "1";
 const port = Number(process.env.PORT) || (mock ? 4848 : 4747);
-const dataDir = process.env.TABLISS_DATA_DIR || path.join(os.homedir(), ".tabliss-companion");
+const dataDir = process.env.DIURNE_DATA_DIR || path.join(os.homedir(), ".diurne");
 const quiet = args.has("--quiet");
 
 const log = (...m) => quiet || console.log(new Date().toISOString(), ...m);
@@ -48,13 +49,13 @@ if (mock) {
     state: createState({ file: path.join(dataDir, "state.json") }),
     anki: createAnki(),
     garmin: createGarmin({ run: pythonRunner() }),
-    claude: process.env.TABLISS_DISABLE_CLAUDE ? null : createClaude({ workDir: path.join(dataDir, "claude"), port }),
+    claude: process.env.DIURNE_DISABLE_CLAUDE ? null : createClaude({ workDir: path.join(dataDir, "claude"), port }),
   };
 }
 
 const server = createServer(providers, { log });
 server.listen(port, "127.0.0.1", () => {
-  log(`Tabliss companion ${mock ? "(mock) " : ""}listening on http://127.0.0.1:${port}`);
+  log(`Diurne Companion ${mock ? "(mock) " : ""}listening on http://127.0.0.1:${port}`);
   if (!mock && !args.has("--no-warm")) {
     // Warm slow caches so the first new tab is instant.
     providers.reminders.warm();

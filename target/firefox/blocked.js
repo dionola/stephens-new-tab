@@ -1,4 +1,4 @@
-const KEY = "tablissPlus.focusMode";
+const KEY = "diurne.focusMode";
 const params = new URLSearchParams(location.search);
 const url = params.get("url");
 const pattern = params.get("pattern");

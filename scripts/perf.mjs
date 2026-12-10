@@ -6,10 +6,10 @@ for (let i = 0; i < 6; i++) {
   const ctx = await b.newContext();
   const page = await ctx.newPage();
   await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-  await page.addInitScript(() => { localStorage.setItem("tablissPlus.testHooks", "1"); localStorage.setItem("tablissPlus.companionUrl", "http://127.0.0.1:4848"); });
+  await page.addInitScript(() => { localStorage.setItem("diurne.testHooks", "1"); localStorage.setItem("diurne.companionUrl", "http://127.0.0.1:4848"); });
   await page.goto(process.env.APP_URL || "http://localhost:8777/");
-  await page.waitForFunction(() => !!window.__tablissPlus);
-  await page.evaluate(() => window.__tablissPlus.seed({ background: { key: "background/colour", data: { colour: "#223" } }, widgets: [{ key: "widget/daily-focus" }, { key: "widget/pomodoro", position: "topRight" }, { key: "widget/reminders", position: "topLeft" }] }));
+  await page.waitForFunction(() => !!window.__diurne);
+  await page.evaluate(() => window.__diurne.seed({ background: { key: "background/colour", data: { colour: "#223" } }, widgets: [{ key: "widget/daily-focus" }, { key: "widget/pomodoro", position: "topRight" }, { key: "widget/reminders", position: "topLeft" }] }));
   const t0 = Date.now();
   await page.reload();
   await page.getByTestId("pomodoro-time").waitFor();

@@ -11,16 +11,16 @@ type Seed = {
 /**
  * Test hooks used by Playwright e2e tests and the screenshot script to set up
  * a dashboard deterministically. Only installed in dev builds or when the
- * `tablissPlus.testHooks` localStorage flag is set.
+ * `diurne.testHooks` localStorage flag is set.
  */
 export function installTestHooks() {
   let enabled = DEV;
   try {
-    enabled ||= localStorage.getItem("tablissPlus.testHooks") === "1";
+    enabled ||= localStorage.getItem("diurne.testHooks") === "1";
   } catch {}
   if (!enabled) return;
 
-  (window as any).__tablissPlus = {
+  (window as any).__diurne = {
     seed(seed: Seed) {
       DB.atomic(db, (trx) => {
         for (const [key] of DB.prefix(db, "widget/")) DB.put(trx, key as `widget/${string}`, null as any);

@@ -74,3 +74,26 @@
   text-decoration: line-through
   text-decoration-thickness: 1px
   opacity: 0.7
+
+// In a side corner, line up with the edge like the clock above it.
+.Slot.topLeft, .Slot.middleLeft, .Slot.bottomLeft
+  .DailyFocus
+    text-align: left
+    .DailyFocus-input
+      text-align: left
+      width: 14em
+      padding-left: 0
+      border-bottom-width: 1px
+    .DailyFocus-suggest
+      margin-left: 0
+      font-size: 0.75em
+    .DailyFocus-row
+      justify-content: flex-start
+
+.Slot.topRight, .Slot.middleRight, .Slot.bottomRight
+  .DailyFocus
+    text-align: right
+    .DailyFocus-input
+      text-align: right
+    .DailyFocus-suggest
+      margin-right: 0

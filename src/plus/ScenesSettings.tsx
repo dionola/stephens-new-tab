@@ -7,7 +7,6 @@ import {
   RECIPES,
   SCENES_KEY,
   SavedScene,
-  UNDO_KEY,
   matchingRecipe,
 } from "./scenes";
 import {
@@ -16,7 +15,6 @@ import {
   capture,
   deleteScene,
   saveScene,
-  undoScene,
 } from "./sceneActions";
 import "./Scenes.sass";
 
@@ -27,9 +25,10 @@ const Toggle: React.FC<{
 }> = ({ k, label, hint }) => {
   const a = withDefaults(useValue(db, AMBIENCE_KEY));
   return (
-    <label className="Scenes-toggle">
+    <label className="Studio-switch">
       <input
         type="checkbox"
+        role="switch"
         checked={a[k]}
         onChange={(e) =>
           DB.put(db, AMBIENCE_KEY, { ...a, [k]: e.target.checked })
@@ -45,7 +44,6 @@ const Toggle: React.FC<{
 
 const ScenesSettings: React.FC = () => {
   const saved = (useValue(db, SCENES_KEY) as SavedScene[] | undefined) ?? [];
-  const canUndo = !!useValue(db, UNDO_KEY);
   const ambience = withDefaults(useValue(db, AMBIENCE_KEY));
   const [name, setName] = useState("");
   const [last, setLast] = useState<string | null>(null);
@@ -54,10 +52,9 @@ const ScenesSettings: React.FC = () => {
 
   return (
     <div className="Scenes plus-settings">
-      <h2>Scenes</h2>
-      <p className="Scenes-intro">
-        One click swaps the background, widgets and mood together. Your widget
-        settings are kept.
+      <p className="Studio-lede">
+        Background, widgets and mood in one click. Your settings are kept, and
+        Undo is always at the bottom.
       </p>
       <div className="Scenes-grid">
         {RECIPES.map((r) => (
@@ -112,34 +109,25 @@ const ScenesSettings: React.FC = () => {
         >
           <input
             type="text"
-            placeholder="Save current layout as…"
+            placeholder="Name this layout to keep it"
             value={name}
             maxLength={40}
             onChange={(e) => setName(e.target.value)}
           />
           <button
             type="submit"
-            className="button--secondary"
+            className="Studio-ghost"
             disabled={!name.trim()}
           >
             Save
           </button>
         </form>
-        <button
-          className="button--secondary"
-          disabled={!canUndo}
-          onClick={() => {
-            undoScene();
-            setLast(null);
-          }}
-        >
-          Undo
-        </button>
       </div>
 
-      <h3>Ambience</h3>
-      <label>
-        Hide widgets when idle
+      <section className="Studio-section">
+      <h3>Mood</h3>
+      <label className="Studio-row">
+        <span>Hide widgets when idle</span>
         <select
           value={ambience.idleHide}
           onChange={(e) =>
@@ -177,10 +165,7 @@ const ScenesSettings: React.FC = () => {
         label="Dim at night"
         hint="Darkens the wallpaper from 8pm, back by 7am"
       />
-      <p className="Scenes-tip">
-        Tip: press <kbd>⌘</kbd>
-        <kbd>K</kbd> on the new tab for the command bar.
-      </p>
+      </section>
     </div>
   );
 };

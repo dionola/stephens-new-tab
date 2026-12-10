@@ -15,12 +15,12 @@ const Calendar: FC<API<Data>> = ({ data = defaultData }) => {
   const { data: res, error } = useCompanion<{ events: CalEvent[] }>("/calendar", 5 * 60_000);
   const events = res?.events ?? [];
   const groups = groupEvents(events, data, now);
-  const next = nextUp(events.filter((e) => !data.hidden.includes(e.calendar)), now);
+  const next = nextUp(events.filter((e) => !(data.hidden ?? []).includes(e.calendar)), now);
   let budget = data.max;
 
   if (data.style === "caption") {
     if (error && !res) return null;
-    const pick = captionEvent(events.filter((e) => !data.hidden.includes(e.calendar)), now, fmt);
+    const pick = captionEvent(events.filter((e) => !(data.hidden ?? []).includes(e.calendar)), now, fmt);
     if (!pick) return null;
     const { event: e } = pick;
     return (

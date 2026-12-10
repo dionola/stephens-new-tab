@@ -35,6 +35,6 @@ const TOOL_LABELS: Record<string, string> = {
 };
 
 export function toolLabel(name: string): string {
-  const short = name.replace(/^mcp__tabliss__/, "");
+  const short = name.replace(/^mcp__(diurne|tabliss)__/, "");
   return TOOL_LABELS[short] ?? short.replace(/_/g, " ");
 }

@@ -92,19 +92,22 @@ export const SpotifyLibrarySettings: FC = () => {
         </button>
       </form>
 
-      <h5>Search inside the tab</h5>
       {account?.connected ? (
+        <>
+        <h5>Spotify account</h5>
         <p className="plus-hint">
           Connected. ⌘K → <code>play …</code> finds songs, artists and albums, and lists your own playlists.{" "}
           <a href="#" onClick={(e) => (e.preventDefault(), attempt(disconnectSpotify))}>
             Disconnect
           </a>
         </p>
+        </>
       ) : (
-        <>
+        <details className="SpotifyLibrary-connect">
+          <summary>Search Spotify from here instead of the app</summary>
           <p className="plus-hint">
-            Without this, <code>play …</code> opens Spotify's own search. To search here instead, connect your
-            account once (free, about two minutes):
+            Right now <code>play …</code> opens Spotify's own search. Connect your account once (free, about two
+            minutes) to see results and your playlists here:
           </p>
           <ol className="plus-hint SpotifyLibrary-steps">
             <li>
@@ -153,7 +156,7 @@ export const SpotifyLibrarySettings: FC = () => {
               )}
             </li>
           </ol>
-        </>
+        </details>
       )}
       {error && <p className="plus-hint plus-error">{error}</p>}
     </div>

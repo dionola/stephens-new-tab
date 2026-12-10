@@ -1,67 +1,30 @@
 import React from "react";
 import { WidgetPosition } from "../../db/state";
-import { Icon, IconButton } from "../shared";
-import "./PositionInput.css";
+import { POSITION_NAMES } from "./catalogue";
 
-const positions = [
-  {
-    value: "topLeft",
-    icon: "arrow-up-left",
-  },
-  {
-    value: "topCentre",
-    icon: "arrow-up",
-  },
-  {
-    value: "topRight",
-    icon: "arrow-up-right",
-  },
-  {
-    value: "middleLeft",
-    icon: "arrow-left",
-  },
-  {
-    value: "middleCentre",
-    icon: "move",
-  },
-  {
-    value: "middleRight",
-    icon: "arrow-right",
-  },
-  {
-    value: "bottomLeft",
-    icon: "arrow-down-left",
-  },
-  {
-    value: "bottomCentre",
-    icon: "arrow-down",
-  },
-  {
-    value: "bottomRight",
-    icon: "arrow-down-right",
-  },
-] as const;
+const POSITIONS = Object.keys(POSITION_NAMES) as WidgetPosition[];
 
 type Props = {
   value: WidgetPosition;
   onChange: (value: WidgetPosition) => void;
 };
 
+/** A tiny screen: click where the widget should sit. */
 const PositionInput: React.FC<Props> = ({ value, onChange }) => (
-  <div className="PositionInput">
-    <label>Position</label>
-
-    <div className="grid">
-      {positions.map((position) => (
-        <IconButton
-          key={position.value}
-          onClick={() => onChange(position.value)}
-          primary={value === position.value}
-        >
-          <Icon name={position.icon} />
-        </IconButton>
-      ))}
-    </div>
+  <div className="Studio-position" role="radiogroup" aria-label="Position">
+    {POSITIONS.map((p) => (
+      <button
+        key={p}
+        role="radio"
+        aria-checked={p === value}
+        aria-label={POSITION_NAMES[p]}
+        title={POSITION_NAMES[p]}
+        className={p === value ? "active" : ""}
+        onClick={() => onChange(p)}
+      >
+        <i />
+      </button>
+    ))}
   </div>
 );
 

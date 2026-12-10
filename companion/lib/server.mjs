@@ -222,7 +222,7 @@ export function createServer(p, { log = () => {} } = {}) {
     const headers = { Vary: "Origin" };
     if (origin && isAllowedOrigin(origin)) {
       headers["Access-Control-Allow-Origin"] = origin;
-      headers["Access-Control-Allow-Headers"] = "Content-Type, X-Tabliss";
+      headers["Access-Control-Allow-Headers"] = "Content-Type, X-Diurne, X-Tabliss";
       headers["Access-Control-Allow-Methods"] = "GET, POST, PATCH, OPTIONS";
       headers["Access-Control-Max-Age"] = "600";
     }
@@ -246,7 +246,7 @@ export function createServer(p, { log = () => {} } = {}) {
       res.writeHead(200, { "Content-Type": "image/svg+xml", "Access-Control-Allow-Origin": "*" });
       return res.end(p.mockAsset(asset[1], asset[2]));
     }
-    // Spotify sign-in is a browser round trip, so these two can't carry X-Tabliss.
+    // Spotify sign-in is a browser round trip, so these two can't carry X-Diurne.
     // /login only redirects to Spotify; /callback is bound to a one-time PKCE state.
     if (p.spotifyLibrary && req.method === "GET" && (url.pathname === "/spotify/login" || url.pathname === "/spotify/callback")) {
       const page = (title, body) => {
@@ -272,8 +272,9 @@ export function createServer(p, { log = () => {} } = {}) {
       return;
     }
     // Require a custom header so simple cross-site form posts can never reach us.
-    if (url.pathname !== "/health" && req.headers["x-tabliss"] !== "1") {
-      return send(403, { error: "Missing X-Tabliss header", code: "forbidden" });
+    // X-Tabliss: older builds of the tab, until they're reloaded.
+    if (url.pathname !== "/health" && req.headers["x-diurne"] !== "1" && req.headers["x-tabliss"] !== "1") {
+      return send(403, { error: "Missing X-Diurne header", code: "forbidden" });
     }
 
     let pathMatched = false;

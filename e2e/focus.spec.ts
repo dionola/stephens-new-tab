@@ -39,7 +39,7 @@ test("focus mode: start a session, overlay appears, end it", async ({ page, erro
   const overlay = page.getByRole("dialog", { name: "Focus mode" });
   await expect(overlay).toBeVisible();
   await shot(page, "focus-mode-overlay");
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("tablissPlus.focusMode") || "{}"));
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("diurne.focusMode") || "{}"));
   expect(stored.active).toBe(true);
   expect(stored.endsAt - Date.now()).toBeGreaterThan(24 * 60_000);
   await overlay.getByRole("button", { name: /End session/ }).click();
@@ -57,6 +57,6 @@ test("srs: review N5 kanji with keyboard", async ({ page, errors }) => {
   await page.getByRole("button", { name: /Show answer/ }).click();
   await page.getByRole("button", { name: /Easy/ }).click();
   await expect(page.getByText(/2 reviewed/)).toBeVisible();
-  const data = await page.evaluate(() => (window as any).__tablissPlus.get("data/w0"));
+  const data = await page.evaluate(() => (window as any).__diurne.get("data/w0"));
   expect(Object.keys(data.progress.states)).toHaveLength(2);
 });

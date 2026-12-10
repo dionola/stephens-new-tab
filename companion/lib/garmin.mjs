@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const SCRIPT = path.join(here, "..", "native", "garmin.py");
-export const VENV_PYTHON = path.join(os.homedir(), ".tabliss-companion", "venv", "bin", "python");
+export const VENV_PYTHON = path.join(os.homedir(), ".diurne", "venv", "bin", "python");
 
 /** Run the Garmin helper and parse its JSON output. */
 export function pythonRunner({ python = fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : "python3" } = {}) {

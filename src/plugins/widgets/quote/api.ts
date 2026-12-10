@@ -1,22 +1,6 @@
 import { API } from "../../types";
 import { Quote } from "./types";
 
-// Get developer excuse
-async function getDeveloperExcuse() {
-  try {
-    const res = await fetch("https://api.tabliss.io/v1/developer-excuses");
-    const body = await res.json();
-
-    return {
-      quote: body.data,
-    };
-  } catch (err) {
-    return {
-      quote: "Unable to get a new developer excuse.",
-    };
-  }
-}
-
 // Get quote of the day
 async function getQuoteOfTheDay(category?: string) {
   const res = await fetch(
@@ -87,11 +71,9 @@ export async function getQuote(
   loader.push();
 
   const data =
-    category === "developerexcuses"
-      ? await getDeveloperExcuse()
-      : category === "bible"
-        ? await getBibleVerse()
-        : await getQuoteOfTheDay(category);
+    category === "bible"
+      ? await getBibleVerse()
+      : await getQuoteOfTheDay(category === "developerexcuses" ? "inspire" : category);
 
   loader.pop();
 

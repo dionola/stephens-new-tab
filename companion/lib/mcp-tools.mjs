@@ -89,14 +89,14 @@ export const TOOLS = [
     description: "Films on a Letterboxd watchlist with runtime, rating, genres and synopsis. Use random=true to suggest something to watch.",
     inputSchema: obj(
       {
-        user: { type: "string", description: "Letterboxd username (defaults to TABLISS_LETTERBOXD_USER)" },
+        user: { type: "string", description: "Letterboxd username (defaults to DIURNE_LETTERBOXD_USER)" },
         random: { type: "boolean" },
         maxRuntime: { type: "number", description: "Only films at most this many minutes long" },
         limit: { type: "number" },
       },
     ),
     call: async (api, a) => {
-      const user = a.user || process.env.TABLISS_LETTERBOXD_USER;
+      const user = a.user || process.env.DIURNE_LETTERBOXD_USER;
       if (!user) throw new Error("No Letterboxd username given");
       const res = await api("GET", `/letterboxd/${encodeURIComponent(user)}`);
       let films = res.films.map(({ backdropSmall, fetchedAt, ...f }) => f);

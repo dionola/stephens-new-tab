@@ -1,5 +1,5 @@
 // Prints today's + upcoming calendar events as JSON using EventKit.
-// Usage: tabliss-events [days]
+// Usage: diurne-events [days]
 import EventKit
 import Foundation
 

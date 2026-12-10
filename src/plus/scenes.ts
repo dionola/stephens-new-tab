@@ -12,6 +12,7 @@ import type {
 } from "../db/state";
 import type { Theme } from "../theme/theme";
 import { Ambience, defaultAmbience } from "./ambience";
+import { defaultData as focusDefaults } from "../plugins/widgets/dailyFocus/logic";
 
 export type Snapshot = {
   background: BackgroundState;
@@ -95,18 +96,23 @@ export const RECIPES: Recipe[] = [
   {
     key: "listening",
     name: "Listening",
-    description: "What's playing, as a film-style title. Keeps your background.",
+    description: "The song, centred over a photo of the artist. Time and focus tucked bottom left.",
+    background: {
+      key: "background/spotify",
+      display: { blur: 0, luminosity: 0 },
+      data: { layout: "caption", showControls: true, photo: "artist" },
+    },
     widgets: [
+      { key: "widget/time", position: "bottomLeft", display: { fontSize: 9 } },
       {
-        key: "widget/spotify",
+        key: "widget/daily-focus",
         position: "bottomLeft",
-        data: { style: "caption", hideWhenIdle: false, showControls: true, showProgress: true },
-        require: { style: "caption" },
+        display: { fontSize: 13 },
+        data: { ...focusDefaults, caption: false },
       },
-      { key: "widget/time", position: "topRight", display: { fontSize: 11 } },
     ],
     theme: { cardStyle: "clear" },
-    ambience: { drift: true, vignette: true, idleHide: 15 },
+    ambience: { vignette: true, idleHide: 15 },
   },
   {
     key: "wander",

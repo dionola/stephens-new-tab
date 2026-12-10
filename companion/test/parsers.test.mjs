@@ -98,18 +98,18 @@ test("state: validates patches and persists", async () => {
 test("claude: parses stream-json lines", () => {
   assert.deepEqual(parseStreamLine('{"type":"system","subtype":"init","session_id":"s1"}'), [{ type: "session", sessionId: "s1" }]);
   assert.deepEqual(parseStreamLine('{"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"text_delta","text":"Hi"}}}'), [{ type: "text", text: "Hi" }]);
-  assert.deepEqual(parseStreamLine('{"type":"stream_event","event":{"type":"content_block_start","content_block":{"type":"tool_use","name":"mcp__tabliss__list_reminders"}}}'), [{ type: "tool", name: "mcp__tabliss__list_reminders" }]);
+  assert.deepEqual(parseStreamLine('{"type":"stream_event","event":{"type":"content_block_start","content_block":{"type":"tool_use","name":"mcp__diurne__list_reminders"}}}'), [{ type: "tool", name: "mcp__diurne__list_reminders" }]);
   assert.deepEqual(parseStreamLine("not json"), []);
   const done = parseStreamLine('{"type":"result","is_error":false,"session_id":"s1","total_cost_usd":0.01}');
   assert.equal(done[0].type, "done");
 });
 
-test("claude: CLI args are locked down to the tabliss MCP tools", () => {
+test("claude: CLI args are locked down to the diurne MCP tools", () => {
   const args = buildArgs({ prompt: "hi", mcpConfigPath: "/x/mcp.json" });
   assert.ok(args.includes("--strict-mcp-config"));
   const i = args.indexOf("--tools");
   assert.equal(args[i + 1], "");
-  assert.ok(args.includes("mcp__tabliss"));
+  assert.ok(args.includes("mcp__diurne"));
 });
 
 test("garmin: summarises days, streak and average", () => {
@@ -137,7 +137,7 @@ test("calendar & notes helpers", () => {
 
 test("mcp: initialize, list and call tools", async () => {
   const init = await handle({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } });
-  assert.equal(init.result.serverInfo.name, "tabliss");
+  assert.equal(init.result.serverInfo.name, "diurne");
   const list = await handle({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = list.result.tools.map((t) => t.name);
   for (const n of ["list_reminders", "now_playing", "set_focus", "garmin_steps"]) assert.ok(names.includes(n), n);

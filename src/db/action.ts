@@ -24,7 +24,7 @@ export const setBackground = (key: string): void => {
 // Widget actions
 
 /** Add a new widget */
-export const addWidget = (key: string): void => {
+export const addWidget = (key: string): string => {
   const id = createId();
   const widgets = selectWidgets();
   const order = widgets.length > 0 ? widgets[widgets.length - 1].order + 1 : 0;
@@ -34,6 +34,7 @@ export const addWidget = (key: string): void => {
     order,
     display: { position: "middleCentre" },
   });
+  return id;
 };
 
 /** Remove a widget */
@@ -91,7 +92,7 @@ export const importStore = (dump: any): void => {
     delete dump.version;
   } else if (dump.version > 3) {
     // Future version
-    throw new TypeError("Settings exported from an newer version of Tabliss");
+    throw new TypeError("These settings come from a newer version and can't be restored here");
   } else {
     // Unknown version
     throw new TypeError("Unknown settings version");

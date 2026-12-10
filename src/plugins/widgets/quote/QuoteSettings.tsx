@@ -26,25 +26,6 @@ const QuoteSettings: React.FC<Props> = ({ data = defaultData, setData }) => (
         They Said So
       </a>
     </p>
-    <h5>Hourly Quotes</h5>
-    <label>
-      <input
-        type="radio"
-        checked={data.category === "developerexcuses"}
-        onChange={() => setData({ category: "developerexcuses" })}
-      />{" "}
-      Developer Excuses
-    </label>
-    <p>
-      Powered by{" "}
-      <a
-        href="http://www.developerexcuses.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Developer Excuses
-      </a>
-    </p>
   </div>
 );
 

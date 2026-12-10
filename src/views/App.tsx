@@ -1,5 +1,4 @@
 import React from "react";
-import { defineMessages, useIntl } from "react-intl";
 import { usePushError } from "../api";
 import { UiContext } from "../contexts/ui";
 import { migrate } from "../db/migrate";
@@ -10,20 +9,12 @@ import { Settings } from "./settings";
 import Errors from "./shared/Errors";
 import StoreError from "./shared/StoreError";
 
-const messages = defineMessages({
-  pageTitle: {
-    id: "app.pageTitle",
-    description: "Page title that Tabliss displays in the title bar.",
-    defaultMessage: "New Tab",
-  },
-});
-
 const Root: React.FC = () => {
   // Set page title
-  const intl = useIntl();
   React.useEffect(() => {
-    document.title = intl.formatMessage(messages.pageTitle);
-  }, [intl]);
+    // The name isn't translated.
+    document.title = "Diurne Tab";
+  }, []);
 
   // Wait for storage to be ready before displaying
   const [ready, setReady] = React.useState(false);

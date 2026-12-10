@@ -1,127 +1,810 @@
+// Settings sidebar ("Studio"): a dark, frosted panel that floats over the
+// dashboard, one tab at a time. Plugin settings use plain labels/inputs, so
+// every control is styled here.
+
+$ink: #f1f1f3
+$muted: rgba(255, 255, 255, 0.56)
+$faint: rgba(255, 255, 255, 0.07)
+$line: rgba(255, 255, 255, 0.09)
+$field: rgba(255, 255, 255, 0.06)
+$accent: var(--plus-accent, #f5c26b)
+$radius: 10px
+
 .Settings
-    h1
-        margin: 2rem 0
+  position: fixed
+  inset: 0
+  z-index: 10
 
-        svg
-            fill: #3498db
-            width: 100%
+  .Settings-scrim
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 45%)
+    animation: studioFade 0.25s ease-out both
 
-    h2, h3, h4
-        color: #212121
+.Studio
+  position: absolute
+  top: 12px
+  bottom: 12px
+  left: 12px
+  width: min(384px, calc(100vw - 24px))
+  display: flex
+  flex-direction: column
+  color: $ink
+  font: 13.5px/1.45 -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", sans-serif
+  letter-spacing: 0
+  text-shadow: none
+  background: rgba(22, 22, 26, 0.8)
+  backdrop-filter: blur(30px) saturate(160%)
+  -webkit-backdrop-filter: blur(30px) saturate(160%)
+  border: 1px solid rgba(255, 255, 255, 0.08)
+  border-radius: 18px
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05)
+  overflow: hidden
+  animation: studioIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both
 
-    h2, h3
-        margin-bottom: 0
+  *
+    box-sizing: border-box
 
-    .plane
-        border-radius: 0 1rem 1rem 0
-        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25)
-        background-color: white
-        max-width: 100%
-        height: 100%
-        overflow-y: auto
-        padding: 0 1rem
-        position: absolute
-        width: 330px
-        transition: transform 0.15s ease-out
-
-    label
-        display: block
-        margin: 1rem 0
-
-        &:last-child
-            margin-bottom: 0
-
-    label + .info
-        font-size: 0.9em
-        margin-top: -0.75rem
-
-    input[type=email],
-    input[type=file],
-    input[type=number],
-    input[type=text],
-    input[type=time],
-    input[type=url],
-    textarea,
-    select
-        border: 1px solid #bdc3c7
-        border-radius: 0.2em
-        color: inherit
-        display: block
-        margin: 0.5em 0
-        padding: 0.5em
-        width: 100%
-        overflow: hidden
-
-        &.primary
-            background-color: #ecf0f1
-            border: 0.25em solid #ecf0f1
-
-        & + .input--error
-            display: none
-
-        &:invalid + .input--error
-            display: block
-
-    input[type=radio],
-    input[type=checkbox]
-        margin-right: 0.5rem
-
-    input[type=color]
-        display: block
-
-    .button
-        border: 0
-        border-radius: 2em
-        color: white
-        cursor: pointer
-        display: inline-block
-        padding: 0.5em 1em
-        text-decoration: none
-        transition: background 0.25s ease-out
-        text-align: center
-        font-weight: 500
-        &:disabled
-            background-color: #bdc3c7
-            cursor: default
-
-        &--primary
-            background-color: #3498db
-            &:hover
-                background: darken(#3498db, 10%)
-            &:active
-                background: darken(#3498db, 20%)
-
-        &--secondary
-            background: darken(#bdc3c7, 20%)
-            &:hover
-                background: darken(#bdc3c7, 30%)
-            &:active
-                background: darken(#bdc3c7, 40%)
-
-    hr
-        border: 1px solid #ecf0f1
-        margin: 1rem 0
-
-.button--icon
-    background-color: #ecf0f1
-    border: none
-    border-radius: 1em
-    display: inline-block
-    padding: 0.5em
-    line-height: 1
-    height: 2em
-    width: 2em
-    color: black
+  a
+    color: $accent
     cursor: pointer
-    transition: background-color 0.25s ease-out
-
+    text-decoration: none
     &:hover
-        background-color: #bdc3c7 !important
+      text-decoration: underline
 
+  code, kbd
+    font: 11.5px "SF Mono", ui-monospace, Menlo, monospace
+    background: $field
+    border: 1px solid $line
+    border-radius: 5px
+    padding: 1px 5px
+    color: $ink
+
+  button
+    font: inherit
+    color: inherit
+
+  // ---------- header ----------
+  .Studio-head
+    display: flex
+    align-items: center
+    gap: 4px
+    padding: 10px 10px 8px
+
+  .Studio-tabs
+    flex: 1
+    display: flex
+    gap: 2px
+
+    button
+      flex: 1
+      display: flex
+      flex-direction: column
+      align-items: center
+      gap: 3px
+      padding: 8px 0 6px
+      border: 0
+      border-radius: 10px
+      background: none
+      color: $muted
+      cursor: pointer
+      font-size: 10.5px
+      font-weight: 500
+      transition: background 0.15s, color 0.15s
+
+      i
+        display: flex
+
+      &:hover
+        color: $ink
+        background: $faint
+
+      &.active
+        color: $ink
+        background: rgba(255, 255, 255, 0.11)
+
+  .Studio-close, .Studio-icon
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    width: 30px
+    height: 30px
+    border: 0
+    border-radius: 9px
+    background: none
+    color: $muted
+    cursor: pointer
+    flex: none
+    &:hover:not(:disabled)
+      color: $ink
+      background: $faint
+    &:disabled
+      opacity: 0.3
+      cursor: default
+    i
+      display: flex
+
+  .Studio-close
+    align-self: flex-start
+    margin-top: 2px
+
+  // ---------- body ----------
+  .Studio-body
+    flex: 1
+    overflow-y: auto
+    padding: 8px 18px 24px
+    scrollbar-width: thin
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent
+    animation: studioTab 0.22s ease-out both
+    border-top: 1px solid $line
+
+  .Studio-lede
+    color: $muted
+    margin: 10px 0 14px
+
+  .Studio-section
+    margin-top: 20px
+    padding-top: 16px
+    border-top: 1px solid $line
+
+  h3
+    margin: 0 0 10px
+    font-size: 10.5px
+    font-weight: 600
+    text-transform: uppercase
+    letter-spacing: 0.12em
+    color: $muted
+
+  h4
+    margin: 16px 0 8px
+    font-size: 12px
+    font-weight: 600
+    color: rgba(255, 255, 255, 0.78)
+
+  h5
+    color: $muted
+
+  p
+    margin: 8px 0
+
+  hr
+    border: 0
+    border-top: 1px solid $line
+    margin: 14px 0
+
+  // ---------- controls (also used by every plugin's settings) ----------
+  label
+    display: block
+    margin: 12px 0
+    color: rgba(255, 255, 255, 0.78)
+    font-size: 12.5px
+
+  input[type=text], input[type=url], input[type=email], input[type=number],
+  input[type=time], input[type=date], input[type=password], input[type=search],
+  input:not([type]), textarea, select
+    display: block
+    width: 100%
+    margin: 6px 0 0
+    padding: 8px 10px
+    font: 13px/1.4 inherit
+    font-family: inherit
+    color: $ink
+    background: $field
+    border: 1px solid $line
+    border-radius: 8px
+    outline: none
+    transition: border-color 0.15s, background 0.15s
+    &::placeholder
+      color: rgba(255, 255, 255, 0.32)
+    &:focus
+      border-color: rgba(255, 255, 255, 0.28)
+      background: rgba(255, 255, 255, 0.09)
+
+  textarea
+    min-height: 6em
+    resize: vertical
+
+  select
+    appearance: none
+    -webkit-appearance: none
+    padding-right: 30px
+    cursor: pointer
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23aaa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    background-repeat: no-repeat
+    background-position: right 10px center
+    option
+      color: #111
+      background: #f4f4f4
+
+  // Every checkbox is a small switch
+  input[type=checkbox]
+    appearance: none
+    -webkit-appearance: none
+    position: relative
+    flex: none
+    width: 30px
+    height: 18px
+    margin: 0 8px 0 0
+    vertical-align: -4px
+    border-radius: 9px
+    background: rgba(255, 255, 255, 0.16)
+    cursor: pointer
+    transition: background 0.18s
+    &::after
+      content: ""
+      position: absolute
+      top: 2px
+      left: 2px
+      width: 14px
+      height: 14px
+      border-radius: 50%
+      background: #fff
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3)
+      transition: transform 0.18s cubic-bezier(0.3, 0.7, 0.3, 1)
+    &:checked
+      background: $accent
+      &::after
+        transform: translateX(12px)
+
+  input[type=radio]
+    accent-color: $accent
+    margin: 0 6px 0 0
+
+  input[type=range]
+    width: 100%
+    accent-color: $accent
+    margin: 6px 0 0
+
+  input[type=color]
+    width: 34px
+    height: 26px
+    padding: 0
+    border: 1px solid $line
+    border-radius: 7px
+    background: none
+    cursor: pointer
+
+  .button, button.button
+    display: inline-flex
+    align-items: center
+    gap: 6px
+    padding: 7px 14px
+    border: 0
+    border-radius: 999px
+    background: rgba(255, 255, 255, 0.12)
+    color: $ink
+    font-weight: 500
+    font-size: 12.5px
+    cursor: pointer
+    text-decoration: none
+    &:hover
+      background: rgba(255, 255, 255, 0.18)
+      text-decoration: none
+    &:disabled
+      opacity: 0.4
+      cursor: default
+
+  .button--primary
+    background: $accent
+    color: #15120c
+    &:hover
+      background: $accent
+      filter: brightness(1.08)
+
+  .button--icon
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    width: 28px
+    height: 28px
+    padding: 0
+    border: 0
+    border-radius: 8px
+    background: $faint
+    color: $ink
+    cursor: pointer
+    i
+      display: flex
+    svg
+      width: 15px
+      height: 15px
+    &:hover
+      background: rgba(255, 255, 255, 0.14)
     &.button--primary
-        background-color: #3498db !important
-        color: white
-        padding: 0.5em
+      background: $accent
+      color: #15120c
 
-        &:hover
-            background-color: darken(#3498db, 20%) !important
+  .plus-hint
+    color: $muted
+    font-size: 12px
+    line-height: 1.5
+    margin: 4px 0 10px
+
+  .plus-error
+    color: #ff9a8f
+
+  .plus-grow
+    flex: 1
+
+  // ---------- building blocks ----------
+  .Studio-row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 12px
+    > span
+      flex: none
+    select, input
+      width: auto
+      max-width: 62%
+      margin: 0
+
+  .Studio-switch
+    display: flex
+    align-items: flex-start
+    gap: 2px
+    margin: 10px 0
+    color: $ink
+    cursor: pointer
+    input
+      margin-top: 1px
+    small
+      display: block
+      color: $muted
+      font-size: 11.5px
+
+  .Studio-slider
+    display: grid
+    grid-template-columns: 74px 1fr
+    align-items: center
+    margin: 8px 0
+    input
+      margin: 0
+
+  .Studio-tiles
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: 6px
+    margin-top: 10px
+
+    &.small
+      gap: 5px
+
+  .Studio-tile
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
+    gap: 6px
+    min-height: 66px
+    padding: 10px 4px
+    border: 1px solid transparent
+    border-radius: 12px
+    background: $faint
+    color: rgba(255, 255, 255, 0.8)
+    cursor: pointer
+    font-size: 11.5px
+    font-weight: 500
+    text-align: center
+    transition: background 0.15s, border-color 0.15s, transform 0.15s
+    i
+      display: flex
+      opacity: 0.85
+    &:hover
+      background: rgba(255, 255, 255, 0.11)
+      color: $ink
+    &:active
+      transform: scale(0.97)
+    &.active
+      background: rgba(255, 255, 255, 0.14)
+      border-color: $accent
+      color: $ink
+      i
+        color: $accent
+        opacity: 1
+
+  .Studio-small, .Studio-tiles.small .Studio-tile
+    min-height: 56px
+
+  .Studio-add
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 8px
+    width: 100%
+    margin-top: 12px
+    padding: 11px
+    border: 1px dashed rgba(255, 255, 255, 0.2)
+    border-radius: 12px
+    background: none
+    color: rgba(255, 255, 255, 0.8)
+    cursor: pointer
+    font-weight: 500
+    i
+      display: flex
+    &:hover
+      border-color: $accent
+      color: $ink
+
+  .Studio-empty
+    text-align: center
+    color: $muted
+    padding: 24px 0
+
+  .Studio-search
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 0 4px 0 12px
+    border-radius: 10px
+    background: $field
+    border: 1px solid $line
+    i
+      display: flex
+      color: $muted
+    input
+      flex: 1
+      margin: 0
+      padding: 9px 0
+      border: 0
+      background: none
+      &:focus
+        background: none
+
+  .Studio-picker
+    border-top: 0
+    margin-top: 12px
+    padding-top: 0
+
+  // widget list
+  .Studio-list
+    list-style: none
+    margin: 12px 0 0
+    padding: 0
+    display: flex
+    flex-direction: column
+    gap: 6px
+
+  .Studio-item
+    border-radius: 12px
+    background: $faint
+    transition: background 0.15s
+    &.open
+      background: rgba(255, 255, 255, 0.09)
+      .Studio-item-head > i:last-child
+        transform: rotate(180deg)
+
+  .Studio-item-head
+    display: flex
+    align-items: center
+    gap: 10px
+    width: 100%
+    padding: 11px 12px
+    border: 0
+    background: none
+    cursor: pointer
+    text-align: left
+    i
+      display: flex
+      color: rgba(255, 255, 255, 0.7)
+    > i:last-child
+      color: $muted
+      transition: transform 0.2s
+    &:hover .Studio-item-name
+      color: #fff
+
+  .Studio-item-name
+    flex: 1
+    font-weight: 500
+
+  .Studio-chip
+    font-size: 11px
+    color: $muted
+    padding: 2px 8px
+    border-radius: 999px
+    background: rgba(255, 255, 255, 0.06)
+
+  .Studio-item-body
+    padding: 2px 14px 12px
+    border-top: 1px solid $line
+    animation: studioTab 0.2s ease-out both
+
+  .Studio-item-actions
+    display: flex
+    align-items: center
+    gap: 4px
+    margin-top: 12px
+    padding-top: 10px
+    border-top: 1px solid $line
+
+  .Studio-more
+    margin: 10px 0 0
+    summary
+      cursor: pointer
+      color: $muted
+      font-size: 12px
+      list-style: none
+      &::-webkit-details-marker
+        display: none
+      &::before
+        content: "+ "
+    &[open] summary::before
+      content: "− "
+
+  .Studio-placement
+    display: grid
+    grid-template-columns: auto 1fr
+    align-items: center
+    gap: 16px
+    .Studio-slider
+      grid-template-columns: 1fr
+      gap: 2px
+
+  .Studio-position
+    display: grid
+    grid-template-columns: repeat(3, 26px)
+    grid-template-rows: repeat(3, 18px)
+    gap: 2px
+    padding: 4px
+    border-radius: 7px
+    border: 1px solid rgba(255, 255, 255, 0.16)
+    background: rgba(0, 0, 0, 0.2)
+    button
+      display: flex
+      align-items: center
+      justify-content: center
+      border: 0
+      border-radius: 4px
+      background: none
+      cursor: pointer
+      padding: 0
+      i
+        width: 6px
+        height: 6px
+        border-radius: 50%
+        background: rgba(255, 255, 255, 0.25)
+        transition: all 0.15s
+      &:hover i
+        background: rgba(255, 255, 255, 0.6)
+      &.active i
+        width: 16px
+        height: 8px
+        border-radius: 3px
+        background: $accent
+
+  // look tab
+  .Studio-presets
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: 6px
+    margin-top: 12px
+
+  .Studio-preset
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: 2px
+    padding: 12px 4px 9px
+    border: 1px solid transparent
+    border-radius: 12px
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03))
+    cursor: pointer
+    transition: border-color 0.15s, background 0.15s
+    &:hover
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05))
+    &.active
+      border-color: $accent
+
+  .Studio-preset-sample
+    font-size: 22px
+    line-height: 1.1
+    font-weight: 500
+
+  .Studio-preset-name
+    font-size: 11px
+    color: $muted
+
+  .Studio-segmented
+    display: flex
+    gap: 2px
+    padding: 2px
+    margin: 8px 0
+    border-radius: 9px
+    background: rgba(0, 0, 0, 0.22)
+    button
+      flex: 1
+      padding: 6px 4px
+      border: 0
+      border-radius: 7px
+      background: none
+      color: $muted
+      cursor: pointer
+      font-size: 12px
+      font-weight: 500
+      &:hover
+        color: $ink
+      &.active
+        background: rgba(255, 255, 255, 0.14)
+        color: $ink
+
+  .Studio-fonts
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: 5px
+    button
+      padding: 9px 10px
+      border: 1px solid transparent
+      border-radius: 9px
+      background: $faint
+      cursor: pointer
+      text-align: left
+      font-size: 14px
+      white-space: nowrap
+      overflow: hidden
+      text-overflow: ellipsis
+      &:hover
+        background: rgba(255, 255, 255, 0.11)
+      &.active
+        border-color: $accent
+
+  .Studio-swatches
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 8px
+    margin: 4px 0 8px
+    button
+      width: 24px
+      height: 24px
+      padding: 0
+      border: 2px solid transparent
+      border-radius: 50%
+      cursor: pointer
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15)
+      transition: transform 0.15s
+      &:hover
+        transform: scale(1.12)
+      &.active
+        border-color: #fff
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4)
+
+  .Studio-swatch-custom
+    margin: 0
+    input
+      width: 24px
+      height: 24px
+      border-radius: 50%
+      overflow: hidden
+      border: 1px dashed rgba(255, 255, 255, 0.4)
+      &::-webkit-color-swatch-wrapper
+        padding: 0
+      &::-webkit-color-swatch, &::-moz-color-swatch
+        border: 0
+        border-radius: 50%
+
+  // more tab
+  .Studio-buttons
+    display: flex
+    flex-wrap: wrap
+    gap: 6px
+
+  .Studio-shortcuts
+    display: grid
+    grid-template-columns: auto 1fr
+    gap: 8px 14px
+    margin: 0
+    dt
+      white-space: nowrap
+    dd
+      margin: 0
+      color: $muted
+
+  // ---------- footer ----------
+  .Studio-foot
+    display: flex
+    align-items: center
+    gap: 6px
+    padding: 10px 12px
+    border-top: 1px solid $line
+    background: rgba(0, 0, 0, 0.14)
+
+  .Studio-shuffle
+    display: inline-flex
+    align-items: center
+    gap: 7px
+    padding: 8px 16px
+    border: 0
+    border-radius: 999px
+    background: $accent
+    color: #15120c !important
+    font-weight: 600
+    cursor: pointer
+    transition: filter 0.15s, transform 0.1s
+    &:hover
+      filter: brightness(1.08)
+    &:active
+      transform: scale(0.97)
+
+  .Studio-shuffle-icon
+    display: flex
+    animation: studioSpin 0.5s cubic-bezier(0.3, 0.7, 0.3, 1)
+    i
+      display: flex
+
+  .Studio-ghost
+    display: inline-flex
+    align-items: center
+    gap: 6px
+    padding: 7px 12px
+    border: 1px solid $line
+    border-radius: 999px
+    background: none
+    color: rgba(255, 255, 255, 0.82)
+    cursor: pointer
+    font-size: 12.5px
+    i
+      display: flex
+    &:hover:not(:disabled)
+      background: $faint
+      color: $ink
+    &:disabled
+      opacity: 0.35
+      cursor: default
+    &.danger
+      border-color: rgba(255, 120, 110, 0.5)
+      color: #ff9a8f
+
+  .Studio-keys
+    margin-left: auto
+    color: $muted
+    font-size: 11.5px
+    kbd
+      margin-right: 4px
+
+@keyframes studioIn
+  from
+    opacity: 0
+    transform: translateX(-14px) scale(0.99)
+  to
+    opacity: 1
+    transform: none
+
+@keyframes studioFade
+  from
+    opacity: 0
+
+@keyframes studioTab
+  from
+    opacity: 0
+    transform: translateY(4px)
+  to
+    opacity: 1
+    transform: none
+
+@keyframes studioSpin
+  from
+    transform: rotate(-180deg)
+  to
+    transform: none
+
+@media (prefers-reduced-motion: reduce)
+  .Studio, .Studio *, .Settings-scrim
+    animation: none !important
+    transition: none !important
+
+// Icons are sized by font-size (global `i svg { height: 1em }`).
+.Studio
+  i
+    font-size: 15px
+  .Studio-tabs i
+    font-size: 18px
+  .Studio-tile i
+    font-size: 21px
+  .Studio-tiles.small .Studio-tile i
+    font-size: 18px
+  .Studio-item-head i
+    font-size: 16px
+  .Studio-close i
+    font-size: 18px
+  .Studio-section:first-child
+    border-top: 0
+    margin-top: 6px
+    padding-top: 6px

@@ -1,9 +1,9 @@
 {
   "manifest_version": 2,
-  "name": "Tabliss Plus",
-  "short_name": "Tabliss+",
+  "name": "Diurne Tab",
+  "short_name": "Diurne Tab",
   "version": "2.6.0",
-  "description": "Tabliss with Focus Mode, Pomodoro, Spotify, Letterboxd, Apple Reminders/Notes/Calendar, SRS flashcards and Claude.",
+  "description": "A calm new tab from Diurne. Real photos, your film watchlist, what's playing, and your Mac's calendar, reminders and notes.",
   "applications": {
     "gecko": {
       "id": "tabliss-plus@local",

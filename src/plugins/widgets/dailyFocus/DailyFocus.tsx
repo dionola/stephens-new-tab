@@ -66,7 +66,7 @@ const DailyFocus: FC<API<Data>> = ({ data = defaultData, setData }) => {
   if (!focus || editing) {
     return (
       <div className="DailyFocus">
-        <h3 className="DailyFocus-prompt">{data.prompt}</h3>
+        <h3 className="DailyFocus-prompt">{data.prompt || defaultData.prompt}</h3>
         <input
           className="DailyFocus-input"
           aria-label="Today's focus"

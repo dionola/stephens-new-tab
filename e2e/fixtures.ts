@@ -19,14 +19,14 @@ export async function open(page: Page, seed: Seed, opts: { focusMode?: unknown; 
     ([c, fm]) => {
       if (sessionStorage.getItem("seeded")) return;
       localStorage.clear();
-      localStorage.setItem("tablissPlus.companionUrl", c as string);
-      if (fm) localStorage.setItem("tablissPlus.focusMode", JSON.stringify(fm));
+      localStorage.setItem("diurne.companionUrl", c as string);
+      if (fm) localStorage.setItem("diurne.focusMode", JSON.stringify(fm));
     },
     [COMPANION, opts.focusMode ?? null],
   );
   await page.goto("/");
-  await page.waitForFunction(() => !!(window as any).__tablissPlus);
-  await page.evaluate((s) => (window as any).__tablissPlus.seed(s), {
+  await page.waitForFunction(() => !!(window as any).__diurne);
+  await page.evaluate((s) => (window as any).__diurne.seed(s), {
     background: { key: "background/colour", data: { colour: "#2c3e50" } },
     ...seed,
   });

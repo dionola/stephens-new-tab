@@ -1,5 +1,5 @@
-/* Tabliss Plus — Focus Mode site blocker (a prompt, not a hard lock). */
-const KEY = "tablissPlus.focusMode";
+/* Focus Mode site blocker (a prompt, not a hard lock). */
+const KEY = "diurne.focusMode";
 const COMPANION = "http://127.0.0.1:4747";
 
 let state = null;
@@ -50,7 +50,7 @@ browser.storage.onChanged.addListener((changes, area) => {
 // Pick up focus mode started/stopped by Claude through the companion.
 async function pullCompanion() {
   try {
-    const res = await fetch(COMPANION + "/state", { headers: { "X-Tabliss": "1" } });
+    const res = await fetch(COMPANION + "/state", { headers: { "X-Diurne": "1" } });
     if (!res.ok) return;
     const remote = (await res.json()).focusMode;
     if (!state) await load();

@@ -1,8 +1,4 @@
 .Scenes
-  .Scenes-intro, .Scenes-tip
-    font-size: 0.9em
-    color: #666
-    margin: 0.3em 0 0.8em
 
   .Scenes-grid
     display: grid
@@ -17,11 +13,11 @@
     text-align: left
     padding: 0.8em 0.9em 0.75em
     border-radius: 0.7em
-    border: 1px solid rgba(0, 0, 0, 0.08)
+    border: 1px solid rgba(255, 255, 255, 0.06)
     color: #fff
     cursor: pointer
     font: inherit
-    min-height: 5.2em
+    min-height: 4.6em
     background: linear-gradient(140deg, #3b4a5a, #1d2530)
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08)
     transition: transform 0.15s ease, box-shadow 0.15s ease
@@ -31,7 +27,7 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16)
 
     &.applied
-      outline: 2px solid #f5c26b
+      outline: 2px solid var(--plus-accent, #f5c26b)
       outline-offset: 1px
 
     strong
@@ -60,8 +56,8 @@
       background: linear-gradient(150deg, #36306b, #1d1a3d 60%, #0d0c1f)
 
     &.saved
-      background: #f3f3f5
-      color: #222
+      background: rgba(255, 255, 255, 0.07)
+      color: #eee
       padding: 0
       flex-direction: row
       align-items: stretch
@@ -79,7 +75,7 @@
     all: unset
     cursor: pointer
     padding: 0.3em 0.6em
-    color: #999
+    color: rgba(255, 255, 255, 0.4)
     font-size: 1.1em
     &:hover
       color: #c33
@@ -90,9 +86,6 @@
     gap: 0.5em
     margin: 0.75em 0 0.5em
 
-    button
-      padding: 0.45em 0.8em
-      line-height: 1.2
 
     form
       flex: 1
@@ -104,27 +97,4 @@
       input
         flex: 1
         min-width: 0
-
-  .Scenes-toggle
-    display: flex
-    gap: 0.5em
-    align-items: flex-start
-    margin: 0.4em 0
-
-    input
-      margin-top: 0.25em
-
-    small
-      display: block
-      color: #777
-      font-size: 0.82em
-
-  kbd
-    font-family: inherit
-    font-size: 0.85em
-    padding: 0.05em 0.35em
-    border: 1px solid #ccc
-    border-bottom-width: 2px
-    border-radius: 0.3em
-    margin: 0 0.1em
-    background: #fafafa
+        margin: 0

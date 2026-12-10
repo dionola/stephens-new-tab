@@ -8,16 +8,16 @@ const Settings: FC<API<Data>> = ({ data = defaultData, setData }) => (
     <label>
       Layout
       <select value={data.layout === "caption-left" || data.layout === "ambient" ? data.layout : "caption"} onChange={(e) => setData({ ...data, layout: e.target.value as Data["layout"] })}>
-        <option value="caption">Caption with album art, centred</option>
-        <option value="caption-left">Caption with album art, bottom left</option>
-        <option value="ambient">Ambient (blurred artwork only)</option>
+        <option value="caption">Centred</option>
+        <option value="caption-left">Bottom left</option>
+        <option value="ambient">Artwork only, no text</option>
       </select>
     </label>
     <label>
       Background
       <select value={data.photo ?? "artist"} onChange={(e) => setData({ ...data, photo: e.target.value as Data["photo"] })}>
-        <option value="artist">Photo of the artist (Wikimedia Commons), else blurred artwork</option>
-        <option value="artwork">Blurred album artwork</option>
+        <option value="artist">Photo of the artist</option>
+        <option value="artwork">Blurred album art</option>
       </select>
     </label>
     <label>
@@ -25,8 +25,8 @@ const Settings: FC<API<Data>> = ({ data = defaultData, setData }) => (
       Show playback controls
     </label>
     <p className="plus-hint">
-      Artist photos come from the artist's Wikipedia page (looked up once per artist, cached for a month). Not every
-      artist has a good one, so it falls back to Spotify's own picture of them, blurred.
+      Real photos of whoever's playing, from Wikimedia Commons. If there isn't a good one, Spotify's own picture of
+      them, blurred.
     </p>
     <SpotifyLibrarySettings />
   </div>

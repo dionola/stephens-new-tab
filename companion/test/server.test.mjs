@@ -7,7 +7,7 @@ import { createMockProviders } from "../lib/mock.mjs";
 
 let server;
 let base;
-const H = { "X-Tabliss": "1" };
+const H = { "X-Diurne": "1" };
 const ranScripts = [];
 
 before(async () => {
@@ -43,7 +43,7 @@ test("health needs no header", async () => {
   assert.equal((await r.json()).ok, true);
 });
 
-test("rejects requests without X-Tabliss", async () => {
+test("rejects requests without X-Diurne", async () => {
   const r = await fetch(`${base}/reminders`);
   assert.equal(r.status, 403);
 });
@@ -61,7 +61,7 @@ test("CORS preflight for the extension", async () => {
   const r = await fetch(`${base}/reminders`, { method: "OPTIONS", headers: { Origin: "moz-extension://abc" } });
   assert.equal(r.status, 204);
   assert.equal(r.headers.get("access-control-allow-origin"), "moz-extension://abc");
-  assert.match(r.headers.get("access-control-allow-headers"), /X-Tabliss/);
+  assert.match(r.headers.get("access-control-allow-headers"), /X-Diurne/);
 });
 
 test("spotify status through a fake osascript", async () => {

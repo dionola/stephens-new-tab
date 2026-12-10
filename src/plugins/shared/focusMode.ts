@@ -20,8 +20,8 @@ export type FocusModeState = {
   updatedAt: number;
 };
 
-export const FOCUS_MODE_KEY = "tablissPlus.focusMode";
-const EVENT = "tablissplus:focusmode";
+export const FOCUS_MODE_KEY = "diurne.focusMode";
+const EVENT = "diurne:focusmode";
 
 export const DEFAULT_BLOCKLIST = [
   "youtube.com",

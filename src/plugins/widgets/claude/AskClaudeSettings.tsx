@@ -27,7 +27,7 @@ const AskClaudeSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
     </label>
     <p className="plus-hint">
       Runs your local <code>claude</code> CLI through the companion, so it uses your existing Claude login. Claude can use the
-      Tabliss tools (reminders, notes, calendar, Spotify, watchlist, focus) but nothing else on your computer.
+      new-tab tools (reminders, notes, calendar, Spotify, watchlist, focus) but nothing else on your computer.
     </p>
   </div>
 );

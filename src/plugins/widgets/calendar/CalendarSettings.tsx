@@ -30,8 +30,8 @@ const CalendarSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
         <label key={c}>
           <input
             type="checkbox"
-            checked={!data.hidden.includes(c)}
-            onChange={(e) => setData({ ...data, hidden: e.target.checked ? data.hidden.filter((h) => h !== c) : [...data.hidden, c] })}
+            checked={!(data.hidden ?? []).includes(c)}
+            onChange={(e) => setData({ ...data, hidden: e.target.checked ? (data.hidden ?? []).filter((h) => h !== c) : [...(data.hidden ?? []), c] })}
           />{" "}
           {c}
         </label>

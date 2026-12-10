@@ -1,12 +1,12 @@
 import React from "react";
 import { db } from "../db/state";
 import { useKey } from "../lib/db/react";
-import { ACCENTS, CardStyle, FONTS, Theme, defaultTheme } from "./theme";
+import { ACCENTS, CardStyle, FONTS, Theme, defaultTheme, fontStack } from "./theme";
 
 const CARD_STYLES: { key: CardStyle; name: string }[] = [
-  { key: "glass", name: "Frosted glass" },
-  { key: "clear", name: "Clear (text on wallpaper, Rainmeter-style)" },
-  { key: "solid", name: "Solid dark" },
+  { key: "clear", name: "Clear" },
+  { key: "glass", name: "Frosted" },
+  { key: "solid", name: "Solid" },
   { key: "outline", name: "Outline" },
 ];
 
@@ -19,71 +19,115 @@ export const PRESETS: { name: string; theme: Partial<Theme> }[] = [
   { name: "Photo Match", theme: { cardStyle: "glass", photoMatch: true } },
 ];
 
+const Segmented = <T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+}: {
+  value: T;
+  options: { key: T; name: string }[];
+  onChange: (v: T) => void;
+  label: string;
+}) => (
+  <div className="Studio-segmented" role="radiogroup" aria-label={label}>
+    {options.map((o) => (
+      <button key={o.key} role="radio" aria-checked={o.key === value} className={o.key === value ? "active" : ""} onClick={() => onChange(o.key)}>
+        {o.name}
+      </button>
+    ))}
+  </div>
+);
+
+const samePreset = (theme: Theme, p: Partial<Theme>) =>
+  Object.entries({ ...defaultTheme, ...p }).every(([k, v]) => (theme as any)[k] === v);
+
 const ThemeSettings: React.FC = () => {
   const [stored, setStored] = useKey(db, "data/plus-theme");
   const theme = { ...defaultTheme, ...(stored as Partial<Theme> | undefined) };
   const set = (patch: Partial<Theme>) => setStored({ ...theme, ...patch });
 
   return (
-    <div className="ThemeSettings plus-settings">
-      <h2>Theme</h2>
-      <div className="ThemeSettings-presets">
-        {PRESETS.map((p) => (
-          <button key={p.name} className="button--secondary" onClick={() => set({ ...defaultTheme, ...p.theme })}>
-            {p.name}
-          </button>
-        ))}
+    <div className="ThemeSettings">
+      <div className="Studio-presets">
+        {PRESETS.map((p) => {
+          const t = { ...defaultTheme, ...p.theme };
+          return (
+            <button
+              key={p.name}
+              className={`Studio-preset ${samePreset(theme, p.theme) ? "active" : ""}`}
+              onClick={() => set({ ...defaultTheme, ...p.theme })}
+            >
+              <span className="Studio-preset-sample" style={{ fontFamily: fontStack(t.font), color: t.photoMatch ? undefined : t.accent }}>
+                12:30
+              </span>
+              <span className="Studio-preset-name">{p.name}</span>
+            </button>
+          );
+        })}
       </div>
-      <label>
-        Widget style
-        <select value={theme.cardStyle} onChange={(e) => set({ cardStyle: e.target.value as CardStyle })}>
-          {CARD_STYLES.map((c) => (
-            <option key={c.key} value={c.key}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Font
-        <select value={theme.font} onChange={(e) => set({ font: e.target.value })}>
+
+      <section className="Studio-section">
+        <h3>Widgets</h3>
+        <Segmented label="Widget style" value={theme.cardStyle} options={CARD_STYLES} onChange={(cardStyle) => set({ cardStyle })} />
+        <Segmented
+          label="Corners"
+          value={theme.corners}
+          options={[
+            { key: "round", name: "Round" },
+            { key: "soft", name: "Soft" },
+            { key: "square", name: "Square" },
+          ]}
+          onChange={(corners) => set({ corners })}
+        />
+        <label className="Studio-switch">
+          <input type="checkbox" role="switch" checked={theme.textShadow} onChange={(e) => set({ textShadow: e.target.checked })} />
+          <span>Soft text shadow</span>
+        </label>
+      </section>
+
+      <section className="Studio-section">
+        <h3>Font</h3>
+        <div className="Studio-fonts" role="radiogroup" aria-label="Font">
           {FONTS.map((f) => (
-            <option key={f.key} value={f.key}>
-              {f.name}
-            </option>
+            <button
+              key={f.key}
+              role="radio"
+              aria-checked={f.key === theme.font}
+              className={f.key === theme.font ? "active" : ""}
+              style={{ fontFamily: f.stack }}
+              onClick={() => set({ font: f.key })}
+            >
+              {f.name.replace(/\s*\(.*\)$/, "")}
+            </button>
           ))}
-        </select>
-      </label>
-      <label>
-        Corners
-        <select value={theme.corners} onChange={(e) => set({ corners: e.target.value as Theme["corners"] })}>
-          <option value="round">Round</option>
-          <option value="soft">Soft</option>
-          <option value="square">Square</option>
-        </select>
-      </label>
-      <div>
-        Accent colour
-        <div className="ThemeSettings-swatches">
+        </div>
+      </section>
+
+      <section className="Studio-section">
+        <h3>Colour</h3>
+        <div className="Studio-swatches">
           {ACCENTS.map((a) => (
             <button
               key={a}
               aria-label={`Accent ${a}`}
-              className={a === theme.accent ? "selected" : ""}
+              className={!theme.photoMatch && a === theme.accent ? "active" : ""}
               style={{ background: a }}
               onClick={() => set({ accent: a, photoMatch: false })}
             />
           ))}
-          <input type="color" value={theme.accent} onChange={(e) => set({ accent: e.target.value, photoMatch: false })} />
+          <label className="Studio-swatch-custom" title="Any colour">
+            <input type="color" value={theme.accent} onChange={(e) => set({ accent: e.target.value, photoMatch: false })} />
+          </label>
         </div>
-      </div>
-      <label>
-        <input type="checkbox" checked={theme.photoMatch} onChange={(e) => set({ photoMatch: e.target.checked })} /> Photo Match —
-        pick the accent from the background photo
-      </label>
-      <label>
-        <input type="checkbox" checked={theme.textShadow} onChange={(e) => set({ textShadow: e.target.checked })} /> Soft text shadow
-      </label>
+        <label className="Studio-switch">
+          <input type="checkbox" role="switch" checked={theme.photoMatch} onChange={(e) => set({ photoMatch: e.target.checked })} />
+          <span>
+            Match the photo
+            <small>Take the colour from the background</small>
+          </span>
+        </label>
+      </section>
     </div>
   );
 };

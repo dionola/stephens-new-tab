@@ -1,38 +1,35 @@
 import React from "react";
 
+/** Ask the browser to keep settings even when it's short on space. */
 const Persist: React.FC = () => {
+  const [persisted, setPersisted] = React.useState(true); // hidden until known
   const [error, setError] = React.useState(false);
-  const [persisted, setPersisted] = React.useState(true); // Hide until we know otherwise
 
   React.useEffect(() => {
-    if (navigator.storage) navigator.storage.persisted().then(setPersisted);
+    navigator.storage?.persisted().then(setPersisted);
   }, []);
 
   if (persisted) return null;
 
-  const handleClick = () => {
-    navigator.storage
-      .persist()
-      .then((persisted) =>
-        persisted ? setPersisted(persisted) : setError(true),
-      );
-  };
-
   return (
-    <div className="Widget" style={{ textAlign: "center" }}>
-      <h4>Persist Settings</h4>
-      <p>
-        Would you like Tabliss to ask your browser to save your setting
-        permanently?
-      </p>
+    <p className="plus-hint">
       {error ? (
-        <p>Could not persist settings at this time.</p>
+        "Your browser declined to keep settings permanently."
       ) : (
-        <button className="button button--primary" onClick={handleClick}>
-          Persist Settings
-        </button>
+        <>
+          Your browser may clear settings when space runs low.{" "}
+          <a
+            onClick={() =>
+              navigator.storage
+                .persist()
+                .then((ok) => (ok ? setPersisted(true) : setError(true)))
+            }
+          >
+            Keep them permanently
+          </a>
+        </>
       )}
-    </div>
+    </p>
   );
 };
 

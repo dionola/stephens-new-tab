@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export const SYSTEM_PROMPT = `You are the assistant living in the user's browser new tab page (Tabliss Plus).
+export const SYSTEM_PROMPT = `You are the assistant living in the user's browser new tab page (Diurne Tab).
 Keep answers short and skimmable: a few sentences or a tight list. Use plain Markdown.
-You have "tabliss" MCP tools for the user's Apple Reminders, Apple Notes, Spotify, Calendar,
+You have "diurne" MCP tools for the user's Apple Reminders, Apple Notes, Spotify, Calendar,
 Letterboxd watchlist, and today's focus. Use them when the question is about those things.
 Only change data (add/complete reminders, create notes, control Spotify, set focus) when the user asks.`;
 
@@ -28,7 +28,7 @@ export function buildArgs({ prompt, sessionId, mcpConfigPath, model, context }) 
     "",
   ];
   if (mcpConfigPath) {
-    args.push("--mcp-config", mcpConfigPath, "--strict-mcp-config", "--allowedTools", "mcp__tabliss");
+    args.push("--mcp-config", mcpConfigPath, "--strict-mcp-config", "--allowedTools", "mcp__diurne");
   }
   if (model) args.push("--model", model);
   if (sessionId) args.push("--resume", sessionId);
@@ -84,12 +84,12 @@ export function createClaude({ workDir, port, spawnImpl = spawn, bin = findClaud
     mcpConfigPath,
     JSON.stringify({
       mcpServers: {
-        tabliss: {
+        diurne: {
           command: process.execPath,
           args: [path.join(here, "..", "mcp.mjs")],
           env: {
-            TABLISS_COMPANION_URL: `http://127.0.0.1:${port}`,
-            ...(process.env.TABLISS_LETTERBOXD_USER ? { TABLISS_LETTERBOXD_USER: process.env.TABLISS_LETTERBOXD_USER } : {}),
+            DIURNE_COMPANION_URL: `http://127.0.0.1:${port}`,
+            ...(process.env.DIURNE_LETTERBOXD_USER ? { DIURNE_LETTERBOXD_USER: process.env.DIURNE_LETTERBOXD_USER } : {}),
           },
         },
       },
@@ -101,7 +101,7 @@ export function createClaude({ workDir, port, spawnImpl = spawn, bin = findClaud
       if (!prompt || typeof prompt !== "string") throw new Error("prompt is required");
       const child = spawnImpl(bin, buildArgs({ prompt, sessionId, mcpConfigPath, model, context }), {
         cwd: workDir,
-        env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: "tabliss-plus" },
+        env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: "diurne" },
         stdio: ["ignore", "pipe", "pipe"],
       });
       signal?.addEventListener("abort", () => child.kill("SIGTERM"));
