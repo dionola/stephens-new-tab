@@ -1,100 +1,285 @@
-<h1 align="center">Tabliss Plus</h1>
+<h1 align="center">Diurne Tab</h1>
 
-<p align="center">A personal fork of <a href="https://github.com/joelshepherd/tabliss">Tabliss</a>: a calm, beautiful new tab with
-focus tools, a local Mac companion (Spotify, Reminders, Notes, Calendar, Garmin), Claude, flashcards and a "Discover"
-background that's a small treat every time you open a tab.</p>
+<p align="center"><b>Your day, in a few words.</b><br />
+A new tab for Firefox, Zen and Chrome. It shows a real photograph and a few lines of text: the song that's playing,
+your next event, today's focus. No charts and no clutter.</p>
 
-![Rainmeter "Mond" setup](docs/screenshots/rainmeter-mond.jpg)
+![Diurne Tab: the Listening layout](site/assets/listening.jpg)
 
 | | |
 |---|---|
-| ![Discover: on this day](docs/screenshots/discover-history.jpg) | ![Discover: kanji](docs/screenshots/discover-kanji.jpg) |
-| ![Widgets](docs/screenshots/widgets.jpg) | ![Integrations (mock data)](docs/screenshots/integrations.jpg) |
-| ![Discover: word](docs/screenshots/discover-word.jpg) | ![Focus mode](docs/screenshots/focus-mode-overlay.jpg) |
+| ![Calm: a landscape, the time and the weather](site/assets/calm.jpg) | ![The command bar](site/assets/command.jpg) |
+| ![Settings: looks and Shuffle](site/assets/settings.jpg) | ![Discover: a kanji](docs/screenshots/discover-kanji.jpg) |
 
-## What's new compared with Tabliss
+Diurne Tab is the first app in **Diurne**, a small set of apps for the day. **Diurne Companion** is a separate,
+optional app for macOS that lets the tab see your Mac: Spotify, Calendar, Reminders, Notes, Garmin and Claude. More
+Diurne apps, such as Diurne Alarm, are coming soon.
 
-Everything is optional — add only the widgets you want.
+- **Website:** [`site/`](site/index.html) (for diurne.app)
+- **Design language:** [docs/design.md](docs/design.md). Read it before adding anything to the dashboard.
 
-**Background first, fewer widgets**
-- **Scenes**: one click sets the background, a few widgets, the theme and the mood together: *Calm* (a landscape and the time), *Cinema* (your Letterboxd watchlist in cinemascope with film grain), *Listening* (the current song as a caption), *Wander* (Discover, no widgets), *Deep work*, *Evening*. Your widget settings are kept, there's Undo, and you can save your own layouts.
-- **Ambience**: hide widgets when idle (only the wallpaper and a film title stay), slow Ken Burns drift, a 2.39:1 cinemascope frame, film grain, vignette, and dimming at night.
-- **Command bar** (<kbd>⌘K</kbd> or <kbd>/</kbd>): do things without widgets on screen. Try `remind call mum`, `note …`, `today finish the essay`, `focus 50`, or `ask pick me a film under 2 hours` (Claude answers inline). It also handles next/previous background, scenes, ambience, themes, Spotify, and web search or URLs.
-- **Music search and playlists**: `play clairo` or the search button by the song controls finds songs, artists and albums and plays them in Spotify; `playlist …` swaps between your pinned playlists (paste links in the Spotify settings). Searching inside the tab needs a one-time, optional Spotify sign-in (your own free Spotify developer app, PKCE, no secret; the token stays in `~/.diurne/spotify.json`). Without it, `play …` opens Spotify's own search.
-- **Captions**: the Letterboxd film-title look (spaced-out label, big serif title, faint controls) for **songs** (Spotify → *Caption*), your **next event** (Calendar → *Caption*: "In 25 min · Japanese class"), **weather** (big temperature), **today's focus**, and **photo credits** (Places → *Caption, bottom left*). Captions stay on screen when other widgets fade out while you're idle; only their controls hide. They mirror themselves in right-hand corners.
-- Quiet styles for busier widgets: weather as one sentence ("Overcast and 12° in London."), percent clock as one line, steps as text.
+---
 
-**Focus**
-- **Daily Focus**: "What is your main focus for today?", with streaks; suggests your most urgent Reminder; Claude can set it.
-- **Pomodoro**: work/short/long cycles, survives reloads, countdown in the tab title, chime and notification. Can turn on the site blocker during work sessions.
-- **Focus Mode**: timed session with a full-screen calm overlay, generated soundscapes (rain, waves, brown/pink/white noise). The **optional site blocker** (Firefox build) shows a gentle "are you sure?" page instead of sites on your list, with "continue for 5 minutes".
-- **Flashcards (SRS)**: SM-2 spaced repetition on every tab. JLPT N5 kanji built in; paste your own CSV/TSV deck; or review your real **Anki** deck through AnkiConnect.
-- Habit tracker, countdowns, percent clock (day/week/month/year), world clocks, mantras, breathing orb.
+## Contents
 
-**Your Mac, via the local companion**
-- **Spotify** now playing: as a widget (caption with album art, card, pill, minimal, *Mond*, *Monstercat visualizer*) or as the whole background, with controls. The background shows a **photo of the artist** (from their Wikipedia page via Wikimedia Commons, credited, cached per artist for a month); only wide, full-screen photos are used (searched on the artist's page and across Commons, a different one per song), and artists without a usable photo fall back to the artwork.
-- **Apple Reminders** (list, add, complete), **Apple Notes** (recent/pinned, quick capture, "summarise with Claude"), **Apple Calendar** (today and tomorrow).
-- **Garmin** steps: goal ring and the last 7 days.
+- [What it does](#what-it-does)
+- [Install Diurne Tab](#install-diurne-tab)
+- [Diurne Companion](#diurne-companion)
+- [Keyboard and backups](#keyboard-and-backups)
+- [Privacy](#privacy)
+- [Development](#development)
+- [Credits and licence](#credits-and-licence)
 
-**Backgrounds**
-- **Letterboxd watchlist**: films you want to watch next, full-bleed backdrops with a film card.
-- **Places**: 150+ topics of Wikimedia Commons *featured pictures*: 55 countries, 44 cities, nature, architecture, urban, all without an API key.
-- **Discover**: a different story every tab: a country spotlight (photo, flag, globe, famous foods, facts), a public-domain masterpiece, NASA's picture of the day, "on this day", a beautiful word, an N5 kanji, or a snapshot of *your* day.
+---
 
-**Claude**
-- **Ask Claude** widget: chat in the new tab through your local `claude` CLI (uses your own subscription). Claude can read and act on the dashboard (reminders, notes, calendar, Spotify, focus).
-- **MCP server**: use the same tools from Claude Desktop or Claude Code ("set my focus to…", "what's on my watchlist?").
+## What it does
 
-**Looks**
-- Global theme: card style, accent, font, corner radius, *Photo Match* (accent sampled from the background).
-- Clock presets recreated from minimal Rainmeter skins: **Mond**, **Simple Clean**, **Elegant**, plus stacked, words and lowercase styles.
+Everything is optional. Diurne Tab starts with a photo and the time, and you add only what you want.
 
-**Performance and privacy**
-- Every plugin is code-split and loaded only when you use it. Upstream's Sentry reporting has been removed, so nothing is sent anywhere. The main bundle is 767 → 445 KiB, and widgets render about 40 ms after a reload (`scripts/perf.mjs`).
-- The companion listens on `127.0.0.1` only. It checks the Host header (DNS rebinding), uses an Origin allow-list, and requires a custom header, so websites can't talk to it.
+### Scenes
 
-## Setup
+A scene sets the background, a few widgets, the look and the mood in one click. You can save your own, and Undo
+is always in the settings footer.
+
+| Scene | What you see |
+| --- | --- |
+| **Calm** | A landscape and the time. Fades away when you're idle. |
+| **Cinema** | Your Letterboxd watchlist in cinemascope, with film grain. |
+| **Listening** | The song, centred over a photo of the artist. The time and today's focus sit small in the bottom left. |
+| **Wander** | A new story every tab. No widgets at all. |
+| **Deep work** | Today's focus and a timer, on your current background. |
+| **Evening** | Night cities and auroras, gently dimmed. |
+
+**Shuffle** picks a random scene, font, accent colour and corner style, and Undo puts everything back.
+
+### Backgrounds
+
+- **Places**: Wikimedia Commons *featured pictures* in over 150 topics, such as countries, cities, mountains, coasts
+  and architecture. Each one is credited, and no API key is needed.
+- **Now playing**: Spotify as the whole screen. It looks for a wide photo of the artist on Wikipedia, then on
+  Wikimedia Commons, and picks a different one for each song. If none is found, it blurs Spotify's own artist picture
+  or the album art and takes the accent colour from it. Choosing this background applies the Listening layout.
+- **Watchlist**: films from your public Letterboxd watchlist, full-bleed, with a serif caption.
+- **Discover**: a different small story each tab: a country, a public-domain painting, NASA's picture of the day,
+  "on this day", a beautiful word, or an N5 kanji.
+- **Others**: Unsplash, your own photos, gradients, a plain colour, and GIFs.
+- **Ambience** (optional): idle fade, slow drift, cinemascope frame, film grain, vignette, and dimming at night.
+
+### Words, not widgets
+
+The dashboard follows one rule: say it in a sentence. Most widgets can be shown as an **editorial caption**, in the
+same style as the film caption. A caption has a small uppercase line, a serif title, and one quieter line under it.
+
+| Widget | Caption |
+| --- | --- |
+| Now playing | NOW PLAYING · BLONDE / ***Nights*** / Frank Ocean, with faint controls and a search button |
+| Next event | IN 20 MIN / ***Japanese class*** |
+| Weather | ZERMATT · THURSDAY / ***5° Overcast*** / Feels like 1° · Humidity 63% |
+| Today's focus | TODAY / ***Finish the essay draft***, with a streak |
+| Photo credit | The place name as a caption, or a small credit in the corner |
+
+There are also:
+
+- clocks, including styles recreated from the Rainmeter skins *Mond*, *Simple Clean* and *Elegant*;
+- world clocks, a Pomodoro timer and Focus mode;
+- flashcards, using SM-2 spaced repetition with JLPT N5 kanji, your own CSV deck, or Anki;
+- habits, countdowns, quotes, links and notes.
+
+### Command bar
+
+Press <kbd>⌘K</kbd> or <kbd>/</kbd> anywhere on the tab.
+
+| Type | It does |
+| --- | --- |
+| `play frank ocean` | Finds songs, artists and albums and plays them in Spotify |
+| `playlist sunday` | Switches to one of your pinned playlists |
+| `remind call mum friday` | Adds an Apple Reminder |
+| `note …` | Adds an Apple Note |
+| `today finish the essay` | Sets today's focus |
+| `focus 50` | Starts a 50-minute focus session |
+| `calm`, `cinema`, `evening` | Switches the scene |
+| `ask …` or any question | Asks Claude and shows the answer inline |
+| anything else | Searches the web or opens the URL |
+
+### Settings
+
+Press <kbd>S</kbd> or click the gear. Settings is one sidebar with five tabs:
+
+- **Scenes**: pick, save and name layouts, and turn on the mood switches (ambience).
+- **Background**: tiles for each background, then its options, blur and brightness.
+- **Widgets**: add widgets from a searchable picker grouped by kind. Each widget has its own options, a 3×3 position
+  grid, size, font and colour.
+- **Look**: theme presets, card style (Clear, Frosted, Solid or Outline), corners, font, accent colour, and *Match
+  the photo*.
+- **More**: language and time zone, back up, restore or start over, and keyboard shortcuts.
+
+---
+
+## Install Diurne Tab
+
+You need [Node.js](https://nodejs.org) 18 or newer.
 
 ```sh
+git clone https://github.com/dionola/stephens-new-tab.git diurne
+cd diurne
 npm install
-npm run build:firefox          # extension in dist/firefox (also works in Zen)
-npm run companion:install      # start the local companion at login (macOS LaunchAgent)
+npm run build:firefox     # Firefox and Zen → dist/firefox
+npm run build:chromium    # Chrome, Arc, Brave, Edge → dist/chromium
 ```
 
-**Install in Firefox / Zen.** For a quick try, open `about:debugging` → *This Firefox* → *Load Temporary Add-on…* and pick `dist/firefox/manifest.json`. A temporary add-on is removed when the browser restarts. To keep it installed, either sign it as an unlisted add-on with `npx web-ext sign --channel unlisted` (needs free AMO API keys) or use a build that allows unsigned add-ons (`xpinstall.signatures.required = false`).
+> Use `npm run build:firefox`. `BUILD_TARGET=firefox npm run build` quietly builds the *web* version instead.
 
-**Companion permissions.** The first time each integration runs, macOS asks to allow access to Reminders, Notes, Calendars and Spotify (System Settings → Privacy & Security → Automation / Calendars).
+**Firefox and Zen**
 
-**Garmin.** Run `npm run garmin:login` once. It signs in through the unofficial Garmin Connect login (Garmin has no personal API keys) and stores session tokens only, never your password, in `~/.diurne`.
+1. Open `about:debugging`, then *This Firefox*.
+2. Choose *Load Temporary Add-on…* and pick `dist/firefox/manifest.json`.
+3. After each rebuild, click *Reload* on the same page.
 
-**Letterboxd.** Add the *Letterboxd watchlist* background and enter your username. Your watchlist must be public.
+A temporary add-on is removed when the browser restarts. To keep it installed, do one of these:
 
-**Claude.**
-- **New tab:** the *Ask Claude* widget needs the [`claude` CLI](https://docs.claude.com/en/docs/claude-code) signed in.
-- **Claude Code:** `claude mcp add tabliss -s user -- node "$PWD/companion/mcp.mjs"`
-- **Claude Desktop:** add this to `~/Library/Application Support/Claude/claude_desktop_config.json`:
-  ```json
-  { "mcpServers": { "tabliss": { "command": "node", "args": ["/path/to/tabliss/companion/mcp.mjs"] } } }
-  ```
+- sign it as an unlisted add-on with `npx web-ext sign --channel unlisted` (this needs free AMO API keys);
+- use a browser build that allows unsigned add-ons (`xpinstall.signatures.required = false`).
 
-**Anki (optional).** Install the AnkiConnect add-on (code `2055492159`) and choose *Anki* as the deck source in the Flashcards widget.
+**Chrome, Arc, Brave and Edge**
+
+1. Open `chrome://extensions` and turn on *Developer mode*.
+2. Choose *Load unpacked* and pick `dist/chromium`.
+
+---
+
+## Diurne Companion
+
+Diurne Companion is a small Node app that runs in the background on your Mac. Diurne Tab works without it. With it,
+the tab can show:
+
+- **Spotify**: the song, artwork, artist photo, controls, search and playlists
+- **Apple Calendar**: today and tomorrow
+- **Apple Reminders**: list, add and complete
+- **Apple Notes**: recent and pinned notes, quick capture, and "summarise with Claude"
+- **Garmin**: today's steps
+- **Letterboxd**: your watchlist, cached
+- **Claude**: the *Ask Claude* widget and command bar answers, through your own `claude` CLI
+
+### Install
+
+```sh
+DIURNE_LETTERBOXD_USER=yourname npm run companion:install
+```
+
+The Letterboxd username is optional. This installs:
+
+- a LaunchAgent, `app.diurne.companion`, that starts at login and listens on `127.0.0.1:4747`;
+- a data folder, `~/.diurne`, which also holds the log (`~/.diurne/companion.log`).
+
+The first time each integration runs, macOS asks to allow access to Spotify, Calendar, Reminders and Notes. You can
+change these later in System Settings → Privacy & Security → Automation and Calendars. If a request fails the first
+time, allow access and reload the tab.
+
+To restart the companion:
+
+```sh
+launchctl kickstart -k gui/$(id -u)/app.diurne.companion
+```
+
+### Optional extras
+
+**Search Spotify inside the tab.** Without setup, `play …` opens Spotify's own search. To see results in the command
+bar instead:
+
+1. Create a free app at [developer.spotify.com](https://developer.spotify.com/dashboard) with the redirect URI
+   `http://127.0.0.1:4747/spotify/callback`.
+2. Paste its Client ID into *Background → Now playing → Search Spotify from here instead of the app*.
+3. Sign in once.
+
+This uses PKCE, so no secret is needed. The token stays in `~/.diurne/spotify.json`.
+
+**Garmin.** Run `npm run garmin:login` once. Garmin has no personal API keys, so this uses the unofficial Garmin
+Connect sign-in. It stores only session tokens in `~/.diurne`, never your password.
+
+**Claude.** The *Ask Claude* widget needs the [`claude` CLI](https://docs.claude.com/en/docs/claude-code), signed
+in. The companion is also an MCP server, so Claude can read and change your dashboard ("set my focus to…",
+"what's on my watchlist?").
+
+For Claude Code:
+
+```sh
+claude mcp add diurne -s user -- node "$PWD/companion/mcp.mjs"
+```
+
+For Claude Desktop, add this to `~/Library/Application Support/Claude/claude_desktop_config.json`:
+
+```json
+{ "mcpServers": { "diurne": { "command": "node", "args": ["/path/to/diurne/companion/mcp.mjs"] } } }
+```
+
+**Anki.** Install the AnkiConnect add-on (code `2055492159`), then choose *Anki* as the deck in the Flashcards
+widget.
+
+---
+
+## Keyboard and backups
+
+| Key | Action |
+| --- | --- |
+| <kbd>⌘K</kbd> or <kbd>/</kbd> | Command bar |
+| <kbd>S</kbd> | Settings |
+| <kbd>W</kbd> | Hide or show widgets |
+| <kbd>F</kbd> | Fullscreen |
+| <kbd>Esc</kbd> | Close whatever is open |
+
+To back up your setup, use *More → Your setup → Back up*. The file (`diurne-YYYY-MM-DD.json`) holds your settings,
+not your photos or caches.
+
+---
+
+## Privacy
+
+- **No account and no tracking.** Settings are stored in your browser. There are no analytics and no crash reports.
+- **No API keys.** Photos come from Wikimedia Commons and weather from Open-Meteo.
+- **The companion listens only on your own Mac** (`127.0.0.1`), and websites can't talk to it, because it:
+  - checks the Host header, to block DNS rebinding;
+  - accepts requests only from the extension's origin;
+  - requires a custom `X-Diurne` header.
+- **Tokens stay local.** Spotify and Garmin tokens live in `~/.diurne`, readable only by you.
+
+---
 
 ## Development
 
 ```sh
-npm run dev                # web build at http://localhost:8080
-npm run companion:mock     # companion with deterministic fake data on :4848 (no Mac permissions needed)
-npm test                   # unit tests (Jest)
-npm run test:companion     # companion parsers + HTTP integration tests (node:test)
-npm run test:e2e           # Playwright end-to-end tests; screenshots land in e2e/screenshots
-npm run shot -- out.png '{"widgets":[{"key":"widget/pomodoro"}]}'   # ad-hoc screenshot
+npm run dev                 # web build at http://localhost:8080
+npm run companion:mock      # companion with fake data on :4848 (no Mac permissions needed)
+npm test                    # TypeScript + unit tests (Jest)
+npm run test:companion      # companion parsers and HTTP tests (node:test)
+npm run test:e2e            # Playwright end-to-end tests
+npm run shot -- out.png '{"widgets":[{"key":"widget/pomodoro"}]}'   # one screenshot
+node scripts/site-shots.mjs # landing page screenshots (dev server on 8090 + mock companion)
 ```
 
-See [TODO.md](TODO.md) for the roadmap.
+| Folder | What's there |
+| --- | --- |
+| `src/plugins` | Backgrounds and widgets, each code-split |
+| `src/plus` | Scenes, Shuffle, ambience and the command bar |
+| `src/views/settings` | The settings sidebar |
+| `src/theme` | Looks, fonts and accent colours |
+| `companion/` | Diurne Companion (Node, no dependencies) |
+| `target/` | Browser manifests and icons |
+| `site/` | The diurne.app landing page (static HTML and CSS) |
+| `e2e/` | Playwright tests |
 
-## Credits
+A few internal names still say `tabliss`: the IndexedDB stores (`tabliss/config`, `tabliss/cache`) and the Firefox
+add-on id. They stay so existing settings keep working after an update.
 
-Built on [Tabliss](https://github.com/joelshepherd/tabliss) by Joel Shepherd (GPL-3.0). Clock styles are inspired by the
-Rainmeter skins *Mond* (Connect-R), *Simple Clean* (-HipHopium-) and *Elegant Clock* (TwistLemon). Their typefaces (Anurati, Antipasto, Futura) aren't
-bundled, so install them locally for the exact look; Quicksand (OFL) is included. Photos come from Wikimedia Commons featured pictures
-(credited on screen), artworks from the Art Institute of Chicago (public domain), and facts from Wikipedia.
+See [TODO.md](TODO.md) for what's next.
+
+---
+
+## Credits and licence
+
+Diurne Tab began as a fork of [Tabliss](https://github.com/joelshepherd/tabliss) by Joel Shepherd. It uses the same
+licence, [GPL-3.0](LICENSE.txt).
+
+Clock styles are inspired by the Rainmeter skins *Mond* (Connect-R), *Simple Clean* (-HipHopium-) and *Elegant
+Clock* (TwistLemon). Their typefaces (Anurati, Antipasto, Futura) aren't bundled, so install them yourself for the
+exact look; Quicksand (OFL) is included. Photos are Wikimedia Commons featured pictures, credited on screen.
+Artworks come from the Art Institute of Chicago (public domain), and facts from Wikipedia.

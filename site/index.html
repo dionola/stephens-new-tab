@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diurne Tab — a calm new tab, in words</title>
+  <meta name="description" content="Diurne Tab replaces your browser's new tab with a real photograph and a few lines of words: the song that's playing, your next event, today's focus." />
+  <meta name="theme-color" content="#16161a" />
+  <meta property="og:title" content="Diurne Tab" />
+  <meta property="og:description" content="A calm new tab: real photographs and a few lines of words." />
+  <meta property="og:image" content="https://diurne.app/assets/listening.jpg" />
+  <meta property="og:url" content="https://diurne.app/" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon-128.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="26" height="26" /> Diurne</a>
+    <nav>
+      <a href="#tab">Tab</a>
+      <a href="#companion">Companion</a>
+      <a href="#privacy">Privacy</a>
+      <a class="pill" href="#get">Get Diurne Tab</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-shot" src="assets/hero.jpg" alt="" />
+      <div class="hero-caption">
+        <p class="kicker">Diurne Tab <span>A new tab for Firefox, Zen and Chrome</span></p>
+        <h1>Your day, in a few words.</h1>
+        <p class="sub">A real photograph and a handful of lines: the song that's playing, your next event, today's focus. No charts, no clutter.</p>
+        <p class="actions"><a class="pill accent" href="#get">Get Diurne Tab</a> <a class="ghost" href="#tab">See what it does</a></p>
+      </div>
+    </section>
+
+    <section id="tab" class="feature">
+      <div class="copy">
+        <p class="kicker">Listening</p>
+        <h2>The song, set like a film title.</h2>
+        <p>When music plays, Diurne finds a real photograph of the artist, wide and full-bleed, and sets the song over it in a serif title. Nothing good on file? It blurs Spotify's own picture of them and matches the colours.</p>
+      </div>
+      <figure><img src="assets/listening.jpg" alt="Now playing over a photo of the artist" loading="lazy" /></figure>
+    </section>
+
+    <section class="feature flip">
+      <div class="copy">
+        <p class="kicker">Calm</p>
+        <h2>A landscape, the time, and the weather in a sentence.</h2>
+        <p>Featured photographs from Wikimedia Commons: mountains, lakes, cities at night, and every one credited. Weather reads "5° Overcast", not a dial. Widgets fade away when you stop moving the mouse.</p>
+      </div>
+      <figure><img src="assets/calm.jpg" alt="Mountains above a valley, with the time and the weather in words" loading="lazy" /></figure>
+    </section>
+
+    <section class="feature">
+      <div class="copy">
+        <p class="kicker">⌘K</p>
+        <h2>Type, don't click.</h2>
+        <p><code>play frank ocean</code>, <code>playlist sunday</code>, <code>remind call mum friday</code>, <code>focus 50</code>, or just ask a question and Claude answers right there.</p>
+      </div>
+      <figure><img src="assets/command.jpg" alt="The command bar searching for a song" loading="lazy" /></figure>
+    </section>
+
+    <section class="feature flip">
+      <div class="copy">
+        <p class="kicker">Make it yours</p>
+        <h2>Scenes, looks, and a Shuffle button.</h2>
+        <p>Pick a scene (Calm, Cinema, Listening, Deep work, Evening) or press Shuffle for a random scene, font and colour. Undo is always one click away.</p>
+      </div>
+      <figure><img src="assets/settings.jpg" alt="The settings sidebar with fonts and colours" loading="lazy" /></figure>
+    </section>
+
+    <section class="list">
+      <p class="kicker">Also in the box</p>
+      <ul>
+        <li><b>Your film watchlist</b> as cinemascope stills, from Letterboxd</li>
+        <li><b>Today's focus</b> with a streak, shared with Claude and the companion</li>
+        <li><b>Next event</b> as "In 20 min · Japanese class"</li>
+        <li><b>Focus mode</b> that nudges you off distracting sites, and a Pomodoro timer</li>
+        <li><b>Discover</b> a country, a painting, a word or a kanji every tab</li>
+        <li><b>And the small things</b> flashcards, habits, world clocks, quotes, links, notes</li>
+      </ul>
+    </section>
+
+    <section id="companion" class="band">
+      <div class="band-inner">
+        <p class="kicker">Diurne Companion <span>For macOS</span></p>
+        <h2>The tab, plus your Mac.</h2>
+        <p>Diurne Tab works on its own. Add <b>Diurne Companion</b>, a small app that runs quietly on your Mac, and the tab can see what Spotify is playing, today's Calendar, your Reminders and Notes, your Garmin steps, and ask Claude about any of them.</p>
+        <p class="note">It listens only on your own computer (127.0.0.1) and answers only Diurne Tab.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="feature solo">
+      <div class="copy">
+        <p class="kicker">Privacy</p>
+        <h2>No account. Nothing leaves your computer that doesn't have to.</h2>
+        <p>Settings live in your browser. There are no analytics and no crash reporting. Photos come from Wikimedia Commons, weather from Open-Meteo, and the Mac features talk only to your own Mac.</p>
+      </div>
+    </section>
+
+    <section id="get" class="get">
+      <p class="kicker">Get Diurne Tab</p>
+      <h2>Free and open source.</h2>
+      <div class="steps">
+        <div>
+          <h3>Firefox &amp; Zen</h3>
+          <p>Download the latest build, then open <code>about:debugging</code> → This Firefox → Load Temporary Add-on, and pick <code>manifest.json</code>.</p>
+        </div>
+        <div>
+          <h3>Chrome, Arc &amp; Brave</h3>
+          <p>Open <code>chrome://extensions</code>, turn on Developer mode, then Load unpacked and pick the folder.</p>
+        </div>
+        <div>
+          <h3>Diurne Companion</h3>
+          <p>On a Mac with Node installed: <code>npm run companion:install</code>. It starts at login, and macOS asks once for each app it reads.</p>
+        </div>
+      </div>
+      <p class="actions"><a class="pill accent" href="https://github.com/dionola/stephens-new-tab#install">Download and install guide</a> <a class="ghost" href="https://github.com/dionola/stephens-new-tab/blob/main/docs/design.md">Read the design notes</a></p>
+    </section>
+
+    <section id="soon" class="soon">
+      <p class="kicker">Coming soon</p>
+      <h2>Diurne is a small set of apps for the day.</h2>
+      <p>Diurne Tab is the first. More will follow in the same quiet style.</p>
+      <ul>
+        <li><b>Diurne Tab</b> <span class="tag now">Available</span><br />A calm new tab, in words.</li>
+        <li><b>Diurne Alarm</b> <span class="tag">Coming soon</span><br />An alarm clock.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><img src="assets/icon.svg" alt="" width="18" height="18" /> Diurne · <a href="https://github.com/dionola/stephens-new-tab">Source</a> · GPL-3.0</p>
+    <p class="credits">Photos via Wikimedia Commons, darkened and cropped:
+      <a href="https://commons.wikimedia.org/wiki/File:Mountain_Peak,_Alaska_(1999).jpg">Mountain Peak, Alaska</a> by Godot13 (CC BY-SA 4.0);
+      Frank Ocean by david_hwang (CC BY 2.0); Mallnitz Säuleck by Uoaei1 (CC BY-SA 4.0).
+      Diurne Tab began as a fork of Tabliss by Joel Shepherd, also GPL-3.0.</p>
+  </footer>
+</body>
+</html>

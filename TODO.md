@@ -1,4 +1,11 @@
-# Tabliss Plus — feature checklist
+# Diurne Tab: feature checklist
+
+## Next
+- [ ] Host the landing page (`site/`) at diurne.app
+- [ ] Sign the Firefox build as an unlisted add-on so it survives restarts
+- [ ] Publish to addons.mozilla.org and the Chrome Web Store
+- [ ] Diurne Companion as a signed Mac app instead of `npm run companion:install`
+- [ ] Re-register the MCP server as `diurne` (`claude mcp add diurne …`)
 
 Everything here is optional: each item is a separate background/widget you can add or remove in Settings.
 
@@ -20,7 +27,6 @@ Everything here is optional: each item is a separate background/widget you can a
 ## Claude
 - [x] Ask Claude widget — chat in the new tab via local `claude` CLI (uses your subscription)
 - [x] MCP server — use Claude Desktop / Claude Code to read & control the dashboard (reminders, notes, Spotify, watchlist, daily focus, new-tab message)
-- [ ] Register MCP server with Claude Code + Claude Desktop
 
 ## SRS
 - [x] Flashcards widget with SM-2 scheduling
@@ -34,7 +40,7 @@ Everything here is optional: each item is a separate background/widget you can a
 - [x] Mantras (daily, custom list, skip)
 - [ ] Add your own photos (existing Upload Images), quotes and mantras (custom lists)
 - [x] Photo Match theme (sample background colour → accent colour for widgets)
-- [x] Custom colours and fonts (built into Tabliss widget display settings)
+- [x] Custom colours and fonts (per-widget Font and colour)
 - [ ] Vision board (pinned image grid with captions)
 ### Focus
 - [x] Top task shown in centre (Daily Focus can pull top Reminder / Todo)
