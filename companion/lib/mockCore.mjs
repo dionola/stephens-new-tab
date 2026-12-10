@@ -68,6 +68,7 @@ export function createMockProviders({ base = "", films: extraFilms = [], tracks:
 
   return {
     mock: true,
+    network: { id: async () => ({ id: "0123456789abcdef" }) },
     spotify: {
       artist: async () => ({ name: tracks[trackIdx].artist, url: null, image: null, at: Date.now() }),
       async playUri(uri) {

@@ -60,6 +60,12 @@ arrow beside it lists every option (they're in the command bar too):
 - **Widgets**: the same widgets in a new arrangement.
 - **Look**: font, accent colour, card style and corners.
 
+**Auto shuffle** (Settings → More) does it for you: never (the default), every new tab, every so many seconds,
+minutes or hours, or once a day, changing whichever level you choose. Timers pause while settings are open.
+*Different when I'm out* remembers your current network as home and lets you pick another frequency elsewhere,
+for example every new tab at home and never outside. It needs the companion, which keeps only a hash of the
+router's signature in your settings. Automatic shuffles never swap scenes, so your widgets stay put.
+
 ### Backgrounds
 
 - **Photos** (Places): Wikimedia Commons *featured pictures* in 263 topics across 18 categories: nature,

@@ -1,5 +1,6 @@
 import React from "react";
 import { exportStore, importStore, resetStore } from "../../db/action";
+import AutoShuffleSettings from "../../plus/AutoShuffleSettings";
 import { Icon } from "../shared";
 import Persist from "./Persist";
 import System from "./System";
@@ -36,6 +37,11 @@ const More: React.FC = () => {
 
   return (
     <div className="More">
+      <section className="Studio-section">
+        <h3>Auto shuffle</h3>
+        <AutoShuffleSettings />
+      </section>
+
       <section className="Studio-section">
         <h3>Region</h3>
         <System />

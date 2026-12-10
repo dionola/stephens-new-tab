@@ -26,6 +26,7 @@ import { RECIPES, SCENES_KEY, SavedScene } from "../scenes";
 import { applyRecipe, applySnapshot, undoScene } from "../sceneActions";
 import { innerShuffle } from "../shuffle";
 import { ShuffleKind, shuffle } from "../shuffleActions";
+import { AUTO_KEY, LAST_KEY, defaultAuto } from "../autoShuffle";
 import {
   Command,
   Match,
@@ -245,6 +246,27 @@ function buildCommands(
         keywords,
         run: () => (shuffle(kind), "close"),
       })),
+
+    ...(
+      [
+        ["tab", "Auto shuffle every new tab"],
+        ["daily", "Auto shuffle once a day"],
+        ["off", "Auto shuffle off"],
+      ] as const
+    ).map<Runnable>(([mode, title]) => ({
+      id: `auto-${mode}`,
+      title,
+      group: "Shuffle",
+      icon: "repeat",
+      keywords: "automatic refresh frequency",
+      run: () => {
+        const auto = { ...defaultAuto, ...(DB.get(db, AUTO_KEY as any) as object | undefined) };
+        // Applies to wherever you are: also clears the home/away split.
+        DB.put(db, AUTO_KEY as any, { ...auto, mode, home: undefined } as any);
+        DB.put(db, LAST_KEY as any, Date.now() as any);
+        return "close";
+      },
+    })),
 
     // Scenes
     ...RECIPES.map<Runnable>((r) => ({

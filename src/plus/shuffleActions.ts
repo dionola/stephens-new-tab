@@ -1,5 +1,5 @@
 import { createId } from "../db/action";
-import { db } from "../db/state";
+import { cache, db } from "../db/state";
 import { DB } from "../lib";
 import { defaultData as gradientDefaults } from "../plugins/backgrounds/gradient/types";
 import { defaultData as placesDefaults } from "../plugins/backgrounds/places/Places";
@@ -84,11 +84,15 @@ function shuffleWidgets(target: Snapshot, changed: Set<string>) {
 
 const step = () => window.dispatchEvent(new CustomEvent("plus:background", { detail: 1 }));
 
-/** Run one kind of shuffle. Everything it changes can be reverted with Undo. */
-export function shuffle(kind: ShuffleKind = "all") {
+/**
+ * Run one kind of shuffle. Everything it changes can be reverted with Undo.
+ * `auto`: it's running by itself, so never swap scenes (that hides widgets).
+ * `onOpen`: the page has only just loaded.
+ */
+export function shuffle(kind: ShuffleKind = "all", opts: { auto?: boolean; onOpen?: boolean } = {}) {
   const before = capture();
   // "Everything" may jump to another scene, or stay and only change what's inside.
-  const jump = kind === "all" && rand() < 0.65;
+  const jump = kind === "all" && !opts.auto && rand() < 0.65;
   if (jump) applyRecipe(shuffleRecipe(rand, matchingRecipe(before)));
 
   const start = jump ? capture() : before;
@@ -123,6 +127,11 @@ export function shuffle(kind: ShuffleKind = "all") {
     }
     DB.put(db, UNDO_KEY as any, { ...before, overwrite } as any);
     write({ ...target, overwrite });
+    // On a fresh tab, don't flash the previous mix's photo before the new one.
+    const { id, key } = target.background;
+    if (opts.onOpen && key === "background/places" && changed.has(id) && navigator.onLine)
+      DB.del(cache, id as any);
   }
-  if (stepping) step();
+  // A new tab already brings a new story or film.
+  if (stepping && !opts.onOpen) step();
 }

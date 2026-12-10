@@ -84,6 +84,7 @@ export function createRouter(p) {
 
   route("GET", "/health", async () => ({ ok: true, version: VERSION, mock: !!p.mock }));
   route("GET", "/summary", async () => buildSummary(p));
+  if (p.network) route("GET", "/network", () => p.network.id());
 
   // Spotify
   route("GET", "/spotify", () => p.spotify.status());

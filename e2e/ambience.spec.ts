@@ -319,3 +319,53 @@ test("shuffle: inside the background, widgets and background, each undoable", as
   await shot(page, "shuffle-all");
   expect(errors).toEqual([]);
 });
+
+test("auto shuffle: every new tab, on a timer, and away from home", async ({ page, errors }) => {
+  await open(page, { background: GRADIENT, widgets: [{ key: "widget/time", position: "middleCentre" }] });
+  const colours = () => page.locator(".Gradient").evaluate((el: HTMLElement) => el.style.backgroundImage);
+  const original = await colours();
+
+  await page.keyboard.press("s");
+  await page.getByRole("tab", { name: "More" }).click();
+  await page.getByLabel("How often").selectOption("tab");
+  await shot(page, "auto-shuffle");
+  await page.getByRole("button", { name: "Close settings" }).click();
+  expect(await colours()).toBe(original);
+
+  await page.reload();
+  await expect.poll(colours).not.toBe(original);
+  const reloaded = await colours();
+
+  // On a timer, paused while settings are open.
+  await page.keyboard.press("s");
+  await page.getByLabel("How often").selectOption("every");
+  await page.getByLabel("How often: amount").fill("5");
+  await page.getByLabel("How often: unit").selectOption("seconds");
+  await page.waitForTimeout(6500);
+  expect(await colours()).toBe(reloaded);
+  await page.getByRole("button", { name: "Close settings" }).click();
+  await expect.poll(colours, { timeout: 8000 }).not.toBe(reloaded);
+
+  // Home: every new tab. Elsewhere: never.
+  await page.keyboard.press("s");
+  await page.locator(".AutoShuffle select").first().selectOption("tab");
+  await page.getByRole("switch", { name: /Different when I'm out/ }).click(); // turns on once the network is known
+  await expect(page.getByText("You're at home now.")).toBeVisible();
+  await expect(page.getByLabel("Everywhere else")).toHaveValue("off");
+  await shot(page, "auto-shuffle-home");
+  await page.getByRole("button", { name: "Close settings" }).click();
+  const atHome = await colours();
+  await page.reload();
+  await expect.poll(colours).not.toBe(atHome);
+
+  await page.evaluate(() => {
+    const d = (window as any).__diurne;
+    d.put("data/plus-auto-shuffle", { ...d.get("data/plus-auto-shuffle"), home: "somewhere-else" });
+  });
+  await page.waitForTimeout(500);
+  const out = await colours();
+  await page.reload();
+  await page.waitForTimeout(2000);
+  expect(await colours()).toBe(out);
+  expect(errors).toEqual([]);
+});

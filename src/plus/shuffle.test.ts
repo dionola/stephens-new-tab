@@ -56,6 +56,7 @@ describe("shuffling inside a background", () => {
   it("makes valid gradient colours and a different song layout", () => {
     for (let i = 0; i < 50; i++) {
       const g = shuffleData(Math.random, "background/gradient", {}) as any;
+      expect(g.type).toBe("linear-gradient");
       expect(g.from).toMatch(/^#[0-9a-f]{6}$/);
       expect(g.to).toMatch(/^#[0-9a-f]{6}$/);
       const s = shuffleData(Math.random, "background/spotify", { layout: "caption" }) as any;

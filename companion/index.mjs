@@ -12,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { runJxa } from "./lib/osa.mjs";
 import { createServer } from "./lib/server.mjs";
+import { createNetwork } from "./lib/network.mjs";
 import { createSpotify } from "./lib/spotify.mjs";
 import { createSpotifyLibrary } from "./lib/spotifyLibrary.mjs";
 import { createReminders } from "./lib/reminders.mjs";
@@ -48,6 +49,7 @@ if (mock) {
     letterboxd: createLetterboxd({ cacheDir: dataDir }),
     state: createState({ file: path.join(dataDir, "state.json") }),
     anki: createAnki(),
+    network: createNetwork(),
     garmin: createGarmin({ run: pythonRunner() }),
     claude: process.env.DIURNE_DISABLE_CLAUDE ? null : createClaude({ workDir: path.join(dataDir, "claude"), port }),
   };

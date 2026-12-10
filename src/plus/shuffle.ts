@@ -86,7 +86,8 @@ export function shuffleData(rand: Rand, key: string, data: any): unknown {
     case "background/gradient": {
       const hue = rand() * 360;
       return {
-        type: rand() < 0.7 ? "linear-gradient" : "radial-gradient",
+        // Linear only: the angle isn't valid CSS in a radial gradient.
+        type: "linear-gradient",
         angle: Math.floor(rand() * 360),
         from: hex(hue, 0.55, 0.45),
         to: hex((hue + 40 + rand() * 140) % 360, 0.5, 0.2),

@@ -4,6 +4,7 @@ import { db } from "../../db/state";
 import { useKeyPress } from "../../hooks";
 import { useValue } from "../../lib/db/react";
 import ScenesSettings from "../../plus/ScenesSettings";
+import { AUTO_KEY, defaultAuto, describeFrequency } from "../../plus/autoShuffle";
 import { UNDO_KEY } from "../../plus/scenes";
 import { undoScene } from "../../plus/sceneActions";
 import { innerShuffle } from "../../plus/shuffle";
@@ -55,6 +56,7 @@ const Settings: React.FC = () => {
 
   const [menu, setMenu] = React.useState(false);
   const background = useValue(db, "background");
+  const auto = (useValue(db, AUTO_KEY) as typeof defaultAuto | undefined) ?? defaultAuto;
   const main = TAB_SHUFFLE[tab];
   const run = (kind: ShuffleKind) => {
     shuffle(kind);
@@ -131,6 +133,19 @@ const Settings: React.FC = () => {
                       <small>{SHUFFLES[k].hint}</small>
                     </button>
                   ))}
+                <button
+                  role="menuitem"
+                  className="Studio-menu-auto"
+                  onClick={() => {
+                    setTab("more");
+                    setMenu(false);
+                  }}
+                >
+                  <b>Auto shuffle…</b>
+                  <small>
+                    {auto.home ? `At home ${describeFrequency(auto)}` : `Now ${describeFrequency(auto)}`}
+                  </small>
+                </button>
               </div>
             )}
           </div>

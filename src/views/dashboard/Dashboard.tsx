@@ -8,6 +8,7 @@ import Widgets from "./Widgets";
 import { useTheme } from "../../theme/ThemeApplier";
 import { useAmbience } from "../../plus/AmbienceLayer";
 import Palette from "../../plus/palette/Palette";
+import AutoShuffle from "../../plus/AutoShuffleRunner";
 
 const Dashboard: React.FC = () => {
   const background = useValue(db, "background");
@@ -27,6 +28,7 @@ const Dashboard: React.FC = () => {
       <Widgets />
       <Overlay />
       <Palette />
+      <AutoShuffle />
     </div>
   );
 };
