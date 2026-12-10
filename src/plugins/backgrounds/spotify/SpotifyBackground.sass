@@ -206,3 +206,26 @@
   // the original bottom-left placement
   left: 4.5vw
   bottom: 6vh
+
+// A clock (or anything) already in the middle: sit below it instead of on top of it.
+.Dashboard:has(.Slot.middleCentre .Widget) .SpotifyBackground.layout-caption
+  .SpotifyBackground-caption
+    top: auto
+    bottom: 7vh
+    transform: translateX(-50%)
+    flex-direction: row
+    align-items: center
+    text-align: left
+    gap: 1.4rem
+
+    .plus-caption
+      text-align: left
+
+      .plus-caption-kicker, .plus-caption-controls
+        justify-content: flex-start
+
+      .plus-caption-progress
+        margin-left: 0
+
+  .SpotifyBackground-thumb
+    width: clamp(5.5rem, 8vw, 7.5rem)

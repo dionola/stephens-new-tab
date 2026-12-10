@@ -12,6 +12,7 @@ import path from "node:path";
 import { runJxa } from "./lib/osa.mjs";
 import { createServer } from "./lib/server.mjs";
 import { createSpotify } from "./lib/spotify.mjs";
+import { createSpotifyLibrary } from "./lib/spotifyLibrary.mjs";
 import { createReminders } from "./lib/reminders.mjs";
 import { createNotes } from "./lib/notes.mjs";
 import { createCalendar, nativeEventsRunner } from "./lib/calendar.mjs";
@@ -36,6 +37,10 @@ if (mock) {
 } else {
   providers = {
     spotify: createSpotify({ run: runJxa }),
+    spotifyLibrary: createSpotifyLibrary({
+      file: path.join(dataDir, "spotify.json"),
+      redirectUri: `http://127.0.0.1:${port}/spotify/callback`,
+    }),
     reminders: createReminders({ run: runJxa }),
     notes: createNotes({ run: runJxa }),
     calendar: createCalendar({ events: nativeEventsRunner() }),

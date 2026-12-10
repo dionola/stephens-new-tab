@@ -1,11 +1,11 @@
 import React, { FC, useEffect, useState } from "react";
 import { Icon } from "../../../views/shared";
 import { Caption } from "../../shared/Caption";
-import { formatClock } from "../../shared/format";
 import { Track, useSpotify } from "../../shared/spotify";
 import { API } from "../../types";
 import { Equalizer } from "../../widgets/spotify/Spotify";
 import { companion } from "../../shared/companion";
+import { openMusicSearch } from "../../shared/spotifyLibrary";
 import { dominantAccent } from "../../../theme/theme";
 import {
   ArtistPhoto,
@@ -137,8 +137,6 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
   const isLive = !!live;
   const playing = !!status?.playing && isLive;
   const art = track?.artworkUrl;
-  const pct =
-    isLive && track?.durationMs ? (progressMs / track.durationMs) * 100 : 0;
   const wantArtist = (data.photo ?? "artist") === "artist";
   const { photo, ready, searched } = useArtistPhoto(track, wantArtist);
   const showPhoto = !!photo && ready;
@@ -146,7 +144,11 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
   const artistPic = useSpotifyArtistPicture(track, wantArtist && searched && !photo);
   const blurSrc = (wantArtist && !photo && artistPic) || art;
   const tint = useDominantColour(blurSrc);
-  const layout = data.layout ?? "caption";
+  // Older layouts ("left", "centered") now use the centred caption.
+  const layout =
+    data.layout === "caption-left" || data.layout === "ambient"
+      ? data.layout
+      : "caption";
 
   const controls = isLive && data.showControls && (
     <>
@@ -170,6 +172,14 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
         onClick={() => control("next")}
       >
         <Icon name="skip-forward" size="1em" />
+      </button>
+      <button
+        className="plus-icon-btn"
+        aria-label="Search music"
+        title="Search songs, artists, playlists"
+        onClick={openMusicSearch}
+      >
+        <Icon name="search" size="1em" />
       </button>
     </>
   );
@@ -236,36 +246,6 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
             }
             controls={controls}
           />
-        </div>
-      )}
-
-      {(layout === "left" || layout === "centered") && track && (
-        <div className="SpotifyBackground-stage" key={track.id}>
-          {art && (
-            <img
-              className="SpotifyBackground-art"
-              src={art}
-              alt={track.album}
-            />
-          )}
-          <div className="SpotifyBackground-meta">
-            <div className="SpotifyBackground-kicker">{kicker}</div>
-            <div className="SpotifyBackground-title">{track.name}</div>
-            <div className="SpotifyBackground-artist">{track.artist}</div>
-            <div className="SpotifyBackground-album">{track.album}</div>
-            {isLive && (
-              <div className="SpotifyBackground-progress">
-                <span>{formatClock(progressMs)}</span>
-                <div className="plus-progress plus-grow">
-                  <div style={{ width: `${pct}%` }} />
-                </div>
-                <span>{formatClock(track.durationMs)}</span>
-              </div>
-            )}
-            {controls && (
-              <div className="SpotifyBackground-controls">{controls}</div>
-            )}
-          </div>
         </div>
       )}
 

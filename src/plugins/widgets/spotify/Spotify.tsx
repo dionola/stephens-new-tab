@@ -1,4 +1,5 @@
 import React, { FC } from "react";
+import { openMusicSearch } from "../../shared/spotifyLibrary";
 import { Icon } from "../../../views/shared";
 import { CompanionNotice } from "../../shared/CompanionNotice";
 import { formatClock } from "../../shared/format";
@@ -77,6 +78,9 @@ const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
       <button className="plus-icon-btn" title="Next" onClick={() => control("next")}>
         <Icon name="skip-forward" />
       </button>
+      <button className="plus-icon-btn" title="Search songs, artists, playlists (⌘K, then “play …”)" aria-label="Search music" onClick={openMusicSearch}>
+        <Icon name="search" />
+      </button>
     </div>
   );
 
@@ -109,6 +113,9 @@ const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
                 </button>
                 <button className="plus-icon-btn" aria-label="Next" title="Next" onClick={() => control("next")}>
                   <Icon name="skip-forward" size="1em" />
+                </button>
+                <button className="plus-icon-btn" aria-label="Search music" title="Search songs, artists, playlists" onClick={openMusicSearch}>
+                  <Icon name="search" size="1em" />
                 </button>
                 {data.showProgress && (
                   <span className="SpotifyWidget-caption-time">

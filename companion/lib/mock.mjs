@@ -25,6 +25,7 @@ export function createMockProviders({ port }) {
     { id: "spotify:track:mock2", name: "Pink + White", artist: "Frank Ocean", album: "Blonde", durationMs: 184000, art: "b" },
     { id: "spotify:track:mock3", name: "Ivy", artist: "Frank Ocean", album: "Blonde", durationMs: 249000, art: "c" },
   ];
+  const MOCK_URIS = tracks.map((_, i) => `spotify:track:mocktrack0000${i + 1}`);
 
   let reminders = [
     { id: "r1", name: "Book dentist appointment", list: "Personal", due: iso(-1), priority: 1, flagged: true, notes: null },
@@ -79,6 +80,16 @@ export function createMockProviders({ port }) {
     mock: true,
     spotify: {
       artist: async () => ({ name: "Frank Ocean", url: null, image: null, at: Date.now() }),
+      async playUri(uri) {
+        const i = MOCK_URIS.indexOf(uri);
+        trackIdx = i >= 0 ? i : 0;
+        startedAt = Date.now();
+        playing = true;
+        return { ok: true, uri };
+      },
+      async openSearch() {
+        return { ok: true };
+      },
       status: async () => status(),
       async control(action) {
         if (action === "playpause") playing = !playing;
@@ -89,6 +100,30 @@ export function createMockProviders({ port }) {
         return { ok: true };
       },
     },
+    spotifyLibrary: (() => {
+      const pins = [{ uri: "spotify:playlist:mockpinnedlist01", name: "Late night drives", image: null }];
+      return {
+        account: () => ({ configured: true, connected: true, redirectUri: `http://127.0.0.1:${port}/spotify/callback`, clientId: "0".repeat(32) }),
+        setClientId() { return this.account(); },
+        disconnect() { return this.account(); },
+        loginUrl: () => "https://accounts.spotify.com/authorize",
+        callback: async () => ({}),
+        async search(q) {
+          const n = String(q || "").toLowerCase();
+          const all = tracks.map((t, i) => ({ kind: "track", uri: MOCK_URIS[i], name: t.name, sub: t.artist, image: null }));
+          const results = [
+            ...(n.includes("frank") ? [{ kind: "artist", uri: "spotify:artist:mockfrankocean01", name: "Frank Ocean", sub: "Artist", image: null }] : []),
+            ...all.filter((r) => n.includes("frank") || r.name.toLowerCase().includes(n)),
+          ];
+          return { connected: true, results };
+        },
+        async playlists() {
+          return { connected: true, pins, mine: [{ uri: "spotify:playlist:mockmyplaylist01", name: "Sunday morning", image: null, sub: "you" }], error: null };
+        },
+        async pin(url) { pins.push({ uri: String(url), name: "Pinned", image: null }); return pins; },
+        unpin(uri) { return pins.filter((p) => p.uri !== uri); },
+      };
+    })(),
     reminders: {
       list: async () => ({ lists, items: sortReminders(reminders), cachedAt: Date.now() }),
       async complete(id) { reminders = reminders.filter((r) => r.id !== id); return { ok: true }; },

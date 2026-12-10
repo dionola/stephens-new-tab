@@ -53,7 +53,11 @@ const Palette: React.FC = () => {
         setOpen(true);
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = (e: Event) => {
+      const prefill = (e as CustomEvent).detail;
+      setBuffer(typeof prefill === "string" ? prefill : "");
+      setOpen(true);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("plus:palette", onOpen);
     return () => {

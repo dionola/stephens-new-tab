@@ -9,6 +9,14 @@ import { companion, CompanionError } from "../../plugins/shared/companion";
 import { startFocus, stopFocus } from "../../plugins/shared/focusMode";
 import { localDateKey } from "../../plugins/shared/format";
 import { Markdown } from "../../plugins/shared/Markdown";
+import {
+  Playlists,
+  SpotifyItem,
+  getPlaylists,
+  openSpotifySearch,
+  playUri,
+  searchSpotify,
+} from "../../plugins/shared/spotifyLibrary";
 import { toolLabel } from "../../plugins/widgets/claude/types";
 import { PRESETS } from "../../theme/ThemeSettings";
 import { defaultTheme } from "../../theme/theme";
@@ -21,6 +29,8 @@ import {
   Match,
   looksLikeQuestion,
   looksLikeUrl,
+  matchesWords,
+  musicQuery,
   parseMinutes,
   rank,
   toUrl,
@@ -28,6 +38,35 @@ import {
 import "./Palette.sass";
 
 type Outcome = string | void | "close";
+type Extra = "search" | "url" | "ask" | "music" | "spotify-search";
+type Item = Match & {
+  extra?: Extra;
+  uri?: string;
+  image?: string | null;
+  sub?: string | null;
+};
+
+const KIND_ICON: Record<string, string> = {
+  track: "music",
+  artist: "user",
+  album: "disc",
+  playlist: "list",
+};
+
+const musicItem = (it: SpotifyItem, group: string): Item => ({
+  command: {
+    id: `music-${it.uri}`,
+    title: it.name,
+    group,
+    icon: KIND_ICON[it.kind ?? "playlist"] ?? "music",
+  },
+  arg: null,
+  score: 0,
+  extra: "music",
+  uri: it.uri,
+  image: it.image,
+  sub: it.sub,
+});
 type Runnable = Command & {
   run: (arg: string | null) => Outcome | Promise<Outcome>;
 };
@@ -338,12 +377,71 @@ const PaletteView: React.FC<{ onClose: () => void; initial?: string }> = ({
     if (el) el.setSelectionRange(el.value.length, el.value.length);
   }, []);
 
-  const matches: (Match & { extra?: "search" | "url" | "ask" })[] =
+  // Music: "play …" searches Spotify, "playlist …" swaps playlists.
+  const music = musicQuery(input);
+  const [lists, setLists] = useState<Playlists | null>(null);
+  const [found, setFound] = useState<{
+    q: string;
+    connected: boolean;
+    results: SpotifyItem[];
+  } | null>(null);
+  useEffect(() => {
+    if (!music || lists) return;
+    getPlaylists()
+      .then(setLists)
+      .catch(() => setLists({ connected: false, pins: [], mine: [], error: null }));
+  }, [!!music]);
+  useEffect(() => {
+    if (music?.mode !== "play" || !music.q) return;
+    const ctrl = new AbortController();
+    const q = music.q;
+    const t = setTimeout(
+      () =>
+        searchSpotify(q, ctrl.signal)
+          .then((r) => setFound({ q, ...r }))
+          .catch(() => {}),
+      200,
+    );
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [music?.mode, music?.q]);
+
+  const musicMatches: Item[] | null = useMemo(() => {
+    if (!music) return null;
+    const pins = (lists?.pins ?? []).map((p) => musicItem(p, "Pinned"));
+    const mine = (lists?.mine ?? []).map((p) => musicItem(p, "Your playlists"));
+    const q = music.q;
+    const byName = (items: Item[]) =>
+      items.filter((i) => matchesWords(q, i.command.title));
+    if (music.mode === "playlist" || !q) return byName([...pins, ...mine]).slice(0, 8);
+    const results =
+      found && found.q === q
+        ? found.results.map((r) =>
+            musicItem(r, r.kind === "track" ? "Song" : r.kind === "artist" ? "Artist" : r.kind === "album" ? "Album" : "Playlist"),
+          )
+        : [];
+    const openApp: Item = {
+      command: {
+        id: "spotify-search",
+        title: `Search “${q}” in Spotify`,
+        group: found && !found.connected ? "Spotify app" : "Spotify",
+        icon: "search",
+      },
+      arg: q,
+      score: 0,
+      extra: "spotify-search",
+    };
+    return [...results.slice(0, 6), ...byName([...pins, ...mine]).slice(0, 2), openApp];
+  }, [music?.mode, music?.q, lists, found]);
+
+  const normalMatches: Item[] =
     useMemo(() => {
       const ranked = rank(input, commands, 7);
       const q = input.trim();
       if (!q || ranked.some((m) => m.arg !== null)) return ranked;
-      const extras: (Match & { extra: "search" | "url" | "ask" })[] = [];
+      const extras: Item[] = [];
       const askItem = {
         command: {
           id: "ask-fallback",
@@ -385,6 +483,7 @@ const PaletteView: React.FC<{ onClose: () => void; initial?: string }> = ({
       const weak = ranked.filter((m) => m.score <= 600);
       return [...strong, ...extras, ...weak].slice(0, 8);
     }, [input, commands]);
+  const matches = musicMatches ?? normalMatches;
 
   useEffect(() => setActive(0), [input]);
 
@@ -418,6 +517,15 @@ const PaletteView: React.FC<{ onClose: () => void; initial?: string }> = ({
 
   const run = async (m: (typeof matches)[number] | undefined) => {
     if (!m) return;
+    if (m.extra === "music" || m.extra === "spotify-search") {
+      try {
+        if (m.extra === "music") await playUri(m.uri!);
+        else await openSpotifySearch(m.arg!);
+        return onClose();
+      } catch (e) {
+        return setStatus({ text: companionMessage(e), error: true });
+      }
+    }
     if (m.extra === "url") return void (window.location.href = toUrl(m.arg!));
     if (m.extra === "search")
       return void (window.location.href = `https://www.google.com/search?q=${encodeURIComponent(m.arg!)}`);
@@ -474,7 +582,7 @@ const PaletteView: React.FC<{ onClose: () => void; initial?: string }> = ({
             ref={inputRef}
             autoFocus
             value={input}
-            placeholder="Type a command, “remind …”, “ask …”, or search"
+            placeholder="Type a command, “play …”, “remind …”, “ask …”, or search"
             onChange={(e) => {
               setInput(e.target.value);
               setStatus(null);
@@ -519,7 +627,11 @@ const PaletteView: React.FC<{ onClose: () => void; initial?: string }> = ({
                 onMouseMove={() => setActive(i)}
                 onClick={() => run(m)}
               >
-                <Icon name={m.command.icon ?? "chevron-right"} size="1em" />
+                {m.image ? (
+                  <img className="Palette-thumb" src={m.image} alt="" />
+                ) : (
+                  <Icon name={m.command.icon ?? "chevron-right"} size="1em" />
+                )}
                 <span className="Palette-title">
                   {m.arg !== null && m.command.verbs ? (
                     <>
@@ -529,6 +641,7 @@ const PaletteView: React.FC<{ onClose: () => void; initial?: string }> = ({
                   ) : (
                     m.command.title
                   )}
+                  {m.sub && <small className="Palette-sub">{m.sub}</small>}
                   {i === active && m.command.argHint && m.arg !== null && (
                     <small>{m.command.argHint}</small>
                   )}

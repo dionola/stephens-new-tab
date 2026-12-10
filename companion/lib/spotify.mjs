@@ -1,4 +1,5 @@
 import { lit } from "./osa.mjs";
+import { toUri } from "./spotifyLibrary.mjs";
 
 export const STATUS_SCRIPT = `(() => {
   const sp = Application("Spotify");
@@ -153,6 +154,24 @@ export function createSpotify({ run, fetchImpl = globalThis.fetch }) {
       artistCache.set(id, result);
       if (artistCache.size > 500) artistCache.delete(artistCache.keys().next().value);
       return result;
+    },
+    /** Play a track, album, artist or playlist in the Spotify app. */
+    async playUri(value) {
+      const uri = toUri(value);
+      if (!uri) throw Object.assign(new Error("Expected a Spotify link"), { code: "bad_request" });
+      await run(`Application("Spotify").playTrack(${lit(uri)})`, { timeout: 5000 });
+      lastAt = 0;
+      return { ok: true, uri };
+    },
+    /** Open Spotify's own search for a query (no account needed). */
+    async openSearch(q) {
+      const query = String(q ?? "").trim().slice(0, 100);
+      if (!query) throw Object.assign(new Error("Nothing to search for"), { code: "bad_request" });
+      await run(
+        `const sp = Application("Spotify"); sp.activate(); const app = Application.currentApplication(); app.includeStandardAdditions = true; app.openLocation(${lit(`spotify:search:${encodeURIComponent(query)}`)})`,
+        { timeout: 5000 },
+      );
+      return { ok: true };
     },
     async control(action, value) {
       const result = await run(actionScript(action, value), { timeout: 5000 });

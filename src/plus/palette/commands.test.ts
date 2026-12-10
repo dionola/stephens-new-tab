@@ -1,4 +1,4 @@
-import { Command, fuzzyScore, looksLikeQuestion, looksLikeUrl, parseMinutes, rank, splitVerb, toUrl } from "./commands";
+import { Command, fuzzyScore, looksLikeQuestion, looksLikeUrl, parseMinutes, rank, splitVerb, toUrl , musicQuery, matchesWords } from "./commands";
 
 const cmds: Command[] = [
   { id: "remind", title: "Add a reminder", group: "Capture", verbs: ["remind", "todo"], arg: "text" },
@@ -69,5 +69,25 @@ describe("command bar", () => {
     expect(looksLikeQuestion("ramen?")).toBe(true);
     expect(looksLikeQuestion("best ramen in tokyo")).toBe(false);
     expect(looksLikeQuestion("how")).toBe(false);
+  });
+});
+
+describe("musicQuery", () => {
+  it("routes play/playlist verbs", () => {
+    expect(musicQuery("play clairo")).toEqual({ mode: "play", q: "clairo" });
+    expect(musicQuery("play ")).toEqual({ mode: "play", q: "" });
+    expect(musicQuery("Artist Mitski")).toEqual({ mode: "play", q: "Mitski" });
+    expect(musicQuery("playlist chill")).toEqual({ mode: "playlist", q: "chill" });
+    expect(musicQuery("playlists")).toEqual({ mode: "playlist", q: "" });
+  });
+  it("leaves the bare verb and other input alone", () => {
+    expect(musicQuery("play")).toBeNull();
+    expect(musicQuery("player settings")).toBeNull();
+    expect(musicQuery("remind play tennis")).toBeNull();
+  });
+  it("matches every word", () => {
+    expect(matchesWords("late drive", "Late night drives")).toBe(true);
+    expect(matchesWords("morning", "Late night drives")).toBe(false);
+    expect(matchesWords("", "anything")).toBe(true);
   });
 });

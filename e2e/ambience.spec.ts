@@ -199,3 +199,36 @@ test("spotify background: caption layout with album art, falls back without an a
   await expect(bg).not.toHaveClass(/has-photo/);
   await expect(bg.locator(".SpotifyBackground-credit")).toHaveCount(0);
 });
+
+test("music: search and play a song, swap playlists, pin settings", async ({ page, errors }) => {
+  await open(page, { background: { key: "background/spotify", data: { layout: "caption", showControls: true, photo: "artwork" } } });
+  const bg = page.locator(".SpotifyBackground");
+  await expect(bg.locator(".plus-caption-title")).toHaveText(/Nights|Pink \+ White|Ivy/);
+  // the search button by the controls opens the command bar in music mode
+  await page.mouse.move(400, 400);
+  await bg.getByRole("button", { name: "Search music" }).click();
+  const input = page.getByLabel("Command", { exact: true });
+  await expect(input).toHaveValue("play ");
+  await expect(page.getByRole("option", { name: /Late night drives/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /Sunday morning/ })).toBeVisible();
+  await input.pressSequentially("ivy");
+  await expect(page.getByRole("option").first()).toContainText("Ivy");
+  await expect(page.getByRole("option", { name: /Search “ivy” in Spotify/ })).toBeVisible();
+  await shot(page, "music-search");
+  await input.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Command bar" })).toHaveCount(0);
+  await expect(bg.locator(".plus-caption-title")).toHaveText("Ivy");
+
+  // playlists verb filters by name
+  await page.keyboard.press("Meta+k");
+  await page.getByLabel("Command", { exact: true }).pressSequentially("playlist sunday");
+  await expect(page.getByRole("option")).toHaveCount(1);
+  await expect(page.getByRole("option")).toContainText("Sunday morning");
+  await page.keyboard.press("Escape");
+
+  // settings show pinned playlists and the connected account
+  await page.keyboard.press("s");
+  await expect(page.getByText("Late night drives")).toBeVisible();
+  await expect(page.getByText(/Connected\. ⌘K/)).toBeVisible();
+  expect(errors).toEqual([]);
+});

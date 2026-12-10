@@ -1,3 +1,4 @@
+import { SpotifyLibrarySettings } from "../../shared/SpotifyLibrarySettings";
 import React, { FC } from "react";
 import { API } from "../../types";
 import { Data, defaultData } from "./types";
@@ -37,6 +38,7 @@ const SpotifySettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
       Reads the Spotify desktop app locally through the companion — no Spotify login needed. Want it bigger? Use the
       "Spotify Now Playing" background instead.
     </p>
+    <SpotifyLibrarySettings />
   </div>
 );
 

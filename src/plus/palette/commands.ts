@@ -111,3 +111,24 @@ const QUESTION_START =
 
 /** Natural-language questions go to Claude before a web search. */
 export const looksLikeQuestion = (s: string) => s.trim().endsWith("?") || (QUESTION_START.test(s.trim()) && s.trim().includes(" "));
+
+/** "play clairo" → music search; "playlist chill" / "playlists" → playlists. */
+export function musicQuery(
+  input: string,
+): { mode: "play" | "playlist"; q: string } | null {
+  const m = /^\s*(play|song|songs|artist|music|spotify|playlists?)(\s+(.*))?$/i.exec(input);
+  if (!m) return null;
+  const verb = m[1].toLowerCase();
+  if (verb.startsWith("playlist")) return { mode: "playlist", q: (m[3] ?? "").trim() };
+  // A bare verb keeps the normal commands (e.g. "play" → Play / pause); a space opts in.
+  if (m[2] === undefined) return null;
+  return { mode: "play", q: (m[3] ?? "").trim() };
+}
+
+/** Case-insensitive "every word appears" filter, for playlist names. */
+export const matchesWords = (q: string, text: string) =>
+  q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((w) => text.toLowerCase().includes(w));

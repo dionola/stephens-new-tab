@@ -81,7 +81,7 @@ test("reminders list and complete", async () => {
   assert.ok(JSON.stringify(list).includes("Buy milk"));
   assert.ok(items);
   const bad = await fetch(`${base}/reminders/complete`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: "{}" });
-  assert.equal(bad.status, 400);
+  assert.equal(bad.status, 400, await bad.text());
   const ok = await fetch(`${base}/reminders/complete`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ id: "r1" }) });
   assert.equal(ok.status, 200);
 });
@@ -93,7 +93,7 @@ test("invalid JSON is a 400", async () => {
 
 test("state: patch validates and round-trips", async () => {
   const bad = await fetch(`${base}/state`, { method: "PATCH", headers: H, body: JSON.stringify({ evil: true }) });
-  assert.equal(bad.status, 400);
+  assert.equal(bad.status, 400, await bad.text());
   const ok = await fetch(`${base}/state`, { method: "PATCH", headers: H, body: JSON.stringify({ message: { text: "Hello from Claude" } }) });
   assert.equal(ok.status, 200);
   const st = await (await fetch(`${base}/state`, { headers: H })).json();
@@ -121,4 +121,28 @@ test("claude chat streams NDJSON", async () => {
 
 test("unknown routes 404", async () => {
   assert.equal((await fetch(`${base}/nope`, { headers: H })).status, 404);
+});
+
+test("spotify library routes: header required except the sign-in round trip", async () => {
+  assert.equal((await fetch(`${base}/spotify/search?q=ivy`)).status, 403);
+  assert.equal((await fetch(`${base}/spotify/playlists`)).status, 403);
+  const login = await fetch(`${base}/spotify/login`, { redirect: "manual" });
+  assert.equal(login.status, 302);
+  assert.match(login.headers.get("location"), /^https:\/\/accounts\.spotify\.com\//);
+  const cb = await fetch(`${base}/spotify/callback?error=access_denied%3Cscript%3E`);
+  const html = await cb.text();
+  assert.match(html, /not connected/);
+  assert.ok(!html.includes("<script>"), "error text is escaped");
+  const s = await (await fetch(`${base}/spotify/search?q=ivy`, { headers: H })).json();
+  assert.equal(s.results[0].name, "Ivy");
+});
+
+test("spotify play-uri validates and runs playTrack", async () => {
+  const bad = await fetch(`${base}/spotify/play-uri`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ uri: 'x"); evil("' }) });
+  assert.equal(bad.status, 400, await bad.text());
+  const ok = await fetch(`${base}/spotify/play-uri`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ uri: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M" }) });
+  assert.equal(ok.status, 200);
+  assert.ok(ranScripts.some((s) => s === 'Application("Spotify").playTrack("spotify:playlist:37i9dQZF1DXcBWIGoYBM5M")'));
+  await fetch(`${base}/spotify/open-search`, { method: "POST", headers: H, body: JSON.stringify({ q: 'clairo "bags"' }) });
+  assert.ok(ranScripts.some((s) => s.includes('openLocation("spotify:search:clairo%20%22bags%22")')));
 });

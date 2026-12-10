@@ -113,6 +113,18 @@ export function createServer(p, { log = () => {} } = {}) {
 
   // Spotify
   route("GET", "/spotify", () => p.spotify.status());
+  route("POST", "/spotify/play-uri", async (ctx) => p.spotify.playUri((await readJson(ctx.req)).uri));
+  route("POST", "/spotify/open-search", async (ctx) => p.spotify.openSearch((await readJson(ctx.req)).q));
+  if (p.spotifyLibrary) {
+    const lib = p.spotifyLibrary;
+    route("GET", "/spotify/account", () => lib.account());
+    route("POST", "/spotify/account", async (ctx) => lib.setClientId((await readJson(ctx.req)).clientId ?? null));
+    route("POST", "/spotify/account/disconnect", () => lib.disconnect());
+    route("GET", "/spotify/search", (ctx) => lib.search(ctx.url.searchParams.get("q")));
+    route("GET", "/spotify/playlists", () => lib.playlists());
+    route("POST", "/spotify/pins", async (ctx) => lib.pin((await readJson(ctx.req)).url));
+    route("POST", "/spotify/pins/remove", async (ctx) => lib.unpin((await readJson(ctx.req)).uri));
+  }
   route("GET", "/spotify/artist", (ctx) => p.spotify.artist(ctx.url.searchParams.get("track")));
   route("POST", /^\/spotify\/(play|pause|playpause|next|previous|shuffle|repeat|seek|volume)$/, async (ctx) => {
     const body = await readJson(ctx.req);
@@ -233,6 +245,31 @@ export function createServer(p, { log = () => {} } = {}) {
     if (asset && req.method === "GET") {
       res.writeHead(200, { "Content-Type": "image/svg+xml", "Access-Control-Allow-Origin": "*" });
       return res.end(p.mockAsset(asset[1], asset[2]));
+    }
+    // Spotify sign-in is a browser round trip, so these two can't carry X-Tabliss.
+    // /login only redirects to Spotify; /callback is bound to a one-time PKCE state.
+    if (p.spotifyLibrary && req.method === "GET" && (url.pathname === "/spotify/login" || url.pathname === "/spotify/callback")) {
+      const page = (title, body) => {
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'" });
+        res.end(`<!doctype html><meta charset=utf-8><title>${title}</title><body style="font:16px -apple-system,system-ui;background:#111;color:#eee;display:grid;place-items:center;height:90vh;text-align:center"><div><h2 style="font-weight:500">${title}</h2><p style="opacity:.7">${body}</p></div>`);
+      };
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      try {
+        if (url.pathname === "/spotify/login") {
+          res.writeHead(302, { Location: p.spotifyLibrary.loginUrl() });
+          res.end();
+        } else if (url.searchParams.get("error")) {
+          page("Spotify not connected", esc(url.searchParams.get("error")));
+        } else {
+          await p.spotifyLibrary.callback(url.searchParams.get("code"), url.searchParams.get("state"));
+          page("Spotify connected", "You can close this tab. Search and your playlists are now in ⌘K on the new tab.");
+        }
+        log(`GET ${url.pathname} ${res.statusCode}`);
+      } catch (e) {
+        log(`GET ${url.pathname} error ${e.message}`);
+        page("Spotify not connected", esc(e.message));
+      }
+      return;
     }
     // Require a custom header so simple cross-site form posts can never reach us.
     if (url.pathname !== "/health" && req.headers["x-tabliss"] !== "1") {
