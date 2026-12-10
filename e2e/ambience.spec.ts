@@ -170,10 +170,12 @@ test("captions: now playing, next event and today's focus", async ({ page, error
 
   // Next track updates the caption
   const before = await song.locator(".plus-caption-title").textContent();
+  await page.mouse.move(300, 300); // idle-hide is on: make sure the controls are awake
   await song.getByRole("button", { name: "Next" }).click();
   await expect(song.locator(".plus-caption-title")).not.toHaveText(before!);
 
   // Mark focus done
+  await page.mouse.move(320, 320);
   await page.locator(".DailyFocus").getByRole("button", { name: "Mark done" }).click();
   await expect(page.locator(".DailyFocus .plus-caption-kicker")).toContainText("Done today");
 
@@ -184,4 +186,16 @@ test("captions: now playing, next event and today's focus", async ({ page, error
   await expect(page.locator(".Widget", { has: page.locator(".Time, h1") }).first()).toHaveCSS("opacity", "0");
   await expect(page.locator(".Widget", { has: song }).first()).toHaveCSS("opacity", "1");
   await expect(song.locator(".plus-caption-controls")).toHaveCSS("opacity", "0");
+});
+
+test("spotify background: caption layout with album art, falls back without an artist photo", async ({ page, errors }) => {
+  await open(page, { background: { key: "background/spotify", data: { layout: "caption", showControls: true, photo: "artist" } } });
+  const bg = page.locator(".SpotifyBackground");
+  await expect(bg.locator(".plus-caption-title")).toHaveText(/Nights|Pink \+ White|Ivy/);
+  await expect(bg.locator(".plus-caption-sub")).toHaveText("Frank Ocean");
+  await expect(bg.locator(".SpotifyBackground-thumb")).toHaveCount(1);
+  // Network is blocked in tests: no photo, no credit, blurred artwork stays.
+  await page.waitForTimeout(1500);
+  await expect(bg).not.toHaveClass(/has-photo/);
+  await expect(bg.locator(".SpotifyBackground-credit")).toHaveCount(0);
 });

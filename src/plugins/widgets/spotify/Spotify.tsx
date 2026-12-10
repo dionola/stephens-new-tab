@@ -83,6 +83,9 @@ const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
   if (data.style === "caption") {
     return (
       <div className={`SpotifyWidget style-caption ${status.playing ? "playing" : "paused"}`}>
+        {data.showArt !== false && track.artworkUrl && (
+          <img className="SpotifyWidget-caption-art" src={track.artworkUrl} alt={track.album} key={track.id} />
+        )}
         <Caption
           fadeKey={track.id}
           kicker={

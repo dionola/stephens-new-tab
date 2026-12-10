@@ -115,3 +115,33 @@
 .Slot.topLeft, .Slot.topRight, .Slot.bottomLeft, .Slot.bottomRight, .Slot.middleLeft, .Slot.middleRight
   .plus-caption
     margin: 2.5vh 3vw
+
+// Inside widgets, size relative to the widget so the font-size slider works.
+.Widget .plus-caption
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 2px 22px rgba(0, 0, 0, 0.5)
+
+  .plus-caption-kicker
+    font-size: 0.45em
+  .plus-caption-sub
+    font-size: 0.64em
+  .plus-caption-controls
+    font-size: 0.7em
+  &.size-sm .plus-caption-title
+    font-size: 1.1em
+  &.size-md .plus-caption-title
+    font-size: 1.55em
+  &.size-lg .plus-caption-title
+    font-size: 2.3em
+
+// A soft scrim behind captions so they read on busy photos.
+.Widget:has(.plus-caption)
+  position: relative
+  isolation: isolate
+
+  &::before
+    content: ""
+    position: absolute
+    inset: -3em -4em
+    z-index: -1
+    pointer-events: none
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.38), transparent)

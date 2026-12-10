@@ -27,6 +27,12 @@ const SpotifySettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
         {label}
       </label>
     ))}
+    {data.style === "caption" && (
+      <label>
+        <input type="checkbox" checked={data.showArt !== false} onChange={(e) => setData({ ...data, showArt: e.target.checked })} /> Show
+        album art
+      </label>
+    )}
     <p className="plus-hint">
       Reads the Spotify desktop app locally through the companion — no Spotify login needed. Want it bigger? Use the
       "Spotify Now Playing" background instead.

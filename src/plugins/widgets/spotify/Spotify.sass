@@ -181,8 +181,48 @@
     opacity: 0.75
 
   .SpotifyWidget-caption-time
-    font-size: 0.75rem
+    font-size: 0.8em
     letter-spacing: 0.06em
     opacity: 0.8
     margin-left: 0.4rem
     font-variant-numeric: tabular-nums
+
+.SpotifyWidget.style-caption
+  display: flex
+  align-items: flex-start
+  gap: 0.75em
+
+  .SpotifyWidget-caption-art
+    width: 4em
+    height: 4em
+    object-fit: cover
+    border-radius: 5px
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45)
+    margin-top: 2.5vh
+    animation: plusCaptionIn 700ms ease-out both
+
+  .plus-caption
+    margin-left: 0
+
+.Slot.bottomLeft .SpotifyWidget.style-caption, .Slot.topLeft .SpotifyWidget.style-caption, .Slot.middleLeft .SpotifyWidget.style-caption
+  .SpotifyWidget-caption-art
+    margin-left: 3vw
+
+.Slot.topRight, .Slot.middleRight, .Slot.bottomRight
+  .SpotifyWidget.style-caption
+    flex-direction: row-reverse
+
+    .SpotifyWidget-caption-art
+      margin-right: 3vw
+
+    .plus-caption
+      margin-left: 0
+      margin-right: 0
+
+.Slot.topCentre, .Slot.middleCentre, .Slot.bottomCentre
+  .SpotifyWidget.style-caption
+    flex-direction: column
+    align-items: center
+
+    .SpotifyWidget-caption-art
+      margin-top: 0

@@ -82,6 +82,7 @@ Everything here is optional: each item is a separate background/widget you can a
 - [x] Command bar (⌘K or /): fuzzy commands with inline arguments — "remind …", "note …", "today …", "focus 50", "ask …" (Claude answers inline), next/previous background, scenes, ambience, themes, Spotify, web search / open URL
 - [x] Captions (Letterboxd-style title) for Spotify, Calendar next event, Weather, Daily Focus and Places photo credits; stay visible when idle
 - [x] Listening scene; Cinema shows the current song bottom right
+- [x] Spotify background: artist photo (Wikipedia/Commons, disambiguates "Low"/"Air" via the album), caption layout with album art; album art in the caption widget
 - [ ] Favourite / never-show-again for background photos and films
 - [ ] Command bar: search Notes and Reminders, "film" (open current film), pomodoro control
 
