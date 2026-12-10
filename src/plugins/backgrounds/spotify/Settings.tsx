@@ -7,7 +7,8 @@ const Settings: FC<API<Data>> = ({ data = defaultData, setData }) => (
     <label>
       Layout
       <select value={data.layout ?? "caption"} onChange={(e) => setData({ ...data, layout: e.target.value as Data["layout"] })}>
-        <option value="caption">Caption with album art (like the Letterboxd film title)</option>
+        <option value="caption">Caption with album art, centred</option>
+        <option value="caption-left">Caption with album art, bottom left</option>
         <option value="left">Large artwork + info (bottom left)</option>
         <option value="centered">Centered</option>
         <option value="ambient">Ambient (blurred artwork only)</option>

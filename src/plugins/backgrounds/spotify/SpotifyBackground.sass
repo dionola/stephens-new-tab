@@ -8,10 +8,12 @@
     background-position: center
     filter: blur(70px) saturate(160%) brightness(0.62)
     transform: scale(1.35)
-    transition: background-image 800ms ease
 
-  &.playing .SpotifyBackground-blur
-    animation: plusDrift 40s ease-in-out infinite alternate
+  // Static on purpose: animating a 70px blur makes Firefox repaint it every frame (flicker).
+  // Once a photo has faded in, drop the blur layer entirely.
+  &.has-photo .SpotifyBackground-blur
+    visibility: hidden
+    transition: visibility 0s 1.4s
 
   .SpotifyBackground-gradient
     background: radial-gradient(circle at 20% 30%, #2f3b62, transparent 60%), radial-gradient(circle at 80% 70%, #4b2c4f, transparent 55%), #121218
@@ -169,3 +171,38 @@
 
   .plus-caption-progress div
     background: var(--plus-accent, rgba(255, 255, 255, 0.85))
+
+// Centred caption: art above, everything on the middle line.
+.SpotifyBackground.layout-caption
+  .SpotifyBackground-caption
+    left: 50%
+    top: 50%
+    bottom: auto
+    transform: translate(-50%, -50%)
+    flex-direction: column
+    align-items: center
+    gap: 1.6rem
+    text-align: center
+
+    .plus-caption
+      max-width: min(46rem, 80vw)
+      text-align: center
+
+      .plus-caption-kicker, .plus-caption-controls
+        justify-content: center
+
+      .plus-caption-progress
+        margin-left: auto
+        margin-right: auto
+
+  .SpotifyBackground-thumb
+    width: clamp(9rem, 15vw, 13rem)
+    border-radius: 8px
+
+  &.has-photo .SpotifyBackground-vignette, .SpotifyBackground-vignette
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.15) 60%, rgba(0, 0, 0, 0.35))
+
+.SpotifyBackground.layout-caption-left .SpotifyBackground-caption
+  // the original bottom-left placement
+  left: 4.5vw
+  bottom: 6vh

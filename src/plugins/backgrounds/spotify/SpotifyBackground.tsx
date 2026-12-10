@@ -17,7 +17,7 @@ import {
 import "./SpotifyBackground.sass";
 
 export type Data = {
-  layout: "caption" | "left" | "centered" | "ambient";
+  layout: "caption" | "caption-left" | "left" | "centered" | "ambient";
   showControls: boolean;
   /** "artist": a photo of the artist (Wikimedia Commons), falling back to the artwork. */
   photo?: "artist" | "artwork";
@@ -211,7 +211,7 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
       )}
       <div className="SpotifyBackground-vignette fullscreen" />
 
-      {layout === "caption" && track && (
+      {(layout === "caption" || layout === "caption-left") && track && (
         <div className="SpotifyBackground-caption">
           {art && (
             <img
