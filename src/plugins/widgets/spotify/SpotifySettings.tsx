@@ -10,6 +10,8 @@ const SpotifySettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
         <option value="card">Card</option>
         <option value="pill">Pill (compact)</option>
         <option value="minimal">Minimal text</option>
+        <option value="mond">Mond (Rainmeter)</option>
+        <option value="monstercat">Monstercat visualizer (Rainmeter)</option>
       </select>
     </label>
     {(

@@ -3,6 +3,7 @@ import { Icon } from "../../../views/shared";
 import { CompanionNotice } from "../../shared/CompanionNotice";
 import { formatClock } from "../../shared/format";
 import { useSpotify } from "../../shared/spotify";
+import { MondPlayer } from "../../shared/MondPlayer";
 import { API } from "../../types";
 import { Data, defaultData } from "./types";
 import "./Spotify.sass";
@@ -15,6 +16,13 @@ export const Equalizer: FC<{ playing: boolean }> = ({ playing }) => (
     <i />
   </span>
 );
+
+// Deterministic pseudo-random bar animation parameters (CSS-only visualiser).
+const BARS = Array.from({ length: 48 }, (_, i) => {
+  const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  const centre = 1 - Math.abs(i - 14) / 48;
+  return { d: 380 + Math.round(r(1) * 520), delay: -Math.round(r(2) * 900), h: (0.35 + r(3) * 0.65 * centre).toFixed(2) };
+});
 
 const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
   const { data: status, error, control, progressMs } = useSpotify();
@@ -60,6 +68,29 @@ const Spotify: FC<API<Data>> = ({ data = defaultData }) => {
       </button>
     </div>
   );
+
+  if (data.style === "mond") {
+    return <MondPlayer hideWhenIdle={data.hideWhenIdle} />;
+  }
+
+  if (data.style === "monstercat") {
+    return (
+      <div className={`SpotifyWidget style-monstercat ${status.playing ? "playing" : ""}`}>
+        <div className="mc-bars" aria-hidden>
+          {BARS.map((b, i) => (
+            <i key={i} style={{ animationDuration: `${b.d}ms`, animationDelay: `${b.delay}ms`, ["--h" as any]: b.h }} />
+          ))}
+        </div>
+        <div className="mc-meta">
+          {track.artworkUrl && <img src={track.artworkUrl} alt="" />}
+          <div>
+            <div className="mc-artist">{track.artist}</div>
+            <div className="mc-title">{track.name}</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (data.style === "minimal") {
     return (

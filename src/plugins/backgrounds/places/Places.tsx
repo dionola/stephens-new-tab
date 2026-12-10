@@ -4,7 +4,7 @@ import Backdrop from "../../../views/shared/Backdrop";
 import { Icon } from "../../../views/shared";
 import { shuffle } from "../letterboxd/logic";
 import { API } from "../../types";
-import { Photo, fetchPhotos } from "./api";
+import { Photo, cleanArtist, fetchPhotos } from "./api";
 import { ALL_TOPICS, topicByKey } from "./topics";
 import "./Places.sass";
 
@@ -90,7 +90,7 @@ const Places: FC<API<Data, RotatingCache<Photo>>> = ({ data = defaultData, cache
           </a>
           <div className="Places-meta">
             <span className="plus-chip">{photo.topic}</span>
-            {photo.artist && <span>{photo.artist}</span>}
+            {photo.artist && <span>{cleanArtist(photo.artist)}</span>}
             {photo.license && <span>{photo.license}</span>}
           </div>
         </div>

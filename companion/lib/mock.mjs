@@ -151,6 +151,17 @@ export function createMockProviders({ port }) {
         yield { type: "done", sessionId: "mock-session", costUsd: 0 };
       },
     },
+    garmin: {
+      steps: async () => {
+        const days = [6, 5, 4, 3, 2, 1, 0].map((ago, i) => ({
+          date: new Date(Date.now() - ago * day).toLocaleDateString("en-CA"),
+          steps: [11240, 8420, 12910, 10350, 6120, 13400, 7480][i],
+          goal: 10000,
+          distanceM: 0,
+        }));
+        return { days, today: days[6], goal: 10000, streak: 1, average: 9989, cachedAt: Date.now() };
+      },
+    },
     anki: async (action) => {
       if (action === "deckNames") return ["Default", "Japanese::Vocab"];
       if (action === "findCards") return [101, 102];

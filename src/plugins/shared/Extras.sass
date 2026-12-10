@@ -1,0 +1,135 @@
+.Mantra
+  font-size: 0.9em
+  display: inline-flex
+  align-items: center
+  gap: 0.4em
+
+  .Mantra-skip
+    opacity: 0
+    transition: opacity 200ms
+  &:hover .Mantra-skip
+    opacity: 0.7
+
+.Countdown
+  width: 18em
+
+  li
+    display: flex
+    align-items: center
+    gap: 0.6em
+    &.past
+      opacity: 0.6
+
+  .Countdown-emoji
+    font-size: 1.4em
+  .Countdown-title
+    font-weight: 600
+  .Countdown-date
+    font-size: 0.8em
+  .Countdown-value
+    text-align: right
+    b
+      font-size: 1.5em
+      font-variant-numeric: tabular-nums
+    span
+      font-size: 0.8em
+      opacity: 0.7
+
+.PercentClock
+  width: 17em
+
+  .PercentClock-row
+    display: flex
+    align-items: center
+    gap: 0.6em
+    margin: 0.35em 0
+
+  .PercentClock-label
+    width: 4.5em
+    font-size: 0.85em
+    opacity: 0.8
+    text-align: left
+
+  .PercentClock-pct
+    width: 2.6em
+    text-align: right
+    font-variant-numeric: tabular-nums
+    font-weight: 600
+
+.WorldClocks
+  display: flex
+  gap: 1.4em
+
+  .WorldClocks-time
+    font-size: 1.6em
+    font-weight: 300
+    font-variant-numeric: tabular-nums
+  .WorldClocks-label
+    font-size: 0.8em
+    opacity: 0.75
+
+.Habits
+  width: 17em
+
+  .Habits-row
+    display: flex
+    align-items: center
+    gap: 0.7em
+    margin: 0.5em 0
+
+  .Habits-today
+    width: 2.2em
+    height: 2.2em
+    border-radius: 50%
+    border: 1.5px solid rgba(255, 255, 255, 0.35)
+    background: transparent
+    color: inherit
+    font-size: 1em
+    cursor: pointer
+    filter: grayscale(1)
+    opacity: 0.7
+    transition: all 200ms
+    &.done
+      filter: none
+      opacity: 1
+      border-color: var(--plus-accent, #6bd4b0)
+      background: rgba(107, 212, 176, 0.25)
+
+  .Habits-name
+    text-align: left
+    font-weight: 600
+
+  .Habits-dots
+    display: flex
+    gap: 0.3em
+    margin-top: 0.25em
+    i
+      width: 0.7em
+      height: 0.7em
+      border-radius: 50%
+      background: rgba(255, 255, 255, 0.18)
+      cursor: pointer
+      &.on
+        background: var(--plus-accent, #6bd4b0)
+
+.Breathe
+  cursor: pointer
+  display: flex
+  flex-direction: column
+  align-items: center
+  gap: 0.8em
+  user-select: none
+
+  .Breathe-orb
+    width: 6em
+    height: 6em
+    border-radius: 50%
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), rgba(140, 200, 255, 0.45) 45%, rgba(120, 160, 255, 0.1) 75%)
+    box-shadow: 0 0 3em rgba(140, 200, 255, 0.35)
+    transform: scale(0.6)
+    transition: transform 4s ease-in-out
+
+  .Breathe-label
+    font-size: 0.85em
+    letter-spacing: 0.08em
+    opacity: 0.85

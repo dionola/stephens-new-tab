@@ -58,6 +58,20 @@ const NOT_SCENERY =
 
 export const isScenery = (title: string) => !NOT_SCENERY.test(title);
 
+/**
+ * Commons "Artist" is sometimes a whole licence paragraph. Reduce it to a name:
+ * "This Photo was taken by Jane Doe. Feel free…" → "Jane Doe"; otherwise the
+ * first line, capped at 48 characters.
+ */
+export function cleanArtist(artist?: string | null): string | undefined {
+  if (!artist) return undefined;
+  const by = artist.match(/(?:taken|photographed|created|made)\s+by\s+([^.,;\n]{2,48})/i);
+  let name = (by ? by[1] : artist.split(/\n|\. |;/)[0]).trim();
+  name = name.replace(/^(photo|image)\s*(by|:)\s*/i, "");
+  if (name.length > 48) name = name.slice(0, 47).trimEnd() + "…";
+  return name || undefined;
+}
+
 /** Parse a Commons response into landscape photos suitable for a background. */
 export function parsePhotos(body: any, topic: string, minAspect = 1.3): Photo[] {
   const pages = Object.values(body?.query?.pages ?? {}) as any[];
@@ -72,7 +86,7 @@ export function parsePhotos(body: any, topic: string, minAspect = 1.3): Photo[] 
         width: ii.width as number,
         height: ii.height as number,
         title: stripHtml(meta.ObjectName?.value) ?? titleFromFile(p.title),
-        artist: stripHtml(meta.Artist?.value),
+        artist: cleanArtist(stripHtml(meta.Artist?.value)),
         license: stripHtml(meta.LicenseShortName?.value),
         page: ii.descriptionurl as string,
         topic,

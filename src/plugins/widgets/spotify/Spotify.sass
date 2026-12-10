@@ -118,3 +118,56 @@
 @keyframes plusSpin
   to
     transform: rotate(360deg)
+
+// Monstercat visualizer style
+.SpotifyWidget.style-monstercat
+  font-size: 0.6em
+  width: 34em
+  text-align: left
+
+  .mc-bars
+    display: flex
+    align-items: flex-end
+    gap: 0.28em
+    height: 6em
+
+    i
+      flex: 1
+      height: 6%
+      background: currentColor
+      transform-origin: bottom
+      transition: height 400ms
+
+  &.playing .mc-bars i
+    animation: mcBar ease-in-out infinite alternate
+
+  .mc-meta
+    display: flex
+    align-items: center
+    gap: 1em
+    margin-top: 0.8em
+
+    img
+      width: 4.6em
+      height: 4.6em
+      object-fit: cover
+
+  .mc-artist
+    font-size: 2.3em
+    font-weight: 800
+    text-transform: uppercase
+    letter-spacing: 0.04em
+    line-height: 1
+
+  .mc-title
+    font-size: 1.2em
+    text-transform: uppercase
+    letter-spacing: 0.18em
+    opacity: 0.85
+    margin-top: 0.3em
+
+@keyframes mcBar
+  from
+    height: 6%
+  to
+    height: calc(var(--h) * 100%)

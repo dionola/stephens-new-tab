@@ -1,5 +1,5 @@
 export type Data = {
-  style: "card" | "pill" | "minimal";
+  style: "card" | "pill" | "minimal" | "mond" | "monstercat";
   hideWhenIdle: boolean;
   showControls: boolean;
   showProgress: boolean;

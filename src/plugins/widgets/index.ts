@@ -24,6 +24,14 @@ import appleNotes from "./appleNotes";
 import calendar from "./calendar";
 import claude from "./claude";
 import desktopClock from "./desktopClock";
+import srs from "./srs";
+import steps from "./steps";
+import mantra from "./mantra";
+import countdown from "./countdown";
+import percentClock from "./percentClock";
+import worldClocks from "./worldClocks";
+import habits from "./habits";
+import breathe from "./breathe";
 
 export const widgetConfigs = [
   css,
@@ -51,6 +59,14 @@ export const widgetConfigs = [
   calendar,
   claude,
   desktopClock,
+  srs,
+  steps,
+  mantra,
+  countdown,
+  percentClock,
+  worldClocks,
+  habits,
+  breathe,
 ];
 
 if (BUILD_TARGET === "web") {

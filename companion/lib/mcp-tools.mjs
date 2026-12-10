@@ -106,6 +106,12 @@ export const TOOLS = [
     },
   },
   {
+    name: "garmin_steps",
+    description: "Daily step counts for the last 7 days from Garmin Connect, with today's total, goal and streak.",
+    inputSchema: obj(),
+    call: (api) => api("GET", "/garmin/steps"),
+  },
+  {
     name: "get_focus",
     description: "Get today's focus/goal and focus-mode state shown on the new tab.",
     inputSchema: obj(),

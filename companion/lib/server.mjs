@@ -68,13 +68,14 @@ export async function buildSummary(p) {
       return { error: e.message };
     }
   };
-  const [spotify, reminders, calendar, state] = await Promise.all([
+  const [spotify, reminders, calendar, state, steps] = await Promise.all([
     settle(() => p.spotify.status()),
     settle(() => p.reminders.list()),
     settle(() => p.calendar.list()),
     settle(() => p.state.get()),
+    p.garmin ? settle(() => p.garmin.steps()) : Promise.resolve(null),
   ]);
-  return { now: new Date().toISOString(), spotify, reminders, calendar, state };
+  return { now: new Date().toISOString(), spotify, reminders, calendar, state, steps };
 }
 
 export function summaryToText(s) {
@@ -95,6 +96,7 @@ export function summaryToText(s) {
       lines.push(`- ${e.title} ${e.allDay ? "(all day)" : e.start}`);
     }
   }
+  if (s.steps?.today) lines.push(`Steps today (Garmin): ${s.steps.today.steps} of ${s.steps.goal}`);
   return lines.join("\n");
 }
 
@@ -154,6 +156,12 @@ export function createServer(p, { log = () => {} } = {}) {
   route("GET", /^\/letterboxd\/([A-Za-z0-9_-]+)$/, (ctx) =>
     p.letterboxd.watchlist(ctx.match[1], { fresh: ctx.url.searchParams.has("fresh") }),
   );
+
+  // Garmin
+  route("GET", "/garmin/steps", (ctx) => {
+    if (!p.garmin) throw new HttpError(503, "Garmin not configured", "unavailable");
+    return p.garmin.steps({ fresh: ctx.url.searchParams.has("fresh") });
+  });
 
   // Shared state
   route("GET", "/state", () => p.state.get());
