@@ -113,6 +113,7 @@ export function createServer(p, { log = () => {} } = {}) {
 
   // Spotify
   route("GET", "/spotify", () => p.spotify.status());
+  route("GET", "/spotify/artist", (ctx) => p.spotify.artist(ctx.url.searchParams.get("track")));
   route("POST", /^\/spotify\/(play|pause|playpause|next|previous|shuffle|repeat|seek|volume)$/, async (ctx) => {
     const body = await readJson(ctx.req);
     await p.spotify.control(ctx.match[1], body.value);

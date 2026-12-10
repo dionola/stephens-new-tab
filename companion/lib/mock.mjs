@@ -78,6 +78,7 @@ export function createMockProviders({ port }) {
   return {
     mock: true,
     spotify: {
+      artist: async () => ({ name: "Frank Ocean", url: null, image: null, at: Date.now() }),
       status: async () => status(),
       async control(action) {
         if (action === "playpause") playing = !playing;

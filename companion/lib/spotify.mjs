@@ -92,7 +92,31 @@ export function toWebUrl(uri) {
   return m ? `https://open.spotify.com/${m[1]}/${m[2]}` : null;
 }
 
-export function createSpotify({ run }) {
+const meta = (html, attr, name) => {
+  const re = new RegExp(`<meta[^>]*${attr}="${name}"[^>]*content="([^"]+)"`, "i");
+  const m = re.exec(html);
+  return m ? m[1].replace(/&amp;/g, "&") : null;
+};
+
+/** From a public track page: the first artist's page URL and name. */
+export function parseTrackPage(html) {
+  const url = meta(html, "name", "music:musician");
+  return url && /^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]+$/.test(url)
+    ? { url, name: meta(html, "name", "music:musician_description") }
+    : null;
+}
+
+/** From a public artist page: Spotify's artist picture. */
+export function parseArtistPage(html) {
+  const image = meta(html, "property", "og:image");
+  return image && /^https:\/\/i\.scdn\.co\/image\/[A-Za-z0-9]+$/.test(image) ? image : null;
+}
+
+const TRACK_ID = /^(?:spotify:track:)?([A-Za-z0-9]{10,40})$/;
+
+export function createSpotify({ run, fetchImpl = globalThis.fetch }) {
+  const artistCache = new Map(); // track id -> { name, url, image, at }
+  const DAY = 86_400_000;
   let last = null;
   let lastAt = 0;
   let inflight = null;
@@ -110,6 +134,25 @@ export function createSpotify({ run }) {
           .finally(() => (inflight = null));
       }
       return inflight;
+    },
+    /** Spotify's own picture of the track's artist (public pages, no login). */
+    async artist(trackUri) {
+      const m = TRACK_ID.exec(String(trackUri || ""));
+      if (!m) throw Object.assign(new Error("Expected a Spotify track id"), { code: "bad_request" });
+      const id = m[1];
+      const hit = artistCache.get(id);
+      if (hit && Date.now() - hit.at < 7 * DAY) return hit;
+      const get = async (url) => {
+        const res = await fetchImpl(url, { headers: { Accept: "text/html" }, signal: AbortSignal.timeout(6000) });
+        if (!res.ok) throw Object.assign(new Error(`Spotify ${res.status}`), { code: "upstream" });
+        return res.text();
+      };
+      const artist = parseTrackPage(await get(`https://open.spotify.com/track/${id}`));
+      const image = artist ? parseArtistPage(await get(artist.url)) : null;
+      const result = { name: artist?.name ?? null, url: artist?.url ?? null, image, at: Date.now() };
+      artistCache.set(id, result);
+      if (artistCache.size > 500) artistCache.delete(artistCache.keys().next().value);
+      return result;
     },
     async control(action, value) {
       const result = await run(actionScript(action, value), { timeout: 5000 });

@@ -5,6 +5,8 @@ import { formatClock } from "../../shared/format";
 import { Track, useSpotify } from "../../shared/spotify";
 import { API } from "../../types";
 import { Equalizer } from "../../widgets/spotify/Spotify";
+import { companion } from "../../shared/companion";
+import { dominantAccent } from "../../../theme/theme";
 import {
   ArtistPhoto,
   cachedArtist,
@@ -38,7 +40,7 @@ const photoWidth = () => {
 function useArtistPhoto(
   track: Track | null,
   enabled: boolean,
-): { photo: ArtistPhoto | null; ready: boolean } {
+): { photo: ArtistPhoto | null; ready: boolean; searched: boolean } {
   const artist = track?.artist ?? null;
   const [result, setResult] = useState(() =>
     artist ? cachedArtist(artist) : null,
@@ -73,7 +75,48 @@ function useArtistPhoto(
     img.src = photo.src;
   }, [photo?.src]);
 
-  return { photo, ready: !!photo && loaded === photo.src };
+  return { photo, ready: !!photo && loaded === photo.src, searched: !!result };
+}
+
+/** Spotify's own artist picture (via the companion), for when no wide photo exists. */
+function useSpotifyArtistPicture(track: Track | null, wanted: boolean): string | null {
+  const [pic, setPic] = useState<{ id: string; image: string | null } | null>(null);
+  useEffect(() => {
+    if (!wanted || !track || pic?.id === track.id) return;
+    let alive = true;
+    companion<{ image: string | null }>(`/spotify/artist?track=${encodeURIComponent(track.id)}`)
+      .then((r) => alive && setPic({ id: track.id, image: r.image }))
+      .catch(() => alive && setPic({ id: track.id, image: null }));
+    return () => {
+      alive = false;
+    };
+  }, [wanted, track?.id]);
+  return pic && pic.id === track?.id ? pic.image : null;
+}
+
+/** Dominant colour of an image (CORS-enabled), for tinting the blurred background. */
+function useDominantColour(src: string | null | undefined): string | null {
+  const [colour, setColour] = useState<string | null>(null);
+  useEffect(() => {
+    if (!src) return setColour(null);
+    let alive = true;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = c.height = 40;
+        const ctx = c.getContext("2d")!;
+        ctx.drawImage(img, 0, 0, 40, 40);
+        if (alive) setColour(dominantAccent(ctx.getImageData(0, 0, 40, 40).data));
+      } catch {}
+    };
+    img.src = src;
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+  return colour;
 }
 
 const SpotifyBackground: FC<API<Data, Cache>> = ({
@@ -96,11 +139,13 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
   const art = track?.artworkUrl;
   const pct =
     isLive && track?.durationMs ? (progressMs / track.durationMs) * 100 : 0;
-  const { photo, ready } = useArtistPhoto(
-    track,
-    (data.photo ?? "artist") === "artist",
-  );
+  const wantArtist = (data.photo ?? "artist") === "artist";
+  const { photo, ready, searched } = useArtistPhoto(track, wantArtist);
   const showPhoto = !!photo && ready;
+  // No wide photo: blur Spotify's artist picture (else the album art) and match its colour.
+  const artistPic = useSpotifyArtistPicture(track, wantArtist && searched && !photo);
+  const blurSrc = (wantArtist && !photo && artistPic) || art;
+  const tint = useDominantColour(blurSrc);
   const layout = data.layout ?? "caption";
 
   const controls = isLive && data.showControls && (
@@ -139,12 +184,19 @@ const SpotifyBackground: FC<API<Data, Cache>> = ({
 
   return (
     <div
+      style={tint ? ({ ["--plus-accent" as any]: tint } as React.CSSProperties) : undefined}
       className={`SpotifyBackground fullscreen layout-${layout} ${playing ? "playing" : "paused"} ${showPhoto ? "has-photo" : ""}`}
     >
       <div
         className="SpotifyBackground-blur fullscreen"
-        style={art ? { backgroundImage: `url(${art})` } : undefined}
+        style={blurSrc ? { backgroundImage: `url(${blurSrc})` } : undefined}
       />
+      {tint && !showPhoto && (
+        <div
+          className="SpotifyBackground-tint fullscreen"
+          style={{ background: `radial-gradient(ellipse at 25% 75%, ${tint.replace("hsl(", "hsla(").replace(")", ", 0.4)")}, transparent 70%)` }}
+        />
+      )}
       {!art && <div className="SpotifyBackground-gradient fullscreen" />}
       {photo && (
         <div

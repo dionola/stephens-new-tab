@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeEntities, parseFilmPage, parseWatchlistPage, splitNameYear, upgradeBackdrop } from "../lib/letterboxd.mjs";
-import { normalizeStatus, toWebUrl, actionScript } from "../lib/spotify.mjs";
+import { normalizeStatus, toWebUrl, actionScript, parseTrackPage, parseArtistPage, createSpotify } from "../lib/spotify.mjs";
 import { sortReminders, addScript } from "../lib/reminders.mjs";
 import { validatePatch, createState } from "../lib/state.mjs";
 import { classify, lit } from "../lib/osa.mjs";
@@ -176,4 +176,26 @@ test("letterboxd: resumes hydration interrupted by a restart", async () => {
   await second.watchlist("dave");
   await new Promise((r) => setTimeout(r, 200));
   assert.ok(filmFetches >= 1, "film details were fetched again after restart");
+});
+
+test("spotify: artist picture from public pages", async () => {
+  const track = `<meta property="og:image" content="https://i.scdn.co/image/album1"/><meta name="music:musician" content="https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag"/><meta name="music:musician_description" content="Clairo"/>`;
+  const artist = `<meta property="og:title" content="Clairo"/><meta property="og:image" content="https://i.scdn.co/image/ab6761610000e5eb4804c4a44c85afea1a72d1bd"/>`;
+  assert.deepEqual(parseTrackPage(track), { url: "https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag", name: "Clairo" });
+  assert.equal(parseTrackPage(`<meta name="music:musician" content="https://evil.example/x"/>`), null);
+  assert.equal(parseArtistPage(artist), "https://i.scdn.co/image/ab6761610000e5eb4804c4a44c85afea1a72d1bd");
+  assert.equal(parseArtistPage(`<meta property="og:image" content="https://evil.example/a.jpg"/>`), null);
+
+  const urls = [];
+  const fetchImpl = async (url) => {
+    urls.push(url);
+    return { ok: true, text: async () => (url.includes("/track/") ? track : artist) };
+  };
+  const s = createSpotify({ run: async () => ({}), fetchImpl });
+  const r = await s.artist("spotify:track:2mWfVxEo4xZYDaz0v7hYrN");
+  assert.equal(r.image, "https://i.scdn.co/image/ab6761610000e5eb4804c4a44c85afea1a72d1bd");
+  assert.equal(r.name, "Clairo");
+  await s.artist("2mWfVxEo4xZYDaz0v7hYrN"); // cached
+  assert.deepEqual(urls, ["https://open.spotify.com/track/2mWfVxEo4xZYDaz0v7hYrN", "https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag"]);
+  await assert.rejects(() => s.artist("../../etc/passwd"), /track id/);
 });
