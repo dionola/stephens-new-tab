@@ -88,13 +88,16 @@ async function type(page, text, delay = 85) {
 }
 
 const CLIPS = {
-  // Opening settings, walking the tabs, Shuffle a few times, Undo.
+  // Opening settings, walking the tabs, the Shuffle menu, Undo.
   async tour(page) {
     await page.waitForTimeout(1800);
     await click(page, page.locator(".Overlay a[title*=\"(S)\"]").first(), { pause: 900 });
     for (const t of ["Background", "Widgets", "Look"]) await click(page, page.getByRole("tab", { name: t }), { pause: 1100 });
-    const shuffle = page.getByRole("button", { name: /Shuffle/ });
-    for (let i = 0; i < 3; i++) await click(page, shuffle, { pause: 2600 });
+    await click(page, page.locator(".Studio-shuffle"), { pause: 2200 });
+    for (const kind of ["Shuffle all", "Shuffle all"]) {
+      await click(page, page.getByRole("button", { name: "Choose what changes" }), { pause: 1300 });
+      await click(page, page.getByRole("menuitem", { name: new RegExp(kind) }), { pause: 2600 });
+    }
     await click(page, page.getByRole("button", { name: /Undo/ }), { pause: 2200 });
   },
   // Scenes: Calm → Cinema → Listening.

@@ -21,6 +21,8 @@ export type Snapshot = {
   data: Record<string, unknown>;
   theme?: Partial<Theme>;
   ambience?: Partial<Ambience>;
+  /** Ids whose settings are replaced by this snapshot's (so Undo can revert a shuffle). */
+  overwrite?: string[];
 };
 
 export type Recipe = {

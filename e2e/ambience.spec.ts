@@ -261,7 +261,8 @@ test("settings sidebar: tabs, add and remove a widget, shuffle and undo", async 
   await shot(page, "settings-look");
 
   const before = await page.evaluate(() => JSON.stringify((window as any).__diurne.get("data/plus-theme")));
-  await page.getByRole("button", { name: /Shuffle/ }).click();
+  await page.getByRole("button", { name: "Choose what changes" }).click();
+  await page.getByRole("menuitem", { name: /Shuffle look/ }).click();
   const shuffled = await page.evaluate(() => JSON.stringify((window as any).__diurne.get("data/plus-theme")));
   expect(shuffled).not.toBe(before);
   await page.getByRole("button", { name: /Undo/ }).click();
@@ -269,5 +270,52 @@ test("settings sidebar: tabs, add and remove a widget, shuffle and undo", async 
 
   await page.getByRole("button", { name: "Close settings" }).click();
   await expect(sidebar).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("shuffle: inside the background, widgets and background, each undoable", async ({ page, errors }) => {
+  await open(page, { background: GRADIENT, widgets: [{ key: "widget/time", position: "middleCentre" }] });
+  await page.keyboard.press("s");
+  const read = () =>
+    page.evaluate(() => {
+      const g = (window as any).__diurne.get;
+      const bg = g("background");
+      return { id: bg.id, key: bg.key, data: JSON.stringify(g(`data/${bg.id}`)) };
+    });
+  const position = () => page.locator(".Widgets .Widget").first().evaluate((el) => el.parentElement!.className);
+  const undo = () => page.getByRole("button", { name: /Undo/ }).click();
+
+  await page.getByRole("tab", { name: "Background" }).click();
+  const before = await read();
+  await page.getByRole("button", { name: "Shuffle inside" }).click();
+  const inside = await read();
+  expect(inside.key).toBe(before.key);
+  expect(inside.data).not.toBe(before.data);
+  await shot(page, "shuffle-inside");
+  await undo();
+  expect((await read()).data).toBe(before.data);
+
+  await page.getByRole("button", { name: "Shuffle background" }).click();
+  const changed = await read();
+  expect(changed.key !== before.key || changed.data !== before.data).toBe(true);
+  await undo();
+  expect(await read()).toMatchObject({ id: before.id, key: before.key, data: before.data });
+
+  await page.getByRole("tab", { name: "Widgets" }).click();
+  const spot = await position();
+  await page.getByRole("button", { name: "Shuffle widgets" }).click();
+  await expect.poll(position).not.toBe(spot);
+  await undo();
+  await expect.poll(position).toBe(spot);
+
+  await page.getByRole("tab", { name: "Scenes" }).click();
+  await page.getByRole("button", { name: "Choose what changes" }).click();
+  await shot(page, "shuffle-menu");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("s");
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole("button", { name: "Shuffle all" }).click();
+  }
+  await shot(page, "shuffle-all");
   expect(errors).toEqual([]);
 });

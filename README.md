@@ -50,7 +50,15 @@ is always in the settings footer.
 | **Deep work** | Today's focus and a timer, on your current background. |
 | **Evening** | Night cities and auroras, gently dimmed. |
 
-**Shuffle** picks a random scene, font, accent colour and corner style, and Undo puts everything back.
+**Shuffle** works at whatever level you like, and Undo puts it back. The button follows the tab you're on, and the
+arrow beside it lists every option (they're in the command bar too):
+
+- **All**: may jump to another scene or stay on yours, and always changes what's inside.
+- **Background**: any kind that's ready to use, including the one you have, with something new inside.
+- **Inside**: same kind, new contents: a photo mix from one category, a story, a film, a song layout or colours.
+  Your own photo topics are kept; *Back to my topics* returns to them.
+- **Widgets**: the same widgets in a new arrangement.
+- **Look**: font, accent colour, card style and corners.
 
 ### Backgrounds
 

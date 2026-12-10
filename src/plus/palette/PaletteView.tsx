@@ -24,6 +24,8 @@ import { Icon } from "../../views/shared";
 import { AMBIENCE_KEY, Ambience, withDefaults } from "../ambience";
 import { RECIPES, SCENES_KEY, SavedScene } from "../scenes";
 import { applyRecipe, applySnapshot, undoScene } from "../sceneActions";
+import { innerShuffle } from "../shuffle";
+import { ShuffleKind, shuffle } from "../shuffleActions";
 import {
   Command,
   Match,
@@ -204,7 +206,7 @@ function buildCommands(
       title: "Next background",
       group: "Background",
       icon: "arrow-right",
-      keywords: "photo film skip shuffle",
+      keywords: "photo film skip",
       run: () => (stepBackground(1), "close"),
     },
     {
@@ -223,6 +225,26 @@ function buildCommands(
       keywords: "toggle clean minimal wallpaper",
       run: () => (toggleFocus(), "close"),
     },
+
+    // Shuffle
+    ...(
+      [
+        ["all", "Shuffle everything", "random surprise mix"],
+        ["background", "Shuffle background", "random wallpaper photo"],
+        ["inside", "Shuffle inside this background", "random topics colours story film"],
+        ["widgets", "Shuffle widgets", "random arrange layout move"],
+        ["look", "Shuffle look", "random font colour theme"],
+      ] as [ShuffleKind, string, string][]
+    )
+      .filter(([kind]) => kind !== "inside" || innerShuffle(DB.get(db, "background").key))
+      .map<Runnable>(([kind, title, keywords]) => ({
+        id: `shuffle-${kind}`,
+        title,
+        group: "Shuffle",
+        icon: "shuffle",
+        keywords,
+        run: () => (shuffle(kind), "close"),
+      })),
 
     // Scenes
     ...RECIPES.map<Runnable>((r) => ({

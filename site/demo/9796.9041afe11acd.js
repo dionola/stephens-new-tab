@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkdiurne)?self.webpackChunkdiurne:self.webpackChunkdiurne=[]).push([[9796],{9796(e,a,r){r.r(a);var n=r(6540),s=r(5531);r.d(a,["default",0,({data:e=s.g})=>n.createElement("div",{className:"Gradient fullscreen",style:{backgroundImage:`${e.type}(${e.angle}deg, ${e.from}, ${e.to})`}})])}}]);

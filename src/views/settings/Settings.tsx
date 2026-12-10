@@ -4,9 +4,10 @@ import { db } from "../../db/state";
 import { useKeyPress } from "../../hooks";
 import { useValue } from "../../lib/db/react";
 import ScenesSettings from "../../plus/ScenesSettings";
-import { UNDO_KEY, matchingRecipe } from "../../plus/scenes";
-import { applyRecipe, capture, undoScene } from "../../plus/sceneActions";
-import { shuffleRecipe } from "../../plus/shuffle";
+import { UNDO_KEY } from "../../plus/scenes";
+import { undoScene } from "../../plus/sceneActions";
+import { innerShuffle } from "../../plus/shuffle";
+import { ShuffleKind, shuffle } from "../../plus/shuffleActions";
 import ThemeSettings from "../../theme/ThemeSettings";
 import { Icon } from "../shared";
 import Background from "./Background";
@@ -30,9 +31,21 @@ const initialTab = (): Tab => {
   return TABS.some((t) => t.key === saved) ? saved! : "scenes";
 };
 
-/** A random scene with a random look; Undo puts everything back. */
-export const shuffle = () =>
-  applyRecipe(shuffleRecipe(Math.random, matchingRecipe(capture())));
+const SHUFFLES: Record<ShuffleKind, { label: string; hint: string }> = {
+  all: { label: "Shuffle all", hint: "Scene, background, widgets and look" },
+  background: { label: "Shuffle background", hint: "Any kind, with something new inside" },
+  inside: { label: "Shuffle inside", hint: "Same kind: new photos, story, film or colours" },
+  widgets: { label: "Shuffle widgets", hint: "Same widgets, new arrangement" },
+  look: { label: "Shuffle look", hint: "Font, colour and card style" },
+};
+/** What the main button does on each tab. */
+const TAB_SHUFFLE: Record<Tab, ShuffleKind> = {
+  scenes: "all",
+  background: "background",
+  widgets: "widgets",
+  look: "look",
+  more: "all",
+};
 
 const Settings: React.FC = () => {
   const { toggleSettings } = React.useContext(UiContext);
@@ -40,7 +53,17 @@ const Settings: React.FC = () => {
   const canUndo = !!useValue(db, UNDO_KEY);
   const [spin, setSpin] = React.useState(0);
 
+  const [menu, setMenu] = React.useState(false);
+  const background = useValue(db, "background");
+  const main = TAB_SHUFFLE[tab];
+  const run = (kind: ShuffleKind) => {
+    shuffle(kind);
+    setSpin((n) => n + 1);
+    setMenu(false);
+  };
+
   useKeyPress(toggleSettings, ["Escape"]);
+  React.useEffect(() => setMenu(false), [tab]);
   React.useEffect(() => sessionStorage.setItem(TAB_KEY, tab), [tab]);
 
   return (
@@ -82,19 +105,35 @@ const Settings: React.FC = () => {
         </div>
 
         <footer className="Studio-foot">
-          <button
-            className="Studio-shuffle"
-            onClick={() => {
-              shuffle();
-              setSpin((n) => n + 1);
-            }}
-            title="Random scene, font and colours"
-          >
-            <span key={spin} className="Studio-shuffle-icon">
-              <Icon name="shuffle" size={16} />
-            </span>
-            Shuffle
-          </button>
+          <div className="Studio-split">
+            <button className="Studio-shuffle" onClick={() => run(main)} title={SHUFFLES[main].hint}>
+              <span key={spin} className="Studio-shuffle-icon">
+                <Icon name="shuffle" size={16} />
+              </span>
+              {SHUFFLES[main].label}
+            </button>
+            <button
+              className="Studio-more"
+              onClick={() => setMenu(!menu)}
+              aria-expanded={menu}
+              aria-label="Choose what changes"
+              title="Choose what changes"
+            >
+              <Icon name={menu ? "chevron-down" : "chevron-up"} size={15} />
+            </button>
+            {menu && (
+              <div className="Studio-menu" role="menu">
+                {(Object.keys(SHUFFLES) as ShuffleKind[])
+                  .filter((k) => k !== "inside" || innerShuffle(background.key))
+                  .map((k) => (
+                    <button key={k} role="menuitem" onClick={() => run(k)}>
+                      <b>{SHUFFLES[k].label}</b>
+                      <small>{SHUFFLES[k].hint}</small>
+                    </button>
+                  ))}
+              </div>
+            )}
+          </div>
           <button
             className="Studio-ghost"
             disabled={!canUndo}
@@ -104,8 +143,8 @@ const Settings: React.FC = () => {
             <Icon name="rotate-ccw" size={15} />
             Undo
           </button>
-          <span className="Studio-keys">
-            <kbd>⌘K</kbd> commands
+          <span className="Studio-keys" title="Command bar">
+            <kbd>⌘K</kbd>
           </span>
         </footer>
       </aside>

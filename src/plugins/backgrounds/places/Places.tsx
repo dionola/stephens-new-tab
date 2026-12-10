@@ -14,6 +14,8 @@ export type Data = {
   interval: number; // minutes, 0 = every new tab
   paused: boolean;
   showCredit: boolean;
+  /** Topics picked by Shuffle, shown instead of yours until you change them. */
+  mix?: string[];
   /** "corner": small credit bottom right; "caption": film-style caption bottom left. */
   creditStyle?: "corner" | "caption";
 };
@@ -32,7 +34,7 @@ export function imageWidth(screenWidth = window.screen.width, dpr = window.devic
 }
 
 const Places: FC<API<Data, RotatingCache<Photo>>> = ({ data = defaultData, cache, setCache, setData, loader }) => {
-  const topics = data.topics.length ? data.topics : defaultData.topics;
+  const topics = data.mix?.length ? data.mix : data.topics.length ? data.topics : defaultData.topics;
 
   const photo = useRotatingCache(
     async () => {

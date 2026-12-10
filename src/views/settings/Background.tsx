@@ -5,6 +5,8 @@ import { useKey } from "../../lib/db/react";
 import { backgroundConfigs, getConfig } from "../../plugins";
 import { RECIPES } from "../../plus/scenes";
 import { applyRecipe } from "../../plus/sceneActions";
+import { innerShuffle } from "../../plus/shuffle";
+import { shuffle } from "../../plus/shuffleActions";
 import { Icon } from "../shared";
 import Plugin from "../shared/Plugin";
 import { BACKGROUNDS, entryFor } from "./catalogue";
@@ -50,7 +52,15 @@ const Background: React.FC = () => {
 
       {plugin && (
         <section className="Studio-section" key={data.id}>
-          <h3>{entryFor(plugin.key, plugin.name).name}</h3>
+          <div className="Studio-section-head">
+            <h3>{entryFor(plugin.key, plugin.name).name}</h3>
+            {innerShuffle(plugin.key) && (
+              <button className="Studio-ghost" onClick={() => shuffle("inside")}>
+                <Icon name="shuffle" size={13} />
+                Shuffle inside
+              </button>
+            )}
+          </div>
           <p className="Studio-lede">{plugin.description}</p>
           {plugin.settingsComponent && (
             <Plugin id={data.id} component={plugin.settingsComponent} />

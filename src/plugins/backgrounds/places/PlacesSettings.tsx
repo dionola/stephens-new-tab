@@ -1,12 +1,12 @@
 import React, { FC, useState } from "react";
 import { API } from "../../types";
 import { Data, defaultData } from "./Places";
-import { TOPIC_GROUPS } from "./topics";
+import { TOPIC_GROUPS, topicByKey } from "./topics";
 
 const PlacesSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
   const [filter, setFilter] = useState("");
   const toggle = (key: string, on: boolean) =>
-    setData({ ...data, topics: on ? [...data.topics, key] : data.topics.filter((k) => k !== key) });
+    setData({ ...data, mix: undefined, topics: on ? [...data.topics, key] : data.topics.filter((k) => k !== key) });
   const q = filter.toLowerCase();
   return (
     <div className="plus-settings PlacesSettings">
@@ -33,8 +33,15 @@ const PlacesSettings: FC<API<Data>> = ({ data = defaultData, setData }) => {
       )}
       <p className="plus-hint">
         {data.topics.length} topics selected · photos are Wikimedia Commons featured pictures (no API key).{" "}
-        <a onClick={() => setData({ ...data, topics: [] })}>Clear</a>
+        <a onClick={() => setData({ ...data, mix: undefined, topics: [] })}>Clear</a>
       </p>
+      {data.mix?.length ? (
+        <p className="plus-hint">
+          Shuffled to: {data.mix.map((k) => topicByKey(k)?.name ?? k).join(", ")}.{" "}
+          <a onClick={() => setData({ ...data, mix: undefined })}>Back to my topics</a> ·{" "}
+          <a onClick={() => setData({ ...data, mix: undefined, topics: data.mix! })}>Keep these</a>
+        </p>
+      ) : null}
       <input type="search" placeholder="Filter topics…" value={filter} onChange={(e) => setFilter(e.target.value)} />
       {TOPIC_GROUPS.map((g) => {
         const topics = g.topics.filter((t) => !q || t.name.toLowerCase().includes(q));

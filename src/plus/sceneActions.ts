@@ -41,15 +41,20 @@ export function capture(): Snapshot {
 /**
  * Write a snapshot to the store. Widgets that drop out are hidden, not deleted,
  * and their settings are kept so Undo (and switching back) restores them.
- * Plugin data is only written when the store doesn't already have it.
+ * Plugin data is only written when the store doesn't already have it, or when
+ * the snapshot lists it in `overwrite`.
  */
-function write(target: Snapshot) {
+export function write(target: Snapshot) {
   const current = capture();
   for (const id of removedWidgets(current, target)) put(`widget/${id}`, null);
   put("background", target.background);
   target.widgets.forEach((w, order) => put(`widget/${w.id}`, { ...w, order }));
   for (const [id, d] of Object.entries(target.data)) {
-    if (get(`data/${id}`) === undefined) put(`data/${id}`, d);
+    if (get(`data/${id}`) === undefined || target.overwrite?.includes(id)) put(`data/${id}`, d);
+  }
+  // Overwritten but absent from the snapshot: it had no settings of its own then.
+  for (const id of target.overwrite ?? []) {
+    if (!(id in target.data)) DB.del(db, `data/${id}` as any);
   }
   if (target.theme) put(THEME_KEY, target.theme);
   put(AMBIENCE_KEY, target.ambience ?? {});
@@ -95,12 +100,25 @@ export function applyRecipe(recipe: Recipe) {
         paused: false,
       };
   }
-  put(UNDO_KEY, current);
+  // Choosing a scene ends a shuffled photo mix.
+  const id = target.background.id;
+  const settings = target.data[id] ?? get(`data/${id}`);
+  if (recipe.background?.key === "background/places" && settings?.mix) {
+    target.data[id] = { ...settings, mix: undefined };
+    target.overwrite = [id];
+  }
+  put(UNDO_KEY, { ...current, overwrite: target.overwrite });
   write(target);
 }
 
 export function applySnapshot(snapshot: Snapshot) {
-  put(UNDO_KEY, capture());
+  const now = capture();
+  // So that undoing the undo restores these too.
+  for (const id of snapshot.overwrite ?? []) {
+    const d = get(`data/${id}`);
+    if (d !== undefined) now.data[id] = d;
+  }
+  put(UNDO_KEY, { ...now, overwrite: snapshot.overwrite });
   write(snapshot);
 }
 

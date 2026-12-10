@@ -1,6 +1,15 @@
 import { ACCENTS } from "../theme/theme";
 import { RECIPES } from "./scenes";
-import { SHUFFLE_FONTS, shuffleRecipe } from "./shuffle";
+import {
+  SHUFFLE_FONTS,
+  arrangeWidgets,
+  innerShuffle,
+  pickBackground,
+  shuffleData,
+  shuffleRecipe,
+  topicMix,
+} from "./shuffle";
+import { TOPIC_GROUPS } from "../plugins/backgrounds/places/topics";
 
 const seq = (...xs: number[]) => {
   let i = 0;
@@ -28,5 +37,54 @@ describe("shuffleRecipe", () => {
   });
   it("handles rand() returning 1", () => {
     expect(() => shuffleRecipe(() => 0.9999999)).not.toThrow();
+  });
+});
+
+describe("shuffling inside a background", () => {
+  it("mixes topics from one category and leaves your own picks alone", () => {
+    for (let i = 0; i < 50; i++) {
+      const mix = topicMix(Math.random, ["mountains"]);
+      const group = TOPIC_GROUPS.find((g) => g.topics.some((t) => t.key === mix[0]))!;
+      expect(group.name).not.toBe("Nature");
+      expect(mix.every((k) => group.topics.some((t) => t.key === k))).toBe(true);
+      expect(new Set(mix).size).toBe(mix.length);
+    }
+    const data = shuffleData(Math.random, "background/places", { topics: ["lakes"] }) as any;
+    expect(data.topics).toEqual(["lakes"]);
+    expect(data.mix.length).toBeGreaterThan(0);
+  });
+  it("makes valid gradient colours and a different song layout", () => {
+    for (let i = 0; i < 50; i++) {
+      const g = shuffleData(Math.random, "background/gradient", {}) as any;
+      expect(g.from).toMatch(/^#[0-9a-f]{6}$/);
+      expect(g.to).toMatch(/^#[0-9a-f]{6}$/);
+      const s = shuffleData(Math.random, "background/spotify", { layout: "caption" }) as any;
+      expect(s.layout).not.toBe("caption");
+    }
+    expect(innerShuffle("background/discover")).toBe("next");
+    expect(innerShuffle("background/image")).toBeNull();
+  });
+  it("may keep the current kind, but not one with nothing to vary", () => {
+    const ready = ["background/places", "background/gradient"];
+    const seen = new Set(Array.from({ length: 200 }, () => pickBackground(Math.random, "background/places", ready)));
+    expect([...seen].sort()).toEqual(["background/gradient", "background/places"]);
+    for (let i = 0; i < 50; i++)
+      expect(ready).toContain(pickBackground(Math.random, "background/image", ready));
+  });
+});
+
+describe("arrangeWidgets", () => {
+  const widgets = [
+    { id: "a", key: "widget/notes", order: 0, display: { position: "topLeft" as const } },
+    { id: "b", key: "widget/time", order: 1, display: { position: "middleCentre" as const } },
+  ];
+  it("moves the clock, keeps every widget and avoids the background's own content", () => {
+    for (let i = 0; i < 100; i++) {
+      const out = arrangeWidgets(Math.random, widgets, "background/spotify");
+      expect(out.map((w) => w.id)).toEqual(["a", "b"]);
+      expect(out.map((w) => w.display.position)).not.toContain("middleCentre");
+      expect((out[1].display as any).fontSize).toBeGreaterThan(0);
+    }
+    expect(arrangeWidgets(Math.random, [], "background/places")).toEqual([]);
   });
 });
