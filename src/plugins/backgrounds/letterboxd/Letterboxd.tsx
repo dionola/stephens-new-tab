@@ -64,6 +64,13 @@ const Letterboxd: FC<API<Data, Cache>> = ({ data = defaultData, cache, setCache,
 
   const go = (delta: number) => valid && setCache(step(valid, data, delta, Date.now()));
 
+  // Command bar: "Next background" / "Previous background"
+  useEffect(() => {
+    const on = (e: Event) => go((e as CustomEvent<number>).detail);
+    window.addEventListener("plus:background", on);
+    return () => window.removeEventListener("plus:background", on);
+  });
+
   if (!user) {
     return (
       <div className="Letterboxd fullscreen empty">

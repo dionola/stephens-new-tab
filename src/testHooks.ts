@@ -5,6 +5,7 @@ type Seed = {
   background?: { key: string; data?: unknown; display?: { blur?: number; luminosity?: number } };
   widgets?: { key: string; position?: WidgetDisplay["position"]; data?: unknown; display?: Partial<WidgetDisplay> }[];
   theme?: unknown;
+  ambience?: unknown;
 };
 
 /**
@@ -44,6 +45,7 @@ export function installTestHooks() {
           DB.del(cache, id);
         });
         if (seed.theme !== undefined) DB.put(trx, "data/plus-theme", seed.theme);
+        DB.put(trx, "data/plus-ambience", seed.ambience ?? {});
       });
     },
     get: (key: string) => DB.get(db, key as any),

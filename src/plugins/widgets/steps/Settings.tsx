@@ -9,6 +9,7 @@ const StepsSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
       <select value={data.style} onChange={(e) => setData({ ...data, style: e.target.value as Data["style"] })}>
         <option value="ring">Ring + week</option>
         <option value="compact">Compact</option>
+        <option value="line">Just a line of text</option>
       </select>
     </label>
     <label>

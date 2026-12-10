@@ -1,0 +1,143 @@
+import { test, expect, open, shot } from "./fixtures";
+
+const GRADIENT = { key: "background/gradient", data: { from: "#33475b", to: "#c59d6b", angle: 135, type: "linear-gradient" } };
+
+test("command bar: open, fuzzy match, run, close", async ({ page, errors }) => {
+  await open(page, { background: GRADIENT, widgets: [{ key: "widget/time" }] });
+  await page.keyboard.press("Meta+k");
+  const input = page.getByRole("textbox", { name: "Command" });
+  await expect(input).toBeFocused();
+  await shot(page, "palette-empty");
+
+  await input.fill("grain");
+  await expect(page.getByRole("option").first()).toContainText("Film grain on");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".Palette")).toHaveCount(0);
+  await expect(page.locator(".Ambience-grain")).toHaveCount(1);
+
+  // "/" opens it too; Escape closes without toggling settings
+  await page.keyboard.press("/");
+  await expect(input).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".Palette")).toHaveCount(0);
+  await expect(page.locator(".Settings")).toHaveCount(0);
+});
+
+test("command bar: reminders, focus mode and web fallbacks", async ({ page, errors }) => {
+  await open(page, { background: GRADIENT });
+  await page.keyboard.press("Meta+k");
+  const input = page.getByRole("textbox", { name: "Command" });
+
+  await input.fill("remind water the plants");
+  await expect(page.getByRole("option").first()).toContainText("“water the plants”");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".Palette-status")).toHaveText("Added “water the plants” to Reminders");
+  await expect(input).toHaveValue("");
+  await shot(page, "palette-remind");
+
+  await input.fill("focus 45");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".Palette-status")).toHaveText("Focus Mode on for 45 minutes");
+  const fm = await page.evaluate(() => JSON.parse(localStorage.getItem("tablissPlus.focusMode") || "{}"));
+  expect(fm.active).toBe(true);
+  expect(Math.round((fm.endsAt - fm.startedAt) / 60000)).toBe(45);
+  // End it again (the mock companion's state is shared between tests)
+  await page.keyboard.press("Escape"); // focus overlay may have taken focus
+  await page.evaluate(() => window.dispatchEvent(new Event("plus:palette")));
+  await page.getByRole("textbox", { name: "Command" }).fill("end focus");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".Palette-status")).toHaveText("Focus Mode ended");
+  await page.getByRole("textbox", { name: "Command" }).fill("");
+
+  await input.fill("github.com");
+  await expect(page.getByRole("option").first()).toContainText("Open github.com");
+  await input.fill("pick me something to watch");
+  await expect(page.getByRole("option").first()).toContainText("Ask Claude");
+  await input.fill("best ramen in tokyo");
+  await expect(page.getByRole("option").first()).toContainText("Search the web");
+  await expect(page.getByRole("option", { name: /Search the web/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /Ask Claude “best ramen/ })).toBeVisible();
+});
+
+test("command bar: Claude answers inline, even when typing immediately", async ({ page, errors }) => {
+  await open(page, { background: GRADIENT });
+  await page.keyboard.press("Meta+k");
+  await page.keyboard.type("ask what's on my reminders?"); // no wait for the input
+  await expect(page.getByRole("textbox", { name: "Command" })).toHaveValue("ask what's on my reminders?");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".Palette-answer")).toContainText(/reminder/i, { timeout: 10000 });
+  await shot(page, "palette-claude");
+});
+
+test("scenes: apply, keep settings, undo", async ({ page, errors }) => {
+  await open(page, {
+    background: GRADIENT,
+    widgets: [
+      { key: "widget/time", position: "topLeft", display: { fontSize: 30 } },
+      { key: "widget/message", position: "bottomCentre", data: { messages: ["Hello"] } },
+    ],
+  });
+  await page.keyboard.press("s");
+  await expect(page.getByRole("heading", { name: "Scenes" })).toBeVisible();
+  await shot(page, "scenes-settings");
+
+  await page.getByRole("button", { name: /^Deep work/ }).click();
+  await expect(page.getByRole("button", { name: /^Deep work/ })).toHaveClass(/applied/);
+  const after = await page.evaluate(() => {
+    const t = (window as any).__tablissPlus;
+    return { bg: t.get("background").key, quote: t.get("widget/w1"), amb: t.get("data/plus-ambience") };
+  });
+  expect(after.bg).toBe("background/gradient"); // Deep work keeps the background
+  expect(after.quote).toBeNull();
+  expect(after.amb.vignette).toBe(true);
+
+  await page.getByRole("button", { name: "Undo" }).click();
+  const undone = await page.evaluate(() => {
+    const t = (window as any).__tablissPlus;
+    return { quote: t.get("widget/w1"), time: t.get("widget/w0"), amb: t.get("data/plus-ambience") };
+  });
+  expect(undone.quote?.key).toBe("widget/message");
+  expect(undone.time.display).toMatchObject({ position: "topLeft", fontSize: 30 });
+  expect(undone.amb.vignette).toBeFalsy();
+
+  // Save the current layout as a custom scene
+  await page.getByPlaceholder("Save current layout as…").fill("Mornings");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Mornings/ })).toBeVisible();
+});
+
+test("ambience: idle hide, cinemascope frame, layers", async ({ page, errors }) => {
+  await open(page, {
+    background: GRADIENT,
+    widgets: [{ key: "widget/time" }],
+    ambience: { idleHide: 5, letterbox: true, grain: true, vignette: true, drift: true },
+  });
+  const dash = page.locator(".Dashboard");
+  await expect(dash).toHaveClass(/plus-letterbox/);
+  await expect(dash).toHaveClass(/plus-drift/);
+  const frame = await page.locator(".Background").boundingBox();
+  expect(frame!.y).toBeGreaterThan(50); // 1440x900 → ~85px bars
+  await expect(page.locator(".Ambience-vignette")).toHaveCount(1);
+
+  await page.mouse.move(10, 10);
+  await expect(dash).not.toHaveClass(/plus-idle/);
+  await expect(dash).toHaveClass(/plus-idle/, { timeout: 8000 });
+  await expect(page.locator(".Widgets")).toHaveCSS("opacity", "0", { timeout: 4000 });
+  await page.mouse.move(200, 200);
+  await expect(dash).not.toHaveClass(/plus-idle/);
+});
+
+test("quiet widget styles", async ({ page, errors }) => {
+  await open(page, {
+    background: GRADIENT,
+    widgets: [
+      { key: "widget/percent-clock", position: "bottomLeft", data: { spans: ["day", "week", "year"], workStart: 9, workEnd: 17, minimal: true } },
+      { key: "widget/steps", position: "bottomRight", data: { style: "line", showWeek: false } },
+      { key: "widget/time" },
+    ],
+  });
+  await expect(page.locator(".PercentClock.minimal")).toContainText(/Day \d+%/);
+  await expect(page.locator(".PercentClock .plus-progress")).toHaveCount(0);
+  await expect(page.locator(".StepsWidget.line")).toContainText(/steps/);
+  await shot(page, "quiet-widgets");
+});

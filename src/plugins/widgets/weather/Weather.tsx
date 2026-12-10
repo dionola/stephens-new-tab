@@ -4,7 +4,7 @@ import { useCachedEffect, useFormatMessages, useTime } from "../../../hooks";
 import { HOURS } from "../../../utils";
 import { Icon } from "../../../views/shared";
 import { getForecast } from "./api";
-import { findCurrent, weatherCodes } from "./conditions";
+import { findCurrent, weatherCodes, weatherSentence } from "./conditions";
 import { defaultData, Props } from "./types";
 import "./Weather.sass";
 
@@ -34,6 +34,13 @@ const Weather: React.FC<Props> = ({
 
   // Blank or loading state
   if (!conditions) return <div className="Weather">-</div>;
+
+  if (data.sentence)
+    return (
+      <div className="Weather Weather-sentence" title={`Humidity ${conditions.humidity}%`}>
+        {weatherSentence(conditions, data.name, time.getHours())}
+      </div>
+    );
 
   return (
     <div className="Weather">

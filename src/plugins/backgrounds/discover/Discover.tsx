@@ -45,6 +45,13 @@ const Discover: FC<API<Data, Cache>> = ({ data = defaultData, cache, setCache, l
     advance(true);
   }, []);
 
+  // Command bar: "Next background" / "Previous background"
+  useEffect(() => {
+    const on = () => advance(true);
+    window.addEventListener("plus:background", on);
+    return () => window.removeEventListener("plus:background", on);
+  });
+
   if (!story) return <div className="Discover fullscreen loading" />;
 
   return (

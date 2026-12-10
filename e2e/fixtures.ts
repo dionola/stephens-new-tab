@@ -7,6 +7,7 @@ type Seed = {
   background?: { key: string; data?: unknown };
   widgets?: { key: string; position?: string; data?: unknown }[];
   theme?: unknown;
+  ambience?: unknown;
 };
 
 /** Load the dashboard offline (only localhost allowed) with a seeded layout. */

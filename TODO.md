@@ -72,10 +72,16 @@ Everything here is optional: each item is a separate background/widget you can a
 - [x] Global Theme settings section (card style, accent, font, Photo Match)
 - [x] Rainmeter-style clock widget with presets (Mond, Elegance, Simplicity, Sonder, …)
 - [x] Monstercat/Lano-style now-playing for Spotify
-- [ ] Text weather sentence (Cleartext/Elegance style)
+- [x] Text weather sentence (Cleartext/Elegance style) — Weather → "Show as a sentence"
 
-## Later (noted, if time allows)
-- [ ] Raycast-style command palette (⌘K / type-anywhere): fuzzy commands with inline arguments — "remind …", "focus 50", "ask …", "note …", "film", "play/pause/next", "timer 25", search notes/reminders
+## Background-first (fewer widgets)
+- [x] Scenes: one-click layouts (Calm, Cinema, Wander, Deep work, Evening) — swap background + widgets + theme + ambience, keep widget settings, Undo
+- [x] Save your own layouts as scenes
+- [x] Ambience: hide widgets when idle, slow drift (Ken Burns on every photo background), cinemascope frame, film grain, vignette, dim at night
+- [x] Quiet styles for chart widgets: Percent Clock "minimal", Steps "just a line of text"
+- [x] Command bar (⌘K or /): fuzzy commands with inline arguments — "remind …", "note …", "today …", "focus 50", "ask …" (Claude answers inline), next/previous background, scenes, ambience, themes, Spotify, web search / open URL
+- [ ] Favourite / never-show-again for background photos and films
+- [ ] Command bar: search Notes and Reminders, "film" (open current film), pomodoro control
 
 ## Quality
 - [x] Unit tests (Jest: plugin logic; node:test: companion parsers)

@@ -6,7 +6,7 @@ import "./Steps.sass";
 
 type Day = { date: string; steps: number; goal: number };
 type Res = { days: Day[]; today: Day | null; goal: number; streak: number; average: number };
-export type Data = { style: "ring" | "compact"; showWeek: boolean };
+export type Data = { style: "ring" | "compact" | "line"; showWeek: boolean };
 export const defaultData: Data = { style: "ring", showWeek: true };
 
 const R = 42;
@@ -33,6 +33,16 @@ const Steps: FC<API<Data>> = ({ data = defaultData }) => {
   const goal = res.goal || 10000;
   const pct = Math.min(1, today / goal);
   const max = Math.max(goal, ...res.days.map((d) => d.steps));
+
+  if (data.style === "line") {
+    const left = goal - today;
+    return (
+      <div className="StepsWidget line">
+        {today.toLocaleString()} steps
+        <span className="plus-muted">{left > 0 ? ` · ${left.toLocaleString()} to go` : " · goal reached"}</span>
+      </div>
+    );
+  }
 
   if (data.style === "compact") {
     return (

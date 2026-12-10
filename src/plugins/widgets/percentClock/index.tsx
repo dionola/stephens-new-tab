@@ -4,13 +4,24 @@ import { API, Config } from "../../types";
 import { spanProgress } from "../../shared/extras";
 
 import type { Span } from "../../shared/extras";
-type Data = { spans: Span[]; workStart: number; workEnd: number };
+type Data = { spans: Span[]; workStart: number; workEnd: number; minimal?: boolean };
 const defaultData: Data = { spans: ["day", "week", "month", "year"], workStart: 9, workEnd: 17 };
 
 const LABELS: Record<Span, string> = { day: "Day", workday: "Workday", week: "Week", month: "Month", year: "Year" };
 
 const PercentClock: FC<API<Data>> = ({ data = defaultData }) => {
   const now = useTime();
+  if (data.minimal)
+    return (
+      <div className="PercentClock minimal">
+        {data.spans.map((s, i) => (
+          <span key={s}>
+            {i > 0 && <span className="plus-muted"> · </span>}
+            {LABELS[s]} <strong>{Math.floor(spanProgress(s, now, data.workStart, data.workEnd) * 100)}%</strong>
+          </span>
+        ))}
+      </div>
+    );
   return (
     <div className="PercentClock plus-card">
       {data.spans.map((s) => {
@@ -29,6 +40,10 @@ const PercentClock: FC<API<Data>> = ({ data = defaultData }) => {
 
 const PercentClockSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
   <div className="plus-settings">
+    <label>
+      <input type="checkbox" checked={!!data.minimal} onChange={(e) => setData({ ...data, minimal: e.target.checked })} /> Minimal — one line of
+      text, no bars
+    </label>
     {(Object.keys(LABELS) as Span[]).map((s) => (
       <label key={s}>
         <input

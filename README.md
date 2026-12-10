@@ -16,6 +16,12 @@ background that's a small treat every time you open a tab.</p>
 
 Everything is optional — add only the widgets you want.
 
+**Background first, fewer widgets**
+- **Scenes**: one click sets the background, a few widgets, the theme and the mood together: *Calm* (a landscape and the time), *Cinema* (your Letterboxd watchlist in cinemascope with film grain), *Wander* (Discover, no widgets), *Deep work*, *Evening*. Your widget settings are kept, there's Undo, and you can save your own layouts.
+- **Ambience**: hide widgets when idle (only the wallpaper and a film title stay), slow Ken Burns drift, a 2.39:1 cinemascope frame, film grain, vignette, and dimming at night.
+- **Command bar** (<kbd>⌘K</kbd> or <kbd>/</kbd>): do things without widgets on screen. Try `remind call mum`, `note …`, `today finish the essay`, `focus 50`, or `ask pick me a film under 2 hours` (Claude answers inline). It also handles next/previous background, scenes, ambience, themes, Spotify, and web search or URLs.
+- Quiet styles for busier widgets: weather as one sentence ("Overcast and 12° in London."), percent clock as one line, steps as text.
+
 **Focus**
 - **Daily Focus**: "What is your main focus for today?", with streaks; suggests your most urgent Reminder; Claude can set it.
 - **Pomodoro**: work/short/long cycles, survives reloads, countdown in the tab title, chime and notification. Can turn on the site blocker during work sessions.
@@ -82,7 +88,7 @@ npm run test:e2e           # Playwright end-to-end tests; screenshots land in e2
 npm run shot -- out.png '{"widgets":[{"key":"widget/pomodoro"}]}'   # ad-hoc screenshot
 ```
 
-See [TODO.md](TODO.md) for the roadmap, including a Raycast-style command palette.
+See [TODO.md](TODO.md) for the roadmap.
 
 ## Credits
 

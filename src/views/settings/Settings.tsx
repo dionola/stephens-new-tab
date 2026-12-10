@@ -11,6 +11,7 @@ import "./Settings.sass";
 import System from "./System";
 import Widgets from "./Widgets";
 import ThemeSettings from "../../theme/ThemeSettings";
+import ScenesSettings from "../../plus/ScenesSettings";
 
 const Settings: React.FC = () => {
   const { toggleSettings } = React.useContext(UiContext);
@@ -78,6 +79,8 @@ const Settings: React.FC = () => {
 
       <div className="plane">
         <Logo />
+
+        <ScenesSettings />
 
         <Background />
 

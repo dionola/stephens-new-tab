@@ -9,6 +9,8 @@ export type Coordinates = {
 export type Data = Coordinates & {
   name?: string;
   showDetails: boolean;
+  /** Show a single sentence instead of icon + number. */
+  sentence?: boolean;
   units: "auto" | "si" | "us"; // `auto` has been removed, but may still be present in settings
 };
 

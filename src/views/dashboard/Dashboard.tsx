@@ -6,11 +6,14 @@ import "./Dashboard.sass";
 import Overlay from "./Overlay";
 import Widgets from "./Widgets";
 import { useTheme } from "../../theme/ThemeApplier";
+import { useAmbience } from "../../plus/AmbienceLayer";
+import Palette from "../../plus/palette/Palette";
 
 const Dashboard: React.FC = () => {
   const background = useValue(db, "background");
   const theme = (background.display.luminosity ?? 0) > 0 ? "light" : "dark";
   const plus = useTheme();
+  const ambience = useAmbience();
 
   // Set init theme for pre settings load (see `target/<target>/index.html`)
   React.useEffect(() => {
@@ -18,10 +21,12 @@ const Dashboard: React.FC = () => {
   }, [theme]);
 
   return (
-    <div className={`Dashboard fullscreen ${theme} ${plus.className}`} style={plus.style}>
+    <div className={`Dashboard fullscreen ${theme} ${plus.className} ${ambience.className}`} style={plus.style}>
       <Background />
+      {ambience.layers}
       <Widgets />
       <Overlay />
+      <Palette />
     </div>
   );
 };

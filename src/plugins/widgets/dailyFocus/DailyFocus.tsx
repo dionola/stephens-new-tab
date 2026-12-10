@@ -39,9 +39,11 @@ const DailyFocus: FC<API<Data>> = ({ data = defaultData, setData }) => {
         .catch(() => {});
     pull();
     const id = setInterval(pull, 30000);
+    window.addEventListener("plus:state", pull);
     return () => {
       alive = false;
       clearInterval(id);
+      window.removeEventListener("plus:state", pull);
     };
   }, [data.sync, data.focus?.updatedAt, today]);
 

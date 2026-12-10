@@ -64,6 +64,13 @@ const Places: FC<API<Data, RotatingCache<Photo>>> = ({ data = defaultData, cache
       ? () => setCache({ ...cache, cursor: cache.cursor + delta, rotated: Date.now() })
       : undefined;
 
+  // Command bar: "Next background" / "Previous background"
+  useEffect(() => {
+    const on = (e: Event) => go((e as CustomEvent<number>).detail)?.();
+    window.addEventListener("plus:background", on);
+    return () => window.removeEventListener("plus:background", on);
+  });
+
   return (
     <div className="Places fullscreen">
       <Backdrop

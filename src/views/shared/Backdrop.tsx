@@ -36,7 +36,7 @@ const Backdrop: React.FC<Props> = ({
 
   return (
     <div
-      className="fullscreen"
+      className="fullscreen plus-backdrop"
       style={{
         opacity: show ? 1 : 0,
         transition: "opacity 150ms ease-in-out",

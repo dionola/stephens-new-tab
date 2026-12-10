@@ -1,0 +1,142 @@
+.Palette
+  position: fixed
+  inset: 0
+  z-index: 50
+  display: flex
+  justify-content: center
+  align-items: flex-start
+  padding-top: 18vh
+  background: rgba(0, 0, 0, 0.18)
+  animation: plus-palette-fade 0.12s ease-out
+  font-family: var(--plus-font, inherit)
+  text-shadow: none
+
+.Palette-box
+  width: min(620px, 92vw)
+  color: #f4f4f6
+  background: rgba(24, 24, 28, 0.72)
+  backdrop-filter: blur(28px) saturate(1.4)
+  -webkit-backdrop-filter: blur(28px) saturate(1.4)
+  border: 1px solid rgba(255, 255, 255, 0.1)
+  border-radius: 14px
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(0, 0, 0, 0.6)
+  overflow: hidden
+  animation: plus-palette-in 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2)
+
+.Palette-input
+  display: flex
+  align-items: center
+  gap: 0.7em
+  padding: 0.95em 1.1em
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+
+  i
+    opacity: 0.45
+    display: flex
+
+  input
+    flex: 1
+    background: none
+    border: none
+    outline: none
+    color: inherit
+    font: inherit
+    font-size: 1.12rem
+    letter-spacing: 0.01em
+
+    &::placeholder
+      color: rgba(255, 255, 255, 0.38)
+
+  kbd
+    font: inherit
+    font-size: 0.7rem
+    padding: 0.15em 0.45em
+    border-radius: 5px
+    background: rgba(255, 255, 255, 0.08)
+    color: rgba(255, 255, 255, 0.5)
+
+.Palette-list
+  list-style: none
+  margin: 0
+  padding: 0.4em
+
+  li
+    display: flex
+    align-items: center
+    gap: 0.8em
+    padding: 0.55em 0.75em
+    border-radius: 8px
+    cursor: pointer
+    font-size: 0.95rem
+
+    i
+      display: flex
+      opacity: 0.6
+
+    &.active
+      background: rgba(255, 255, 255, 0.1)
+
+      i
+        opacity: 1
+        color: var(--plus-accent, #f5c26b)
+
+  .Palette-title
+    flex: 1
+    min-width: 0
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+    em
+      font-style: normal
+      color: var(--plus-accent, #f5c26b)
+
+    small
+      display: block
+      font-size: 0.75em
+      opacity: 0.5
+      margin-top: 0.1em
+
+  .Palette-group
+    font-size: 0.72rem
+    opacity: 0.4
+    letter-spacing: 0.04em
+
+.Palette-status
+  padding: 0.7em 1.15em
+  font-size: 0.9rem
+  color: #9fe0b5
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+
+  &.error
+    color: #ffaaa0
+
+.Palette-answer
+  padding: 0.9em 1.15em
+  max-height: 42vh
+  overflow-y: auto
+  font-size: 0.95rem
+  line-height: 1.5
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+  scrollbar-width: thin
+
+  p
+    margin: 0 0 0.6em
+
+  .Palette-question
+    font-size: 0.8rem
+    opacity: 0.5
+    margin-bottom: 0.4em
+
+  .Palette-thinking
+    opacity: 0.55
+    font-style: italic
+
+@keyframes plus-palette-fade
+  from
+    opacity: 0
+
+@keyframes plus-palette-in
+  from
+    opacity: 0
+    transform: translateY(-6px) scale(0.985)
