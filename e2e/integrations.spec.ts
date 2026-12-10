@@ -29,7 +29,7 @@ test("calendar, notes, steps and ask claude", async ({ page, errors }) => {
       { key: "widget/ask-claude", position: "bottomRight" },
     ],
   });
-  await expect(page.getByText("Japanese class")).toBeVisible();
+  await expect(page.getByText("Mum's birthday")).toBeVisible(); // all-day: visible at any time of day
   await expect(page.getByTestId("steps-today")).toHaveText("7,480");
   const ask = page.getByLabel("Ask Claude");
   await ask.fill("Which reminder is most urgent?");
