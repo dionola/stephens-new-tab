@@ -3,6 +3,8 @@ import { RECIPES } from "./scenes";
 import {
   SHUFFLE_FONTS,
   arrangeWidgets,
+  defaultWidgetShuffle,
+  swapWidgets,
   innerShuffle,
   pickBackground,
   shuffleData,
@@ -87,5 +89,46 @@ describe("arrangeWidgets", () => {
       expect((out[1].display as any).fontSize).toBeGreaterThan(0);
     }
     expect(arrangeWidgets(Math.random, [], "background/places")).toEqual([]);
+  });
+});
+
+describe("swapWidgets", () => {
+  const w = (id: string, key: string) => ({ id, key, order: 0, display: { position: "middleCentre" as const } });
+  const mine = [w("clock", "widget/time"), w("list", "widget/todo"), w("q", "widget/quote")];
+  let n = 0;
+  const newId = () => `new${n++}`;
+
+  it("keeps everything outside the pool and brings in something else", () => {
+    for (let i = 0; i < 100; i++) {
+      const out = swapWidgets(Math.random, mine, defaultWidgetShuffle, {}, newId);
+      const ids = out.map((x) => x.id);
+      expect(ids).toEqual(expect.arrayContaining(["clock", "list"]));
+      expect(ids).not.toContain("q");
+      expect(out.length - 2).toBeGreaterThanOrEqual(1);
+      expect(out.length - 2).toBeLessThanOrEqual(2);
+      expect(out.map((x) => x.order)).toEqual(out.map((_, k) => k));
+    }
+  });
+  it("returns a swapped-out widget with its old id and look", () => {
+    const bench = { "widget/mantra": { id: "old", display: { position: "topLeft" as const, fontSize: 30 } } };
+    const out = swapWidgets(() => 0, mine, { swap: true, max: 1, pool: ["widget/quote", "widget/mantra"] }, bench, newId);
+    expect(out[2]).toMatchObject({ id: "old", key: "widget/mantra", display: { fontSize: 30 } });
+  });
+  it("does nothing with an empty pool", () => {
+    expect(swapWidgets(Math.random, mine, { swap: true, max: 2, pool: [] }, {}, newId)).toBe(mine);
+  });
+});
+
+describe("controls", () => {
+  const w = (id: string, key: string, position: "middleCentre" | "bottomCentre") => ({ id, key, order: 0, display: { position } });
+  const widgets = [w("c", "widget/time", "middleCentre"), w("f", "widget/focus-mode", "bottomCentre")];
+
+  it("are never moved or swapped, even if listed", () => {
+    for (let i = 0; i < 100; i++) {
+      expect(arrangeWidgets(Math.random, widgets, "background/places")[1]).toEqual(widgets[1]);
+      const out = swapWidgets(Math.random, widgets, { swap: true, max: 3, pool: ["widget/pomodoro", "widget/quote"] }, {}, () => "n");
+      expect(out.map((x) => x.key)).toContain("widget/focus-mode");
+      expect(out.map((x) => x.key)).not.toContain("widget/pomodoro");
+    }
   });
 });

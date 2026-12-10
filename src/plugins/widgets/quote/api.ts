@@ -70,12 +70,10 @@ export async function getQuote(
 ): Promise<Quote> {
   loader.push();
 
-  const data =
-    category === "bible"
-      ? await getBibleVerse()
-      : await getQuoteOfTheDay(category === "developerexcuses" ? "inspire" : category);
-
-  loader.pop();
+  const data = await (category === "bible"
+    ? getBibleVerse()
+    : getQuoteOfTheDay(category === "developerexcuses" ? "inspire" : category)
+  ).finally(loader.pop);
 
   const quote = cleanQuote(data.quote);
 

@@ -282,7 +282,9 @@ test("shuffle: inside the background, widgets and background, each undoable", as
       const bg = g("background");
       return { id: bg.id, key: bg.key, data: JSON.stringify(g(`data/${bg.id}`)) };
     });
-  const position = () => page.locator(".Widgets .Widget").first().evaluate((el) => el.parentElement!.className);
+  const position = () => page.locator(".Widgets .Widget:has(.Time)").evaluate((el) => el.parentElement!.className);
+  const keys = () =>
+    page.evaluate(() => (window as any).__diurne.widgets().map((w: any) => w.key).sort().join());
   const undo = () => page.getByRole("button", { name: /Undo/ }).click();
 
   await page.getByRole("tab", { name: "Background" }).click();
@@ -303,10 +305,15 @@ test("shuffle: inside the background, widgets and background, each undoable", as
 
   await page.getByRole("tab", { name: "Widgets" }).click();
   const spot = await position();
+  const had = await keys();
   await page.getByRole("button", { name: "Shuffle widgets" }).click();
   await expect.poll(position).not.toBe(spot);
+  expect(await keys()).not.toBe(had);
+  expect(await keys()).toContain("widget/time");
+  await shot(page, "shuffle-widgets");
   await undo();
   await expect.poll(position).toBe(spot);
+  expect(await keys()).toBe(had);
 
   await page.getByRole("tab", { name: "Scenes" }).click();
   await page.getByRole("button", { name: "Choose what changes" }).click();

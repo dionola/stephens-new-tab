@@ -10,7 +10,11 @@ import { MEMORY_KEY, Snapshot, UNDO_KEY, matchingRecipe } from "./scenes";
 import { applyRecipe, capture, write } from "./sceneActions";
 import {
   BUSY_SPOTS,
+  Bench,
+  WidgetShuffle,
   arrangeWidgets,
+  defaultWidgetShuffle,
+  swapWidgets,
   innerShuffle,
   pickBackground,
   shuffleData,
@@ -19,6 +23,9 @@ import {
 } from "./shuffle";
 
 export type ShuffleKind = "all" | "background" | "inside" | "widgets" | "look";
+
+export const WIDGET_SHUFFLE_KEY = "data/plus-widget-shuffle" as const;
+const BENCH_KEY = "data/plus-widget-bench";
 
 const rand = Math.random;
 const get = (key: string): any => DB.get(db, key as any);
@@ -69,7 +76,20 @@ function shuffleBackground(target: Snapshot, changed: Set<string>) {
   shuffleInside(target, changed);
 }
 
+/** Swap some widgets for others, remembering the ones that leave. */
+function shuffleWhichWidgets(target: Snapshot) {
+  const settings: WidgetShuffle = { ...defaultWidgetShuffle, ...get(WIDGET_SHUFFLE_KEY) };
+  if (!settings.swap) return;
+  const bench: Bench = { ...get(BENCH_KEY) };
+  const next = swapWidgets(rand, target.widgets, settings, bench, createId);
+  for (const w of target.widgets)
+    if (!next.some((n) => n.id === w.id)) bench[w.key] = { id: w.id, display: w.display };
+  DB.put(db, BENCH_KEY as any, bench as any);
+  target.widgets = next;
+}
+
 function shuffleWidgets(target: Snapshot, changed: Set<string>) {
+  shuffleWhichWidgets(target);
   target.widgets = arrangeWidgets(rand, target.widgets, target.background.key);
   // Now and then, a different clock face.
   const clock = target.widgets.find((w) => w.key === "widget/time");

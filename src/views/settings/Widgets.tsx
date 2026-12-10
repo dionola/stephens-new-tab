@@ -4,6 +4,7 @@ import { selectWidgets } from "../../db/select";
 import { db } from "../../db/state";
 import { useSelector } from "../../lib/db/react";
 import { widgetConfigs } from "../../plugins";
+import WidgetShuffleSettings from "../../plus/WidgetShuffleSettings";
 import { Icon } from "../shared";
 import { WIDGET_GROUPS, entryFor } from "./catalogue";
 import Widget from "./Widget";
@@ -103,6 +104,8 @@ const Widgets: React.FC = () => {
           ))}
         </ul>
       )}
+
+      {!adding && <WidgetShuffleSettings />}
     </div>
   );
 };

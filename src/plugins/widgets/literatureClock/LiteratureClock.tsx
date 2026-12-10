@@ -14,7 +14,8 @@ const LiteratureClock: FC<Props> = ({
   const timeCode = getTimeCode(time);
 
   useEffect(() => {
-    getQuoteByTimeCode(timeCode).then(setCache);
+    // Offline: keep showing the last line.
+    getQuoteByTimeCode(timeCode).then(setCache).catch(() => {});
   }, [timeCode]);
 
   if (!cache) {

@@ -34,7 +34,8 @@ const Joke: React.FC<Props> = ({
     () => {
       loader.push();
       const apiLocale = mapLocaleToJokeAPILang(locale);
-      getJoke(data.categories, apiLocale).then(setCache).finally(loader.pop);
+      // Offline: keep showing the last joke.
+      getJoke(data.categories, apiLocale).then(setCache).catch(() => {}).finally(loader.pop);
     },
     cache?.timestamp ? cache.timestamp + data.timeout : 0,
     [data.categories],

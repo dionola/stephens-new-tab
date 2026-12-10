@@ -36,7 +36,7 @@ const SHUFFLES: Record<ShuffleKind, { label: string; hint: string }> = {
   all: { label: "Shuffle all", hint: "Scene, background, widgets and look" },
   background: { label: "Shuffle background", hint: "Any kind, with something new inside" },
   inside: { label: "Shuffle inside", hint: "Same kind: new photos, story, film or colours" },
-  widgets: { label: "Shuffle widgets", hint: "Same widgets, new arrangement" },
+  widgets: { label: "Shuffle widgets", hint: "Different widgets, in a new arrangement" },
   look: { label: "Shuffle look", hint: "Font, colour and card style" },
 };
 /** What the main button does on each tab. */

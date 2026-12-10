@@ -1,4 +1,5 @@
 import { DB } from "./lib";
+import { selectWidgets } from "./db/select";
 import { cache, db, WidgetDisplay } from "./db/state";
 
 type Seed = {
@@ -49,6 +50,7 @@ export function installTestHooks() {
       });
     },
     get: (key: string) => DB.get(db, key as any),
+    widgets: () => selectWidgets(),
     put: (key: string, val: unknown) => DB.put(db, key as any, val as any),
   };
 }

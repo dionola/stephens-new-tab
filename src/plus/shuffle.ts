@@ -139,13 +139,31 @@ export const BUSY_SPOTS: Record<string, WidgetPosition[]> = {
   "background/discover": ["middleCentre", "middleLeft"],
 };
 
+/** Widgets you press or type into. Shuffle never adds, removes or moves them. */
+export const CONTROL_WIDGETS = [
+  "widget/focus-mode",
+  "widget/pomodoro",
+  "widget/breathe",
+  "widget/daily-focus",
+  "widget/todo",
+  "widget/notes",
+  "widget/habits",
+  "widget/srs",
+  "widget/search",
+  "widget/links",
+  "widget/ask-claude",
+  "widget/css",
+  "widget/js",
+];
+const isControl = (key: string) => CONTROL_WIDGETS.includes(key);
+
 /**
  * Move the widgets into a different tidy arrangement. Nothing is added or
  * removed. The clock (or the first widget) leads and is resized to suit.
  */
 export function arrangeWidgets(rand: Rand, widgets: WidgetState[], background: string): WidgetState[] {
-  if (!widgets.length) return widgets;
-  const lead = widgets.find((w) => w.key === "widget/time") ?? widgets[0];
+  const lead = widgets.find((w) => w.key === "widget/time") ?? widgets.find((w) => !isControl(w.key));
+  if (!lead) return widgets;
   const busy = BUSY_SPOTS[background] ?? [];
   const [main, rest] = pick(
     rand,
@@ -155,8 +173,70 @@ export function arrangeWidgets(rand: Rand, widgets: WidgetState[], background: s
   );
   const big = main === "middleCentre" || main === "topCentre";
   return widgets.map((w) => {
+    if (isControl(w.key)) return w;
     if (w.id !== lead.id) return { ...w, display: { ...w.display, position: rest } };
     const size = w.key === "widget/time" ? { fontSize: pick(rand, big ? [28, 38, 50] : [11, 15, 20]) } : {};
     return { ...w, display: { ...w.display, ...size, position: main } };
   });
+}
+
+export type WidgetShuffle = {
+  /** Change which widgets show, not only where they sit. */
+  swap: boolean;
+  /** Most widgets to bring in at once. */
+  max: number;
+  /** Widgets Shuffle may swap in and out. Anything else stays. */
+  pool: string[];
+};
+
+/** By default: things to glance at that need no setting up. */
+export const defaultWidgetShuffle: WidgetShuffle = {
+  swap: true,
+  max: 2,
+  pool: [
+    "widget/greeting",
+    "widget/literature-clock",
+    "widget/percent-clock",
+    "widget/world-clocks",
+    "widget/quote",
+    "widget/mantra",
+    "widget/joke",
+    "widget/apple-calendar",
+    "widget/reminders",
+  ],
+};
+
+/** A widget that was swapped out: its id (so its settings return) and its look. */
+export type Bench = Record<string, { id: string; display: WidgetState["display"] }>;
+
+/** Replace the swappable widgets with others from the pool. */
+export function swapWidgets(
+  rand: Rand,
+  widgets: WidgetState[],
+  settings: WidgetShuffle,
+  bench: Bench,
+  newId: () => string,
+): WidgetState[] {
+  const { max } = settings;
+  const pool = settings.pool.filter((k) => !isControl(k));
+  const stay = widgets.filter((w) => !pool.includes(w.key));
+  const shown = widgets.map((w) => w.key);
+  let candidates = pool.filter((k) => !shown.includes(k));
+  if (!candidates.length) candidates = [...pool];
+  if (!candidates.length) return widgets;
+
+  const count = Math.min(candidates.length, 1 + Math.floor(rand() * Math.max(1, max)));
+  const incoming: WidgetState[] = [];
+  while (incoming.length < count) {
+    const [key] = candidates.splice(Math.floor(rand() * candidates.length) % candidates.length, 1);
+    const old = bench[key];
+    incoming.push({
+      id: old && !widgets.some((w) => w.id === old.id) ? old.id : newId(),
+      key,
+      order: 0,
+      // Literature clock passages run long; keep them small.
+      display: old?.display ?? { position: "bottomCentre", fontSize: key === "widget/literature-clock" ? 11 : 16 },
+    });
+  }
+  return [...stay, ...incoming].map((w, order) => ({ ...w, order }));
 }
