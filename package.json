@@ -14,7 +14,7 @@
     "dev:web": "BUILD_TARGET=web webpack serve",
     "test": "tsc -p tsconfig.test.json && jest",
     "translations": "node ./scripts/translations.js",
-    "test:companion": "node --test companion/test/",
+    "test:companion": "node --test companion/test/*.test.mjs",
     "test:e2e": "playwright test",
     "test:all": "npm test && npm run test:companion && npm run test:e2e",
     "companion": "node companion/index.mjs",
