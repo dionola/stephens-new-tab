@@ -1,4 +1,6 @@
 import { lit } from "./osa.mjs";
+import { sortReminders } from "./common.mjs";
+export { sortReminders };
 
 export const LIST_SCRIPT = `(() => {
   const app = Application("Reminders");
@@ -59,19 +61,6 @@ export function addScript({ name, list, due, notes, priority }) {
 }
 
 /** Sort reminders: overdue/dated first (by date), then priority, then name. */
-export function sortReminders(items) {
-  const prioRank = (p) => (p === 0 ? 10 : p); // 1 = high in Reminders
-  return [...items].sort((a, b) => {
-    const ad = a.due ? Date.parse(a.due) : Infinity;
-    const bd = b.due ? Date.parse(b.due) : Infinity;
-    if (ad !== bd) return ad - bd;
-    if (a.flagged !== b.flagged) return a.flagged ? -1 : 1;
-    const ap = prioRank(a.priority);
-    const bp = prioRank(b.priority);
-    if (ap !== bp) return ap - bp;
-    return a.name.localeCompare(b.name);
-  });
-}
 
 /**
  * Reminders via JXA are slow (seconds), so keep a cache that refreshes in

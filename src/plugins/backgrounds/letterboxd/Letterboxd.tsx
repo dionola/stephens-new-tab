@@ -87,7 +87,7 @@ const Letterboxd: FC<API<Data, Cache>> = ({ data = defaultData, cache, setCache,
         key={"bg-" + film?.slug}
         className="Letterboxd-image fullscreen"
         ready={!!image && loaded === image}
-        style={{ backgroundImage: image ? `url(${image})` : undefined }}
+        style={{ backgroundImage: image ? `url(${JSON.stringify(image)})` : undefined }}
       />
       {image && <img className="Letterboxd-loader" src={image} alt="" onLoad={() => setLoaded(image)} />}
       {posterOnly && film?.poster && loaded === image && (

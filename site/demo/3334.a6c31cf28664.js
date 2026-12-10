@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkdiurne)?self.webpackChunkdiurne:self.webpackChunkdiurne=[]).push([[3334],{3334(e,s,a){a.r(s);var r=a(6540),t=a(6276);a.d(s,["default",0,({data:e=t.g})=>r.createElement("div",{className:"Message"},r.createElement("h3",{style:{whiteSpace:"pre"}},e.messages[0]))])},6276(e,s,a){a.d(s,["g",0,{messages:["Write something fun"]}])}}]);

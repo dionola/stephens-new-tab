@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkdiurne)?self.webpackChunkdiurne:self.webpackChunkdiurne=[]).push([[4440],{4440(e,r,u){u.r(r);var a=u(6540),l=u(9143);u.d(r,["default",0,({data:e=l.g})=>a.createElement("div",{className:"Colour fullscreen",style:{backgroundColor:e.colour}})])},9143(e,r,u){u.d(r,["g",0,{colour:"#3498db"}])}}]);

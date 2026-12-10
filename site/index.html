@@ -3,141 +3,282 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diurne Tab — a calm new tab, in words</title>
-  <meta name="description" content="Diurne Tab replaces your browser's new tab with a real photograph and a few lines of words: the song that's playing, your next event, today's focus." />
-  <meta name="theme-color" content="#16161a" />
+  <title>Diurne Tab: a beautiful new tab with your music, films and day</title>
+  <meta name="description" content="Diurne Tab replaces your new tab with real photographs, the song you're playing, your film watchlist, your calendar and a focus for the day. Try it live in your browser." />
+  <meta name="theme-color" content="#0f0f12" />
   <meta property="og:title" content="Diurne Tab" />
-  <meta property="og:description" content="A calm new tab: real photographs and a few lines of words." />
-  <meta property="og:image" content="https://diurne.app/assets/listening.jpg" />
-  <meta property="og:url" content="https://diurne.app/" />
+  <meta property="og:description" content="A beautiful new tab with your music, films and day. Try it live." />
+  <meta property="og:image" content="https://diurne.app/media/tour.jpg" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/icon-128.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="26" height="26" /> Diurne</a>
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="28" height="28" /> Diurne Tab</a>
     <nav>
-      <a href="#tab">Tab</a>
-      <a href="#companion">Companion</a>
-      <a href="#privacy">Privacy</a>
-      <a class="pill" href="#get">Get Diurne Tab</a>
+      <a href="#tour">Tour</a>
+      <a href="#backgrounds">Backgrounds</a>
+      <a href="#widgets">Widgets</a>
+      <a href="#yours">Customise</a>
+      <a href="#companion">Mac app</a>
+      <a class="btn small" href="#get">Get it free</a>
     </nav>
   </header>
 
   <main id="top">
+    <!-- Hero with the real app running inside the page -->
     <section class="hero">
-      <img class="hero-shot" src="assets/hero.jpg" alt="" />
-      <div class="hero-caption">
-        <p class="kicker">Diurne Tab <span>A new tab for Firefox, Zen and Chrome</span></p>
-        <h1>Your day, in a few words.</h1>
-        <p class="sub">A real photograph and a handful of lines: the song that's playing, your next event, today's focus. No charts, no clutter.</p>
-        <p class="actions"><a class="pill accent" href="#get">Get Diurne Tab</a> <a class="ghost" href="#tab">See what it does</a></p>
+      <h1>Every new tab,<br />a little moment.</h1>
+      <p class="lede">Real photographs, the song you're playing, your film watchlist, your next event and one focus for the day. Diurne Tab turns your browser's new tab into something you'll actually want to look at.</p>
+      <p class="actions">
+        <a class="btn" href="#get">Get Diurne Tab, free</a>
+        <a class="btn ghost" href="demo/" target="_blank" rel="noopener">Open the demo full screen ↗</a>
+      </p>
+
+      <div class="browser" id="demo">
+        <div class="browser-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">New Tab</span>
+          <span class="live">Live demo</span>
+        </div>
+        <div class="browser-screen">
+          <iframe id="demo-frame" src="demo/" title="Diurne Tab live demo" loading="eager"></iframe>
+          <button class="demo-cover" id="demo-cover" type="button">
+            <span class="play">▶</span>
+            <span><b>Try it, it's live.</b> Click anything. Press <kbd>S</kbd> for settings or <kbd>⌘K</kbd> to type.</span>
+          </button>
+        </div>
+      </div>
+      <div class="scene-chips" role="group" aria-label="Switch the demo's scene">
+        <span>Switch scene:</span>
+        <button data-scene="listening" class="on">🎧 Listening</button>
+        <button data-scene="cinema">🎬 Cinema</button>
+        <button data-scene="calm">🏔 Calm</button>
+        <button data-scene="wander">🧭 Wander</button>
+        <button data-scene="deep-work">🎯 Deep work</button>
+        <button data-scene="evening">🌙 Evening</button>
+      </div>
+      <p class="fine">The demo plays sample music, films and a calendar so you can see everything without installing a thing.</p>
+    </section>
+
+    <!-- Numbers -->
+    <section class="stats">
+      <div><b>9</b><span>kinds of background</span></div>
+      <div><b>142</b><span>photo topics</span></div>
+      <div><b>34</b><span>widgets</span></div>
+      <div><b>6</b><span>one-click scenes</span></div>
+      <div><b>9</b><span>fonts · 9 colours</span></div>
+      <div><b>0</b><span>accounts or tracking</span></div>
+    </section>
+
+    <!-- Video tour -->
+    <section class="block" id="tour">
+      <p class="eyebrow">See it in action</p>
+      <h2>Watch someone use it.</h2>
+      <div class="tour">
+        <div class="tour-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-video="tour"><b>The tour</b><span>Settings, Shuffle and Undo in 30 seconds</span></button>
+          <button role="tab" data-video="music"><b>Change the music</b><span>Skip, or search any artist and play it</span></button>
+          <button role="tab" data-video="backgrounds"><b>Change the background</b><span>Discover, gradients, photos, now playing</span></button>
+          <button role="tab" data-video="scenes"><b>Scenes</b><span>Cinema, Wander, Listening in one click</span></button>
+          <button role="tab" data-video="command"><b>Command bar</b><span>Play songs and set your focus by typing</span></button>
+          <button role="tab" data-video="widgets"><b>Add a widget</b><span>Search, pick, drop it in a corner</span></button>
+          <button role="tab" data-video="look"><b>The look</b><span>Fonts and colours, live</span></button>
+        </div>
+        <div class="tour-video browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">New Tab</span></div>
+          <video id="tour-video" src="media/tour.mp4" poster="media/tour.jpg" autoplay muted loop playsinline></video>
+        </div>
       </div>
     </section>
 
-    <section id="tab" class="feature">
-      <div class="copy">
-        <p class="kicker">Listening</p>
-        <h2>The song, set like a film title.</h2>
-        <p>When music plays, Diurne finds a real photograph of the artist, wide and full-bleed, and sets the song over it in a serif title. Nothing good on file? It blurs Spotify's own picture of them and matches the colours.</p>
+    <!-- Backgrounds -->
+    <section class="block" id="backgrounds">
+      <p class="eyebrow">Backgrounds</p>
+      <h2>9 kinds of background. Thousands of photos.</h2>
+      <p class="sub">Pick one, mix topics, or let a scene choose. Every photo is a featured picture from Wikimedia Commons, credited on screen.</p>
+
+      <div class="bg-kinds">
+        <article class="kind wide">
+          <img src="gallery/bg-places-kyoto.jpg" alt="Places: Kyoto" loading="lazy" />
+          <div><h3>Places</h3><p>142 topics in 5 groups. Pick as many as you like.</p>
+            <ul class="tags">
+              <li>Nature <em>20</em></li><li>Architecture <em>13</em></li><li>Cities &amp; urban <em>10</em></li><li>Countries <em>55</em></li><li>Cities <em>44</em></li>
+            </ul>
+          </div>
+        </article>
+        <article class="kind">
+          <img src="media/music.jpg" alt="Now playing" loading="lazy" />
+          <div><h3>Now playing</h3><p>The song over a wide photo of the artist, or their blurred picture with matching colours.</p></div>
+        </article>
+        <article class="kind">
+          <img src="gallery/bg-discover-country.jpg" alt="Discover: a country" loading="lazy" />
+          <div><h3>Discover</h3><p>A new story every tab: a country, a word, a kanji, space, on this day, your day.</p></div>
+        </article>
+        <article class="kind">
+          <img src="gallery/bg-watchlist.jpg" alt="Watchlist" loading="lazy" />
+          <div><h3>Watchlist</h3><p>Your Letterboxd watchlist as cinemascope film stills.</p></div>
+        </article>
+        <article class="kind">
+          <img src="gallery/bg-gradient.jpg" alt="Gradient" loading="lazy" />
+          <div><h3>And more</h3><p>Unsplash, your own photos, gradients, a solid colour, GIFs.</p></div>
+        </article>
       </div>
-      <figure><img src="assets/listening.jpg" alt="Now playing over a photo of the artist" loading="lazy" /></figure>
-    </section>
 
-    <section class="feature flip">
-      <div class="copy">
-        <p class="kicker">Calm</p>
-        <h2>A landscape, the time, and the weather in a sentence.</h2>
-        <p>Featured photographs from Wikimedia Commons: mountains, lakes, cities at night, and every one credited. Weather reads "5° Overcast", not a dial. Widgets fade away when you stop moving the mouse.</p>
+      <h3 class="row-title">A few of the 142 topics</h3>
+      <div class="strip">
+        <figure><img src="gallery/bg-places-mountains.jpg" alt="" loading="lazy" /><figcaption>Mountains</figcaption></figure>
+        <figure><img src="gallery/bg-places-night.jpg" alt="" loading="lazy" /><figcaption>Cities at night</figcaption></figure>
+        <figure><img src="gallery/bg-places-iceland.jpg" alt="" loading="lazy" /><figcaption>Iceland</figcaption></figure>
+        <figure><img src="gallery/bg-places-libraries.jpg" alt="" loading="lazy" /><figcaption>Libraries</figcaption></figure>
+        <figure><img src="gallery/bg-places-nightsky.jpg" alt="" loading="lazy" /><figcaption>Night sky</figcaption></figure>
+        <figure><img src="gallery/bg-places-kyoto.jpg" alt="" loading="lazy" /><figcaption>Kyoto</figcaption></figure>
       </div>
-      <figure><img src="assets/calm.jpg" alt="Mountains above a valley, with the time and the weather in words" loading="lazy" /></figure>
-    </section>
 
-    <section class="feature">
-      <div class="copy">
-        <p class="kicker">⌘K</p>
-        <h2>Type, don't click.</h2>
-        <p><code>play frank ocean</code>, <code>playlist sunday</code>, <code>remind call mum friday</code>, <code>focus 50</code>, or just ask a question and Claude answers right there.</p>
+      <h3 class="row-title">Discover: 7 kinds of story</h3>
+      <div class="strip">
+        <figure><img src="gallery/bg-discover-country.jpg" alt="" loading="lazy" /><figcaption>Country spotlight</figcaption></figure>
+        <figure><img src="gallery/bg-discover-word.jpg" alt="" loading="lazy" /><figcaption>Word of the day</figcaption></figure>
+        <figure><img src="gallery/bg-discover-kanji.jpg" alt="" loading="lazy" /><figcaption>Kanji</figcaption></figure>
+        <figure><img src="gallery/bg-discover-space.jpg" alt="" loading="lazy" /><figcaption>Space</figcaption></figure>
+        <figure><img src="gallery/bg-discover-history.jpg" alt="" loading="lazy" /><figcaption>On this day</figcaption></figure>
+        <figure><img src="gallery/bg-discover-personal.jpg" alt="" loading="lazy" /><figcaption>Your day</figcaption></figure>
       </div>
-      <figure><img src="assets/command.jpg" alt="The command bar searching for a song" loading="lazy" /></figure>
+      <p class="fine">Also: public-domain masterpieces from the Art Institute of Chicago.</p>
     </section>
 
-    <section class="feature flip">
-      <div class="copy">
-        <p class="kicker">Make it yours</p>
-        <h2>Scenes, looks, and a Shuffle button.</h2>
-        <p>Pick a scene (Calm, Cinema, Listening, Deep work, Evening) or press Shuffle for a random scene, font and colour. Undo is always one click away.</p>
+    <!-- Widgets -->
+    <section class="block" id="widgets">
+      <p class="eyebrow">Widgets</p>
+      <h2>34 widgets, in 5 groups. Use two or three.</h2>
+      <p class="sub">Everything is optional. Each widget goes in any of 9 spots, at any size, in its own font and colour.</p>
+
+      <div class="groups">
+        <div><h3>Time <em>8</em></h3><ul><li>Clock</li><li>Greeting</li><li>Desktop clock</li><li>Literature clock</li><li>Day progress</li><li>Work hours</li><li>World clocks</li><li>Countdown</li></ul></div>
+        <div><h3>From your Mac <em>6</em></h3><ul><li>Now playing</li><li>Calendar</li><li>Reminders</li><li>Notes</li><li>Ask Claude</li><li>Steps</li></ul></div>
+        <div><h3>Focus <em>9</em></h3><ul><li>Today's focus</li><li>Focus mode</li><li>Pomodoro</li><li>Flashcards</li><li>To-dos</li><li>Scratchpad</li><li>Habits</li><li>Breathe</li><li>Mantra</li></ul></div>
+        <div><h3>Glance <em>9</em></h3><ul><li>Weather</li><li>Search box</li><li>Links</li><li>Message</li><li>Quotes</li><li>Jokes</li><li>NBA scores</li><li>GitHub activity</li><li>IP info</li></ul></div>
+        <div><h3>Advanced <em>2</em></h3><ul><li>Custom CSS</li><li>Custom JS</li></ul></div>
       </div>
-      <figure><img src="assets/settings.jpg" alt="The settings sidebar with fonts and colours" loading="lazy" /></figure>
-    </section>
 
-    <section class="list">
-      <p class="kicker">Also in the box</p>
-      <ul>
-        <li><b>Your film watchlist</b> as cinemascope stills, from Letterboxd</li>
-        <li><b>Today's focus</b> with a streak, shared with Claude and the companion</li>
-        <li><b>Next event</b> as "In 20 min · Japanese class"</li>
-        <li><b>Focus mode</b> that nudges you off distracting sites, and a Pomodoro timer</li>
-        <li><b>Discover</b> a country, a painting, a word or a kanji every tab</li>
-        <li><b>And the small things</b> flashcards, habits, world clocks, quotes, links, notes</li>
-      </ul>
-    </section>
-
-    <section id="companion" class="band">
-      <div class="band-inner">
-        <p class="kicker">Diurne Companion <span>For macOS</span></p>
-        <h2>The tab, plus your Mac.</h2>
-        <p>Diurne Tab works on its own. Add <b>Diurne Companion</b>, a small app that runs quietly on your Mac, and the tab can see what Spotify is playing, today's Calendar, your Reminders and Notes, your Garmin steps, and ask Claude about any of them.</p>
-        <p class="note">It listens only on your own computer (127.0.0.1) and answers only Diurne Tab.</p>
+      <h3 class="row-title">Clocks</h3>
+      <div class="strip">
+        <figure><img src="gallery/w-mond.jpg" alt="" loading="lazy" /><figcaption>Mond</figcaption></figure>
+        <figure><img src="gallery/w-elegant.jpg" alt="" loading="lazy" /><figcaption>Elegant</figcaption></figure>
+        <figure><img src="gallery/w-simple-clean.jpg" alt="" loading="lazy" /><figcaption>Simple Clean</figcaption></figure>
+        <figure><img src="gallery/w-literature.jpg" alt="" loading="lazy" /><figcaption>Literature clock</figcaption></figure>
+        <figure><img src="gallery/w-world-clocks.jpg" alt="" loading="lazy" /><figcaption>World clocks</figcaption></figure>
+        <figure><img src="gallery/w-day-progress.jpg" alt="" loading="lazy" /><figcaption>Day progress</figcaption></figure>
       </div>
-    </section>
-
-    <section id="privacy" class="feature solo">
-      <div class="copy">
-        <p class="kicker">Privacy</p>
-        <h2>No account. Nothing leaves your computer that doesn't have to.</h2>
-        <p>Settings live in your browser. There are no analytics and no crash reporting. Photos come from Wikimedia Commons, weather from Open-Meteo, and the Mac features talk only to your own Mac.</p>
+      <h3 class="row-title">Your day</h3>
+      <div class="strip">
+        <figure><img src="gallery/w-calendar.jpg" alt="" loading="lazy" /><figcaption>Next event</figcaption></figure>
+        <figure><img src="gallery/w-weather.jpg" alt="" loading="lazy" /><figcaption>Weather</figcaption></figure>
+        <figure><img src="gallery/w-focus.jpg" alt="" loading="lazy" /><figcaption>Today's focus</figcaption></figure>
+        <figure><img src="gallery/w-reminders.jpg" alt="" loading="lazy" /><figcaption>Reminders</figcaption></figure>
+        <figure><img src="gallery/w-notes.jpg" alt="" loading="lazy" /><figcaption>Notes</figcaption></figure>
+        <figure><img src="gallery/w-pomodoro.jpg" alt="" loading="lazy" /><figcaption>Pomodoro</figcaption></figure>
       </div>
     </section>
 
-    <section id="get" class="get">
-      <p class="kicker">Get Diurne Tab</p>
-      <h2>Free and open source.</h2>
+    <!-- Customise -->
+    <section class="block" id="yours">
+      <p class="eyebrow">Make it yours</p>
+      <h2>Change everything. Or press Shuffle.</h2>
+      <div class="custom">
+        <div class="custom-list">
+          <div><b>6 scenes</b><span>Calm, Cinema, Listening, Wander, Deep work, Evening. Save your own.</span></div>
+          <div><b>6 looks</b><span>Default, Mond, Simple Clean, Elegant, Cinema, Photo Match</span></div>
+          <div><b>9 fonts</b><span>System, Quicksand, Futura, Avenir, Helvetica Light, Antipasto, Iowan, Didot, SF Mono</span></div>
+          <div><b>9 colours</b><span>or any colour, or take it from the photo</span></div>
+          <div><b>4 card styles · 3 corners</b><span>Clear, Frosted, Solid, Outline · Round, Soft, Square</span></div>
+          <div><b>6 moods</b><span>Hide when idle, slow drift, cinemascope, film grain, vignette, dim at night</span></div>
+          <div><b>Shuffle + Undo</b><span>A random scene, font and colour. One click back.</span></div>
+        </div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">New Tab</span></div>
+          <video src="media/look.mp4" poster="media/look.jpg" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companion -->
+    <section class="block band" id="companion">
+      <div class="band-grid">
+        <div>
+          <p class="eyebrow">Diurne Companion · for macOS</p>
+          <h2>Add your Mac, and it gets personal.</h2>
+          <p class="sub">Diurne Tab works on its own. Add the free Diurne Companion app and your new tab can see:</p>
+          <ul class="checks">
+            <li><b>Spotify</b> what's playing, controls, search, playlists</li>
+            <li><b>Calendar</b> today and tomorrow</li>
+            <li><b>Reminders</b> list, add, tick off</li>
+            <li><b>Notes</b> recent and pinned, quick capture</li>
+            <li><b>Letterboxd</b> your watchlist</li>
+            <li><b>Garmin</b> today's steps</li>
+            <li><b>Claude</b> ask anything from the command bar</li>
+          </ul>
+          <p class="fine">It only listens on your own Mac (127.0.0.1) and answers only Diurne Tab.</p>
+        </div>
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">New Tab</span></div>
+          <video src="media/command.mp4" poster="media/command.jpg" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get it -->
+    <section class="block" id="get">
+      <p class="eyebrow">Get it</p>
+      <h2>Free, open source, no account.</h2>
       <div class="steps">
-        <div>
-          <h3>Firefox &amp; Zen</h3>
-          <p>Download the latest build, then open <code>about:debugging</code> → This Firefox → Load Temporary Add-on, and pick <code>manifest.json</code>.</p>
-        </div>
-        <div>
-          <h3>Chrome, Arc &amp; Brave</h3>
-          <p>Open <code>chrome://extensions</code>, turn on Developer mode, then Load unpacked and pick the folder.</p>
-        </div>
-        <div>
-          <h3>Diurne Companion</h3>
-          <p>On a Mac with Node installed: <code>npm run companion:install</code>. It starts at login, and macOS asks once for each app it reads.</p>
-        </div>
+        <div><span class="n">1</span><h3>Firefox &amp; Zen</h3><p>Open <code>about:debugging</code> → This Firefox → Load Temporary Add-on, and pick <code>manifest.json</code>.</p></div>
+        <div><span class="n">2</span><h3>Chrome, Arc, Brave</h3><p>Open <code>chrome://extensions</code>, turn on Developer mode, then Load unpacked.</p></div>
+        <div><span class="n">3</span><h3>Diurne Companion (optional)</h3><p>On a Mac with Node: <code>npm run companion:install</code>. Starts at login.</p></div>
       </div>
-      <p class="actions"><a class="pill accent" href="https://github.com/dionola/stephens-new-tab#install">Download and install guide</a> <a class="ghost" href="https://github.com/dionola/stephens-new-tab/blob/main/docs/design.md">Read the design notes</a></p>
+      <p class="actions"><a class="btn" href="https://github.com/dionola/stephens-new-tab#install-diurne-tab">Download and install guide</a></p>
     </section>
 
-    <section id="soon" class="soon">
-      <p class="kicker">Coming soon</p>
-      <h2>Diurne is a small set of apps for the day.</h2>
-      <p>Diurne Tab is the first. More will follow in the same quiet style.</p>
-      <ul>
-        <li><b>Diurne Tab</b> <span class="tag now">Available</span><br />A calm new tab, in words.</li>
-        <li><b>Diurne Alarm</b> <span class="tag">Coming soon</span><br />An alarm clock.</li>
-      </ul>
+    <section class="block soon">
+      <p class="eyebrow">Coming soon</p>
+      <h2>More from Diurne</h2>
+      <div class="soon-grid">
+        <div class="app now"><img src="assets/icon.svg" alt="" width="44" height="44" /><div><b>Diurne Tab</b><span>Available</span></div></div>
+        <div class="app"><span class="app-icon">⏰</span><div><b>Diurne Alarm</b><span>Coming soon</span></div></div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p><img src="assets/icon.svg" alt="" width="18" height="18" /> Diurne · <a href="https://github.com/dionola/stephens-new-tab">Source</a> · GPL-3.0</p>
-    <p class="credits">Photos via Wikimedia Commons, darkened and cropped:
-      <a href="https://commons.wikimedia.org/wiki/File:Mountain_Peak,_Alaska_(1999).jpg">Mountain Peak, Alaska</a> by Godot13 (CC BY-SA 4.0);
-      Frank Ocean by david_hwang (CC BY 2.0); Mallnitz Säuleck by Uoaei1 (CC BY-SA 4.0).
-      Diurne Tab began as a fork of Tabliss by Joel Shepherd, also GPL-3.0.</p>
+    <p><b>Diurne Tab</b> · <a href="https://github.com/dionola/stephens-new-tab">Source</a> · GPL-3.0 · Began as a fork of Tabliss by Joel Shepherd.</p>
+    <p class="credits">Landscape and artist photos come from Wikimedia Commons and are credited on screen. Film backdrops from TMDB, album artwork from Apple Music. The demo uses sample data.</p>
   </footer>
+
+  <script>
+    // Live demo: cover until clicked, then scene chips drive it.
+    const frame = document.getElementById("demo-frame");
+    const cover = document.getElementById("demo-cover");
+    cover.addEventListener("click", () => { cover.remove(); frame.focus(); });
+    const fit = () => (frame.style.transform = `scale(${frame.parentElement.clientWidth / 1440})`);
+    new ResizeObserver(fit).observe(frame.parentElement);
+    fit();
+    document.querySelectorAll(".scene-chips button").forEach((b) =>
+      b.addEventListener("click", () => {
+        frame.contentWindow.postMessage({ diurne: "scene", scene: b.dataset.scene }, "*");
+        document.querySelectorAll(".scene-chips button").forEach((x) => x.classList.toggle("on", x === b));
+        cover?.remove();
+      }),
+    );
+    // Video tour tabs.
+    const video = document.getElementById("tour-video");
+    document.querySelectorAll(".tour-tabs button").forEach((b) =>
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tour-tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+        video.poster = `media/${b.dataset.video}.jpg`;
+        video.src = `media/${b.dataset.video}.mp4`;
+        video.play().catch(() => {});
+      }),
+    );
+  </script>
 </body>
 </html>

@@ -54,7 +54,7 @@ is always in the settings footer.
 
 ### Backgrounds
 
-- **Places**: Wikimedia Commons *featured pictures* in over 150 topics, such as countries, cities, mountains, coasts
+- **Places**: Wikimedia Commons *featured pictures* in 142 topics, such as countries, cities, mountains, coasts
   and architecture. Each one is credited, and no API key is needed.
 - **Now playing**: Spotify as the whole screen. It looks for a wide photo of the artist on Wikipedia, then on
   Wikimedia Commons, and picks a different one for each song. If none is found, it blurs Spotify's own artist picture

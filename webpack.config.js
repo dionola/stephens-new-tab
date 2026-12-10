@@ -11,6 +11,8 @@ const webpack = require("webpack");
 const buildTarget = process.env.BUILD_TARGET || "web";
 const isProduction = process.env.NODE_ENV === "production";
 const isWeb = buildTarget === "web";
+// The website's live demo: the web build with the companion simulated in the page.
+const isDemo = process.env.DEMO === "1";
 const version = require("./package.json").version;
 
 const config = {
@@ -19,8 +21,8 @@ const config = {
     main: ["normalize.css", "./src/styles.sass", "./src/main.tsx"],
   },
   output: {
-    path: path.resolve("dist", buildTarget),
-    publicPath: "/",
+    path: path.resolve("dist", isDemo ? "demo" : buildTarget),
+    publicPath: isDemo ? "" : "/",
     filename: isWeb ? "[name].[contenthash:12].js" : "[name].js",
   },
   mode: isProduction ? "production" : "development",
@@ -81,12 +83,13 @@ const config = {
     new webpack.DefinePlugin({
       BUILD_TARGET: JSON.stringify(buildTarget),
       DEV: JSON.stringify(!isProduction),
+      DEMO: JSON.stringify(isDemo),
       GIPHY_API_KEY: JSON.stringify(process.env.GIPHY_API_KEY),
       VERSION: JSON.stringify(version),
       UNSPLASH_API_KEY: JSON.stringify(process.env.UNSPLASH_API_KEY),
     }),
   ],
-  devtool: isWeb || !isProduction ? "source-map" : false,
+  devtool: !isDemo && (isWeb || !isProduction) ? "source-map" : false,
   stats: {
     warnings: false,
   },
@@ -112,7 +115,7 @@ if (!isWeb) {
   );
 }
 
-if (isWeb && isProduction) {
+if (isWeb && isProduction && !isDemo) {
   config.plugins.push(
     new workbox.GenerateSW({
       cacheId: "diurne-cache",

@@ -13,10 +13,12 @@ if (!DEV) {
   registerErrorHandler();
 }
 
-// Render app into root element
-createRoot(document.getElementById("root")!).render(<Root />);
+// Render app into root element. The website demo first simulates the companion.
+const render = () => createRoot(document.getElementById("root")!).render(<Root />);
+if (DEMO) import("./demo/demo").then((m) => (m.installDemo(), render()));
+else render();
 
 // Register service worker on web
-if (!DEV && BUILD_TARGET === "web") {
+if (!DEV && !DEMO && BUILD_TARGET === "web") {
   registerServiceWorker();
 }

@@ -1,0 +1,2 @@
+.TodoItem{white-space:nowrap;direction:rtl}.TodoItem a{display:inline-block;font-size:.75em;margin:.25em .5em}.TodoItem span{direction:initial;display:inline-block}.TodoItem a.delete{display:none}.TodoItem span:focus~a.delete{display:inline-block}.TodoItem span:focus~a.complete{display:none}
+.TodoList{display:inline-block;margin:.25em 0;max-height:35vh;overflow:hidden}.TodoList:hover{overflow-y:auto}

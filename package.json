@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build": "npm run build:web",
+    "build:demo": "NODE_ENV=production BUILD_TARGET=web DEMO=1 webpack && rm -rf site/demo && cp -R dist/demo site/demo",
     "build:chromium": "NODE_ENV=production BUILD_TARGET=chromium webpack",
     "build:firefox": "NODE_ENV=production BUILD_TARGET=firefox webpack",
     "build:web": "NODE_ENV=production BUILD_TARGET=web webpack",
