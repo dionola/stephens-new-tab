@@ -1,0 +1,34 @@
+import React, { FC } from "react";
+import { API } from "../../types";
+import { Data, defaultData } from "./types";
+
+const SpotifySettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
+  <div className="plus-settings">
+    <label>
+      Style
+      <select value={data.style} onChange={(e) => setData({ ...data, style: e.target.value as Data["style"] })}>
+        <option value="card">Card</option>
+        <option value="pill">Pill (compact)</option>
+        <option value="minimal">Minimal text</option>
+      </select>
+    </label>
+    {(
+      [
+        ["hideWhenIdle", "Hide when nothing is playing"],
+        ["showControls", "Show playback controls"],
+        ["showProgress", "Show progress bar"],
+      ] as const
+    ).map(([key, label]) => (
+      <label key={key}>
+        <input type="checkbox" checked={data[key]} onChange={(e) => setData({ ...data, [key]: e.target.checked })} />{" "}
+        {label}
+      </label>
+    ))}
+    <p className="plus-hint">
+      Reads the Spotify desktop app locally through the companion — no Spotify login needed. Want it bigger? Use the
+      "Spotify Now Playing" background instead.
+    </p>
+  </div>
+);
+
+export default SpotifySettings;

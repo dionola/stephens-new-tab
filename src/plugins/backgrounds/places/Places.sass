@@ -1,0 +1,67 @@
+.Places
+  background: #0d0e10
+  overflow: hidden
+
+  .Places-image
+    background-size: cover
+    background-position: center
+
+  .Places-credit
+    position: absolute
+    right: 1.2rem
+    bottom: 1rem
+    max-width: 30rem
+    text-align: right
+    color: #fff
+    font-size: 0.85rem
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6)
+    opacity: 0.75
+    transition: opacity 200ms
+
+    &:hover
+      opacity: 1
+
+  .Places-title
+    display: block
+    font-weight: 600
+    color: inherit
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .Places-meta
+    display: flex
+    justify-content: flex-end
+    flex-wrap: wrap
+    gap: 0.3rem 0.8rem
+    margin-top: 0.25rem
+    font-size: 0.8rem
+    opacity: 0.85
+
+    .plus-chip
+      background: rgba(0, 0, 0, 0.35)
+      backdrop-filter: blur(6px)
+
+  .Places-controls
+    display: flex
+    justify-content: flex-end
+    gap: 0.2rem
+    margin-bottom: 0.3rem
+    opacity: 0
+    transition: opacity 200ms
+
+  .Places-credit:hover .Places-controls
+    opacity: 1
+
+.PlacesSettings-grid
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 0 0.5em
+  font-size: 0.95em
+
+.PlacesSettings details
+  margin: 0.4em 0
+
+  summary
+    cursor: pointer
+    font-weight: 600

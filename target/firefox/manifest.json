@@ -1,13 +1,13 @@
 {
   "manifest_version": 2,
-  "name": "Tabliss",
-  "short_name": "Tabliss",
+  "name": "Tabliss Plus",
+  "short_name": "Tabliss+",
   "version": "2.6.0",
-  "description": "A beautiful New Tab page with many customisable backgrounds and widgets that does not require any permissions.",
+  "description": "Tabliss with Focus Mode, Pomodoro, Spotify, Letterboxd, Apple Reminders/Notes/Calendar, SRS flashcards and Claude.",
   "applications": {
     "gecko": {
-      "id": "extension@tabliss.io",
-      "strict_min_version": "54.0"
+      "id": "tabliss-plus@local",
+      "strict_min_version": "115.0"
     }
   },
   "chrome_settings_overrides": {
@@ -22,5 +22,18 @@
     "96": "icons/96.png",
     "128": "icons/128.png"
   },
-  "permissions": ["storage"]
+  "permissions": [
+    "storage",
+    "webNavigation",
+    "notifications",
+    "topSites",
+    "tabs",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  }
 }

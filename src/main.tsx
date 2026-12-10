@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import { register as registerErrorHandler } from "./errorHandler";
 import { register as registerServiceWorker } from "./serviceWorker";
 import Root from "./views/Root";
+import { installTestHooks } from "./testHooks";
+
+installTestHooks();
 
 // Register error handler
 if (!DEV) {

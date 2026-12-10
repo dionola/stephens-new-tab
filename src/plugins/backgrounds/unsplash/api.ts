@@ -44,6 +44,7 @@ export const fetchImages = async ({
 
   const res = await fetch(`${url}?${params}`, { headers, cache: "no-cache" });
   const body = await res.json();
+  if (!res.ok || !Array.isArray(body)) throw new Error(`Unsplash error ${res.status}`);
 
   // TODO: validate types
 

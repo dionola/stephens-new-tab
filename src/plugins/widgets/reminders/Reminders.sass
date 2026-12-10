@@ -1,0 +1,44 @@
+.RemindersWidget
+  width: 22em
+
+  li
+    transition: opacity 400ms, transform 400ms
+
+    &.completing
+      opacity: 0.4
+
+      .RemindersWidget-name
+        text-decoration: line-through
+
+  .RemindersWidget-name
+    display: flex
+    gap: 0.35em
+    align-items: baseline
+
+  .RemindersWidget-prio
+    color: #ff8a65
+    font-weight: 700
+
+  .RemindersWidget-meta
+    display: flex
+    gap: 0.6em
+    align-items: center
+    margin-top: 0.2em
+    font-size: 0.85em
+
+  .RemindersWidget-notes
+    font-size: 0.85em
+    opacity: 0.6
+    margin-top: 0.2em
+    white-space: pre-line
+
+  .RemindersWidget-more
+    margin-top: 0.3em
+    font-size: 0.8em
+
+  .RemindersWidget-add
+    margin-top: 0.7em
+    opacity: 0.85
+
+    .plus-input
+      padding: 0.4em 0.7em

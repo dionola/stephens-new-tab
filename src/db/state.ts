@@ -59,8 +59,8 @@ export type WidgetPosition =
 // Init data for the store
 const initData: State = {
   background: {
-    id: "default-unsplash",
-    key: "background/unsplash",
+    id: "default-places",
+    key: "background/places",
     display: {
       luminosity: -0.2,
       blur: 0,

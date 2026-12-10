@@ -15,6 +15,15 @@ import todo from "./todo";
 import weather from "./weather";
 import workHours from "./workHours";
 import joke from "./joke";
+import dailyFocus from "./dailyFocus";
+import focusMode from "./focusMode";
+import pomodoro from "./pomodoro";
+import spotify from "./spotify";
+import reminders from "./reminders";
+import appleNotes from "./appleNotes";
+import calendar from "./calendar";
+import claude from "./claude";
+import desktopClock from "./desktopClock";
 
 export const widgetConfigs = [
   css,
@@ -33,6 +42,15 @@ export const widgetConfigs = [
   weather,
   workHours,
   joke,
+  dailyFocus,
+  focusMode,
+  pomodoro,
+  spotify,
+  reminders,
+  appleNotes,
+  calendar,
+  claude,
+  desktopClock,
 ];
 
 if (BUILD_TARGET === "web") {

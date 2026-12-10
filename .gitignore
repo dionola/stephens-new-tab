@@ -1,3 +1,7 @@
 /dist
 /node_modules
 .env
+/test-results
+/playwright-report
+/e2e/.screenshots-tmp
+.DS_Store

@@ -10,6 +10,7 @@ import Persist from "./Persist";
 import "./Settings.sass";
 import System from "./System";
 import Widgets from "./Widgets";
+import ThemeSettings from "../../theme/ThemeSettings";
 
 const Settings: React.FC = () => {
   const { toggleSettings } = React.useContext(UiContext);
@@ -81,6 +82,8 @@ const Settings: React.FC = () => {
         <Background />
 
         <Widgets />
+
+        <ThemeSettings />
 
         <System />
 

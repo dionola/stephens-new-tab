@@ -1,0 +1,217 @@
+// Sizes are relative to the widget font size (default 24px).
+.DesktopClock
+  color: inherit
+  line-height: 1.1
+  text-align: center
+
+// ── Mond ────────────────────────────────────────────────
+.preset-mond
+  font-family: "Quicksand", "Avenir Next", sans-serif
+
+  .mond-day
+    font-family: "Anurati", "Futura", "Century Gothic", sans-serif
+    font-size: 3.4em
+    text-transform: uppercase
+    letter-spacing: 0.42em
+    margin-right: -0.42em
+    font-weight: 400
+
+  .mond-date
+    font-size: 0.95em
+    font-weight: 700
+    text-transform: uppercase
+    letter-spacing: 0.1em
+    margin-top: 0.9em
+    white-space: pre
+
+  .mond-time
+    font-size: 0.95em
+    font-weight: 700
+    text-transform: uppercase
+    letter-spacing: 0.1em
+    margin-top: 1.4em
+
+.MondPlayer
+  margin: 2.2em auto 0
+  width: 17em
+  font-family: "Quicksand", "Avenir Next", sans-serif
+  font-weight: 700
+  font-size: 0.55em
+  text-transform: uppercase
+
+  .MondPlayer-bar
+    display: flex
+    align-items: center
+    gap: 0.8em
+    font-size: 0.85em
+
+  .MondPlayer-track
+    position: relative
+    flex: 1
+    height: 2px
+    background: rgba(255, 255, 255, 0.3)
+
+  .MondPlayer-fill
+    height: 100%
+    background: currentColor
+    transition: width 1s linear
+
+  .MondPlayer-dot
+    position: absolute
+    top: 50%
+    width: 0.55em
+    height: 0.55em
+    border-radius: 50%
+    background: currentColor
+    transform: translate(-50%, -50%)
+    box-shadow: 0 0 0 0.2em rgba(255, 255, 255, 0.25)
+    transition: left 1s linear
+
+  .MondPlayer-artist
+    margin-top: 1.2em
+    font-weight: 500
+
+  .MondPlayer-title
+    font-weight: 500
+    margin-top: 0.2em
+
+  .MondPlayer-controls
+    display: flex
+    justify-content: center
+    gap: 1.3em
+    margin-top: 0.9em
+    color: var(--plus-accent, #fa7e00)
+
+    button
+      appearance: none
+      background: none
+      border: none
+      color: inherit
+      cursor: pointer
+      font-size: 1.3em
+      padding: 0
+
+      svg
+        filter: none
+
+// ── Simple Clean ───────────────────────────────────────
+.preset-simple-clean
+  font-family: Futura, "Futura PT", "Century Gothic", sans-serif
+  font-weight: 300
+
+  .sc-greeting
+    font-size: 1.6em
+    margin-bottom: 0.25em
+
+  .sc-time
+    font-size: 4.2em
+    letter-spacing: 0.01em
+
+  .sc-date
+    font-size: 0.65em
+    letter-spacing: 0.06em
+    margin-top: 0.4em
+
+// ── Elegant Clock ──────────────────────────────────────
+.preset-elegant
+  font-family: "Antipasto", "Helvetica Neue", Helvetica, sans-serif
+  font-weight: 200
+
+  .el-time
+    font-size: 5em
+    letter-spacing: 0.02em
+    line-height: 1
+
+  .el-date
+    font-size: 0.95em
+    letter-spacing: 0.02em
+    margin-top: 0.1em
+
+// ── Elegance ───────────────────────────────────────────
+.preset-elegance
+  display: flex
+  align-items: center
+  gap: 0.6em
+  font-family: "Helvetica Neue", Helvetica, sans-serif
+  text-align: left
+
+  .eg-time
+    font-size: 4.6em
+    font-weight: 100
+    letter-spacing: -0.02em
+
+  .eg-divider
+    width: 1px
+    align-self: stretch
+    margin: 0.5em 0.2em
+    background: currentColor
+    opacity: 0.6
+
+  .eg-day
+    font-size: 1.1em
+    font-weight: 600
+    text-transform: uppercase
+    letter-spacing: 0.18em
+
+  .eg-date
+    font-size: 0.9em
+    font-weight: 300
+    margin-top: 0.25em
+
+  .eg-year
+    font-size: 0.7em
+    font-weight: 300
+    opacity: 0.6
+    letter-spacing: 0.2em
+    margin-top: 0.25em
+
+// ── Stacked ────────────────────────────────────────────
+.preset-stacked
+  font-family: "Helvetica Neue", Helvetica, sans-serif
+  font-weight: 100
+  line-height: 0.88
+
+  .st-h, .st-m
+    font-size: 6em
+    letter-spacing: -0.03em
+    font-variant-numeric: tabular-nums
+
+  .st-m
+    opacity: 0.75
+
+  .st-date
+    font-size: 0.7em
+    font-weight: 400
+    letter-spacing: 0.3em
+    text-transform: uppercase
+    margin-top: 1.2em
+
+// ── Word clock ─────────────────────────────────────────
+.preset-words
+  font-family: var(--plus-font)
+
+  .wd-text
+    font-size: 2.4em
+    font-weight: 200
+    letter-spacing: -0.01em
+
+  .wd-date
+    font-size: 0.7em
+    opacity: 0.7
+    margin-top: 0.6em
+    letter-spacing: 0.05em
+
+// ── Lowercase ──────────────────────────────────────────
+.preset-lowercase
+  font-family: "Avenir Next", "Quicksand", sans-serif
+
+  .lc-day
+    font-size: 3.6em
+    font-weight: 200
+    letter-spacing: 0.08em
+
+  .lc-line
+    font-size: 0.8em
+    letter-spacing: 0.35em
+    opacity: 0.8
+    margin-top: 0.3em

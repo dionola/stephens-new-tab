@@ -1,0 +1,120 @@
+.plus-eq
+  display: inline-flex
+  align-items: flex-end
+  gap: 0.12em
+  height: 0.9em
+  vertical-align: -0.05em
+
+  i
+    width: 0.16em
+    height: 30%
+    background: #1ed760
+    border-radius: 0.1em
+
+  &.playing i
+    animation: plusEq 900ms ease-in-out infinite alternate
+
+    &:nth-child(2)
+      animation-delay: -300ms
+    &:nth-child(3)
+      animation-delay: -600ms
+    &:nth-child(4)
+      animation-delay: -150ms
+
+@keyframes plusEq
+  0%
+    height: 20%
+  50%
+    height: 100%
+  100%
+    height: 45%
+
+.SpotifyWidget
+  &.style-card
+    width: 22em
+
+  .SpotifyWidget-body
+    display: flex
+    gap: 0.9em
+    align-items: center
+
+  .SpotifyWidget-art
+    width: 4.6em
+    height: 4.6em
+    border-radius: 0.6em
+    object-fit: cover
+    box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.35)
+    flex: none
+
+  .SpotifyWidget-title
+    font-size: 1.15em
+    font-weight: 600
+
+  .SpotifyWidget-album
+    font-size: 0.85em
+
+  .SpotifyWidget-progress
+    margin-top: 0.9em
+
+  .SpotifyWidget-times
+    display: flex
+    justify-content: space-between
+    font-size: 0.75em
+    opacity: 0.6
+    margin-top: 0.3em
+    font-variant-numeric: tabular-nums
+
+  .SpotifyWidget-controls
+    display: flex
+    justify-content: center
+    align-items: center
+    gap: 1em
+    margin-top: 0.4em
+    font-size: 1.1em
+
+  &.style-minimal
+    font-size: 0.6em
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3)
+
+  &.style-pill
+    position: relative
+    overflow: hidden
+    font-size: 0.55em
+    display: flex
+    align-items: center
+    gap: 0.75em
+    text-align: left
+    padding: 0.4em 0.6em 0.4em 0.4em
+    width: 20em
+    border-radius: 999px
+    background: rgba(18, 18, 22, 0.42)
+    border: 1px solid rgba(255, 255, 255, 0.14)
+    backdrop-filter: blur(20px)
+    -webkit-backdrop-filter: blur(20px)
+    color: #fff
+
+    .SpotifyWidget-title
+      font-size: 1em
+
+    .SpotifyWidget-disc
+      width: 2.6em
+      height: 2.6em
+      border-radius: 50%
+      object-fit: cover
+      animation: plusSpin 8s linear infinite
+      animation-play-state: paused
+
+    &.playing .SpotifyWidget-disc
+      animation-play-state: running
+
+    .SpotifyWidget-pill-progress
+      position: absolute
+      left: 0
+      bottom: 0
+      height: 2px
+      background: #1ed760
+      transition: width 1s linear
+
+@keyframes plusSpin
+  to
+    transform: rotate(360deg)

@@ -1,0 +1,116 @@
+.SpotifyBackground
+  overflow: hidden
+  background: #0d0d10
+  color: #fff
+
+  .SpotifyBackground-blur
+    background-size: cover
+    background-position: center
+    filter: blur(70px) saturate(160%) brightness(0.62)
+    transform: scale(1.35)
+    transition: background-image 800ms ease
+
+  &.playing .SpotifyBackground-blur
+    animation: plusDrift 40s ease-in-out infinite alternate
+
+  .SpotifyBackground-gradient
+    background: radial-gradient(circle at 20% 30%, #2f3b62, transparent 60%), radial-gradient(circle at 80% 70%, #4b2c4f, transparent 55%), #121218
+    animation: plusDrift 30s ease-in-out infinite alternate
+
+  .SpotifyBackground-vignette
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.45))
+
+  .SpotifyBackground-stage
+    position: absolute
+    display: flex
+    align-items: center
+    gap: 3.2rem
+    animation: plusFadeIn 700ms ease-out both
+
+  &.layout-left .SpotifyBackground-stage
+    left: 7vw
+    bottom: 12vh
+
+  &.layout-centered .SpotifyBackground-stage
+    left: 50%
+    top: 50%
+    transform: translate(-50%, -50%)
+    flex-direction: column
+    text-align: center
+    gap: 2rem
+
+    .SpotifyBackground-progress, .SpotifyBackground-controls
+      justify-content: center
+
+  .SpotifyBackground-art
+    width: min(30vh, 340px)
+    height: min(30vh, 340px)
+    border-radius: 14px
+    object-fit: cover
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08)
+    transition: transform 600ms ease
+
+  &.paused .SpotifyBackground-art
+    transform: scale(0.96)
+    filter: saturate(0.85)
+
+  .SpotifyBackground-meta
+    max-width: 38rem
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35)
+
+  .SpotifyBackground-kicker
+    font-size: 0.85rem
+    letter-spacing: 0.2em
+    text-transform: uppercase
+    opacity: 0.75
+    margin-bottom: 0.8rem
+
+  .SpotifyBackground-title
+    font-size: clamp(2.2rem, 5vw, 4.4rem)
+    font-weight: 700
+    line-height: 1.02
+    letter-spacing: -0.02em
+
+  .SpotifyBackground-artist
+    font-size: 1.6rem
+    margin-top: 0.6rem
+    opacity: 0.9
+
+  .SpotifyBackground-album
+    font-size: 1.05rem
+    opacity: 0.55
+    margin-top: 0.2rem
+
+  .SpotifyBackground-progress
+    display: flex
+    align-items: center
+    gap: 0.8rem
+    margin-top: 1.6rem
+    max-width: 28rem
+    font-size: 0.85rem
+    font-variant-numeric: tabular-nums
+    opacity: 0.85
+
+  &.layout-centered .SpotifyBackground-progress
+    margin-left: auto
+    margin-right: auto
+
+  .SpotifyBackground-controls
+    display: flex
+    gap: 1.2rem
+    align-items: center
+    margin-top: 1rem
+    font-size: 1.4rem
+
+  .SpotifyBackground-idle
+    position: absolute
+    left: 50%
+    bottom: 3rem
+    transform: translateX(-50%)
+    opacity: 0.6
+
+@keyframes plusDrift
+  from
+    transform: scale(1.35) translate(0, 0)
+  to
+    transform: scale(1.5) translate(-3%, 2%)

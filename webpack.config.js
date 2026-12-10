@@ -42,6 +42,11 @@ const config = {
         },
       },
       {
+        test: /\.(otf|woff2?|ttf)$/,
+        type: "asset/resource",
+        generator: { filename: "fonts/[name][ext]" },
+      },
+      {
         test: /\.sass$/,
         use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
       },
@@ -84,6 +89,9 @@ const config = {
   devtool: isWeb || !isProduction ? "source-map" : false,
   stats: {
     warnings: false,
+  },
+  devServer: {
+    client: { overlay: { errors: true, warnings: false, runtimeErrors: false } },
   },
 };
 

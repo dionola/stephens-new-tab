@@ -1,0 +1,112 @@
+.AskClaude
+  width: 30em
+  padding: 0.7em 0.8em
+
+  .AskClaude-bar
+    display: flex
+    align-items: center
+    gap: 0.5em
+
+  .AskClaude-spark
+    color: #d97757
+    font-size: 1.25em
+    line-height: 1
+    padding-left: 0.2em
+
+  .AskClaude-input
+    flex: 1
+    font: inherit
+    font-size: 1.05em
+    color: inherit
+    background: none
+    border: none
+    outline: none
+    padding: 0.35em 0
+
+    &::placeholder
+      color: inherit
+      opacity: 0.55
+
+  .AskClaude-suggestions
+    display: flex
+    flex-wrap: wrap
+    gap: 0.3em
+    margin-top: 0.3em
+    font-size: 0.85em
+    opacity: 0.75
+
+    .plus-btn
+      padding: 0.25em 0.7em
+      background: rgba(255, 255, 255, 0.06)
+
+  .AskClaude-thread
+    max-height: 22em
+    overflow-y: auto
+    padding: 0.2em 0.2em 0.6em
+    margin-bottom: 0.5em
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+    scrollbar-width: thin
+
+  .AskClaude-msg
+    margin: 0.5em 0
+
+    p
+      margin: 0
+
+    &.user
+      display: flex
+      justify-content: flex-end
+
+      p
+        background: rgba(255, 255, 255, 0.14)
+        padding: 0.4em 0.8em
+        border-radius: 1em 1em 0.25em 1em
+        max-width: 85%
+
+    &.assistant
+      padding-right: 1em
+
+    &.error
+      color: #ffb4a8
+
+  .AskClaude-tools
+    display: flex
+    flex-wrap: wrap
+    gap: 0.3em
+    margin-bottom: 0.35em
+    opacity: 0.75
+
+  .AskClaude-typing
+    display: inline-flex
+    gap: 0.25em
+
+    i
+      width: 0.4em
+      height: 0.4em
+      border-radius: 50%
+      background: currentColor
+      opacity: 0.4
+      animation: plusTyping 1s infinite
+
+      &:nth-child(2)
+        animation-delay: 0.15s
+      &:nth-child(3)
+        animation-delay: 0.3s
+
+  .AskClaude-pinned
+    display: flex
+    gap: 0.6em
+    align-items: flex-start
+    padding: 0.5em 0.6em
+    margin-bottom: 0.6em
+    border-radius: 0.7em
+    background: rgba(217, 119, 87, 0.18)
+    border: 1px solid rgba(217, 119, 87, 0.35)
+
+@keyframes plusTyping
+  0%, 100%
+    opacity: 0.25
+    transform: translateY(0)
+  50%
+    opacity: 0.9
+    transform: translateY(-2px)
