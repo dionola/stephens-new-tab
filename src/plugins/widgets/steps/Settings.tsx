@@ -16,8 +16,8 @@ const StepsSettings: FC<API<Data>> = ({ data = defaultData, setData }) => (
       <input type="checkbox" checked={data.showWeek} onChange={(e) => setData({ ...data, showWeek: e.target.checked })} /> Show the last 7 days
     </label>
     <p className="plus-hint">
-      Connect once in Terminal with <code>npm run garmin:login</code>. Garmin has no personal API keys, so this uses the
-      unofficial Garmin Connect login; only session tokens are stored, and only on this Mac.
+      Make a Personal API Key in Garmin Connect (Settings → Personal API Key), copy it, then run{" "}
+      <code>npm run garmin:key</code> in Terminal. It is read-only and stays on this Mac.
     </p>
   </div>
 );

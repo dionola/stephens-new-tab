@@ -1,3 +1,4 @@
+import os from "node:os";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -9,7 +10,7 @@ import { sortReminders, addScript } from "../lib/reminders.mjs";
 import { validatePatch, createState } from "../lib/state.mjs";
 import { classify, lit } from "../lib/osa.mjs";
 import { parseStreamLine, buildArgs } from "../lib/claude.mjs";
-import { summarize } from "../lib/garmin.mjs";
+import { apiClient, createGarmin, summarize } from "../lib/garmin.mjs";
 import { sortEvents } from "../lib/calendar.mjs";
 import { cleanSnippet, filterNotes } from "../lib/notes.mjs";
 import { handle } from "../mcp.mjs";
@@ -113,14 +114,50 @@ test("claude: CLI args are locked down to the diurne MCP tools", () => {
 });
 
 test("garmin: summarises days, streak and average", () => {
+  const now = new Date("2026-12-10T12:00").getTime();
   const s = summarize([
     { date: "2026-12-10", steps: 4000, goal: 10000 },
     { date: "2026-12-08", steps: 12000, goal: 10000 },
     { date: "2026-12-09", steps: 11000, goal: 10000 },
-  ]);
+  ], now);
   assert.equal(s.today.date, "2026-12-10");
+  assert.equal(s.lastDate, "2026-12-10");
+  assert.equal(s.days.length, 7);
   assert.equal(s.streak, 2);
   assert.equal(s.average, 9000);
+});
+
+test("garmin: an unsynced watch reports when it last synced", async () => {
+  const now = () => new Date("2026-12-10T12:00").getTime();
+  const asked = [];
+  const garmin = createGarmin({
+    now,
+    fetchDays: async (start) => (asked.push(start), asked.length < 2 ? [] : [{ date: "2026-11-05", steps: 11, goal: 10000 }]),
+  });
+  const s = await garmin.steps();
+  assert.equal(asked.length, 2);
+  assert.equal(s.today, null);
+  assert.equal(s.lastDate, "2026-11-05");
+});
+
+test("garmin: swaps the key for a token and drops empty days", async () => {
+  const keyFile = path.join(os.tmpdir(), `garmin-key-${process.pid}`);
+  fs.writeFileSync(keyFile, "GCDC_test\n");
+  const seen = [];
+  const fetch = async (url, init) => {
+    seen.push(init.headers.Authorization);
+    return url.endsWith("/token")
+      ? new Response("a.b.c")
+      : Response.json([
+          { calendarDate: "2026-12-09", totalSteps: 500, stepGoal: 8000, totalDistance: 400 },
+          { calendarDate: "2026-12-10", totalSteps: null, stepGoal: 8000 },
+        ]);
+  };
+  const days = await apiClient({ keyFile, fetch })("2026-12-04", "2026-12-10");
+  fs.rmSync(keyFile);
+  assert.deepEqual(seen, ["ApiKey GCDC_test", "Bearer a.b.c"]);
+  assert.deepEqual(days, [{ date: "2026-12-09", steps: 500, goal: 8000, distanceM: 400 }]);
+  await assert.rejects(apiClient({ keyFile, fetch })("a", "b"), { code: "unavailable" });
 });
 
 test("calendar & notes helpers", () => {

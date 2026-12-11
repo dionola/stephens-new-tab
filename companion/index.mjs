@@ -22,7 +22,7 @@ import { createLetterboxd } from "./lib/letterboxd.mjs";
 import { createClaude } from "./lib/claude.mjs";
 import { createState } from "./lib/state.mjs";
 import { createAnki } from "./lib/anki.mjs";
-import { createGarmin, pythonRunner } from "./lib/garmin.mjs";
+import { createGarmin } from "./lib/garmin.mjs";
 import { createMockProviders, mockAsset } from "./lib/mock.mjs";
 
 const args = new Set(process.argv.slice(2));
@@ -50,7 +50,7 @@ if (mock) {
     state: createState({ file: path.join(dataDir, "state.json") }),
     anki: createAnki(),
     network: createNetwork(),
-    garmin: createGarmin({ run: pythonRunner() }),
+    garmin: createGarmin(),
     claude: process.env.DIURNE_DISABLE_CLAUDE ? null : createClaude({ workDir: path.join(dataDir, "claude"), port }),
   };
 }

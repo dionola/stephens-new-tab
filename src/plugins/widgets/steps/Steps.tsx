@@ -5,7 +5,14 @@ import { API } from "../../types";
 import "./Steps.sass";
 
 type Day = { date: string; steps: number; goal: number };
-type Res = { days: Day[]; today: Day | null; goal: number; streak: number; average: number };
+type Res = {
+  days: Day[];
+  today: Day | null;
+  goal: number;
+  streak: number;
+  average: number;
+  lastDate: string | null;
+};
 export type Data = { style: "ring" | "compact" | "line"; showWeek: boolean };
 export const defaultData: Data = { style: "ring", showWeek: true };
 
@@ -20,14 +27,33 @@ const Steps: FC<API<Data>> = ({ data = defaultData }) => {
         <div className="plus-eyebrow"><span>Steps</span></div>
         {error.code === "unavailable" ? (
           <div className="steps-connect">
-            <div>Connect Garmin once in Terminal:</div>
-            <code>npm run garmin:login</code>
+            <div>Copy your API key from Garmin Connect, then run:</div>
+            <code>npm run garmin:key</code>
           </div>
+        ) : error.code === "permission_denied" ? (
+          <div className="steps-connect">{error.message}</div>
         ) : (
           <CompanionNotice error={error} what="Garmin" />
         )}
       </div>
     ) : null;
+  }
+  // Nothing for today or yesterday means the watch hasn't synced, which isn't the same as zero steps.
+  const yesterday = new Date(Date.now() - 86_400_000).toLocaleDateString("en-CA");
+  if (!res.lastDate || res.lastDate < yesterday) {
+    const since = res.lastDate
+      ? `No steps since ${new Date(res.lastDate + "T12:00").toLocaleDateString(undefined, { day: "numeric", month: "short" })}`
+      : "No steps recorded yet";
+    return data.style === "ring" ? (
+      <div className="StepsWidget plus-card">
+        <div className="plus-eyebrow"><span>Steps · Garmin</span></div>
+        <div className="steps-connect">{since}. Sync your watch with the Garmin Connect app.</div>
+      </div>
+    ) : (
+      <div className="StepsWidget line">
+        <span className="plus-muted">{since} · sync your watch</span>
+      </div>
+    );
   }
   const today = res.today?.steps ?? 0;
   const goal = res.goal || 10000;

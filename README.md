@@ -213,8 +213,9 @@ bar instead:
 
 This uses PKCE, so no secret is needed. The token stays in `~/.diurne/spotify.json`.
 
-**Garmin.** Run `npm run garmin:login` once. Garmin has no personal API keys, so this uses the unofficial Garmin
-Connect sign-in. It stores only session tokens in `~/.diurne`, never your password.
+**Garmin.** In Garmin Connect on the web, make a Personal API Key (*Settings → Personal API Key*), copy it, then run
+`npm run garmin:key`. This is Garmin's official, read-only API. The key is saved to `~/.diurne/garmin-api-key`,
+readable only by you. When it expires, copy a new one and run the command again.
 
 **Claude.** The *Ask Claude* widget needs the [`claude` CLI](https://docs.claude.com/en/docs/claude-code), signed
 in. The companion is also an MCP server, so Claude can read and change your dashboard ("set my focus to…",
@@ -260,7 +261,7 @@ not your photos or caches.
   - checks the Host header, to block DNS rebinding;
   - accepts requests only from the extension's origin;
   - requires a custom `X-Diurne` header.
-- **Tokens stay local.** Spotify and Garmin tokens live in `~/.diurne`, readable only by you.
+- **Tokens stay local.** Spotify tokens and your Garmin key live in `~/.diurne`, readable only by you.
 
 ---
 

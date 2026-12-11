@@ -189,7 +189,7 @@ export function createMockProviders({ base = "", films: extraFilms = [], tracks:
           goal: 10000,
           distanceM: 0,
         }));
-        return { days, today: days[6], goal: 10000, streak: 1, average: 9989, cachedAt: Date.now() };
+        return { days, today: days[6], goal: 10000, streak: 1, average: 9989, lastDate: days[6].date, cachedAt: Date.now() };
       },
     },
     anki: async (action) => {

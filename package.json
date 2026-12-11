@@ -21,7 +21,7 @@
     "companion": "node companion/index.mjs",
     "companion:mock": "PORT=4848 node companion/index.mjs --mock",
     "companion:install": "sh companion/install.sh",
-    "garmin:login": "sh -c '[ -x ~/.diurne/venv/bin/python ] || (python3 -m venv ~/.diurne/venv && ~/.diurne/venv/bin/pip install -q garminconnect); ~/.diurne/venv/bin/python companion/native/garmin.py login'",
+    "garmin:key": "sh -c 'umask 077; mkdir -p ~/.diurne; k=$(pbpaste); case \"$k\" in GCDC_*) printf %s \"$k\" > ~/.diurne/garmin-api-key && echo Saved. ;; *) echo \"Copy your Garmin API key first.\"; exit 1 ;; esac'",
     "shot": "node scripts/shot.mjs"
   },
   "dependencies": {
